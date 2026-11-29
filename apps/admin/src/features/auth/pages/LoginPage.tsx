@@ -15,7 +15,7 @@ const LoginPage = () => {
               <div className="h-8 w-8 bg-[#6610F2] flex items-center justify-center rounded-md">
                 <CloseCircleOutlined style={{ fontSize: 12 }} />
               </div>
-              <h1 className="font-bold text-[22px]">{i18n.t('common.app-name')}</h1>
+              <span className="text-lg font-bold">{i18n.t('common.app-name')}</span>
             </div>
             {/* Middle Message - Description */}
             <div className="flex flex-col gap-6">
