@@ -1,5 +1,7 @@
-import { CircleX } from 'lucide-react';
+import { CloseCircleOutlined } from '@ant-design/icons';
+
 import { LoginForm } from '../components';
+
 import i18n from '@/i18n';
 
 const LoginPage = () => {
@@ -11,7 +13,7 @@ const LoginPage = () => {
             {/* Header Icon - App name */}
             <div className="flex flex-row text-white items-center gap-3">
               <div className="h-8 w-8 bg-[#6610F2] flex items-center justify-center rounded-md">
-                <CircleX size={12} />
+                <CloseCircleOutlined style={{ fontSize: 12 }} />
               </div>
               <h1 className="font-bold text-[22px]">{i18n.t('common.app-name')}</h1>
             </div>

@@ -1,5 +1,5 @@
+import { CloseOutlined, PictureOutlined, UploadOutlined } from '@ant-design/icons';
 import { Button, Form, Input, Typography } from 'antd';
-import { Image as ImageIcon, Upload as UploadIcon, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 import i18n from '@/i18n';
@@ -110,7 +110,7 @@ const BrandLogoUploader = ({ onLocalPreviewChange }: BrandLogoUploaderProps) => 
             />
             <Button
               htmlType="button"
-              icon={<UploadIcon size={14} aria-hidden="true" />}
+              icon={<UploadOutlined style={{ fontSize: 14 }} aria-hidden="true" />}
               onClick={() => fileInputRef.current?.click()}
               className="w-full"
             >
@@ -133,7 +133,7 @@ const BrandLogoUploader = ({ onLocalPreviewChange }: BrandLogoUploaderProps) => 
                 onLoad={() => setPreviewImageFailed(false)}
               />
             ) : (
-              <ImageIcon size={18} aria-hidden="true" />
+              <PictureOutlined style={{ fontSize: 18 }} aria-hidden="true" />
             )}
           </div>
           <div className="brand-logo-uploader__file">
@@ -153,7 +153,7 @@ const BrandLogoUploader = ({ onLocalPreviewChange }: BrandLogoUploaderProps) => 
               htmlType="button"
               type="text"
               aria-label={i18n.t('brands.form.logo-remove-selected')}
-              icon={<X size={14} />}
+              icon={<CloseOutlined style={{ fontSize: 14 }} />}
               onClick={clearLocalPreview}
             />
           )}

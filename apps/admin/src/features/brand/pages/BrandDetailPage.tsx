@@ -1,11 +1,12 @@
-import { useState } from 'react';
+import { PictureOutlined } from '@ant-design/icons';
 import { Alert, Button, Card, Tabs, Tag, Typography } from 'antd';
-import { Image } from 'lucide-react';
+import { useState } from 'react';
 import { useParams } from 'react-router';
+
 import { useGetApiAdminBrandsId } from '@/api';
-import { Loading, QueryErrorAlert } from '@/shared/components/ui';
-import i18n from '@/i18n';
 import { BrandFormDrawer } from '@/features/brand/components';
+import i18n from '@/i18n';
+import { Loading, QueryErrorAlert } from '@/shared/components/ui';
 
 const BrandDetailPage = () => {
   const [isEditDrawerOpen, setIsEditDrawerOpen] = useState(false);
@@ -51,7 +52,7 @@ const BrandDetailPage = () => {
             {brand.logoUrl ? (
               <img src={brand.logoUrl} alt={logoAlt} className="h-full w-full object-contain" />
             ) : (
-              <Image size={17} aria-hidden="true" />
+              <PictureOutlined style={{ fontSize: 17 }} aria-hidden="true" />
             )}
           </div>
           <div className="min-w-0">
@@ -188,7 +189,7 @@ const BrandDetailPage = () => {
                               className="h-full w-full object-contain"
                             />
                           ) : (
-                            <Image size={15} aria-hidden="true" />
+                            <PictureOutlined style={{ fontSize: 15 }} aria-hidden="true" />
                           )}
                         </div>
                         <div className="flex min-w-0 flex-col">

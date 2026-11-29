@@ -1,6 +1,6 @@
+import { PictureOutlined } from '@ant-design/icons';
 import { Table, Tag, Typography } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
-import { Image } from 'lucide-react';
 import { Link } from 'react-router';
 
 import BrandDeleteConfirmation from './BrandDeleteConfirmation';
@@ -29,7 +29,11 @@ const renderBrandDetails = (brand: QueryModels.BrandResponse) => (
       {brand.logoUrl ? (
         <img src={brand.logoUrl} alt={brand.name} className="h-full w-full object-contain" />
       ) : (
-        <Image size={16} className="text-[#495057]" aria-hidden="true" />
+        <PictureOutlined
+          style={{ fontSize: 16 }}
+          className="text-[#495057]"
+          aria-hidden="true"
+        />
       )}
     </div>
     {brand.id !== undefined && brand.id !== null ? (

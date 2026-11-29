@@ -1,17 +1,18 @@
-import type { LucideIcon } from 'lucide-react';
 import {
-  FolderTree,
-  LayoutDashboard,
-  Package,
-  Settings,
-  ShoppingCart,
-  Tag,
-  Users,
-} from 'lucide-react';
+  AppstoreOutlined,
+  DashboardOutlined,
+  FileExcelOutlined,
+  FolderOutlined,
+  SettingOutlined,
+  ShoppingCartOutlined,
+  TagOutlined,
+  TeamOutlined,
+} from '@ant-design/icons';
 import { Navigate, type RouteObject } from 'react-router';
 
 import { BrandDetailPage, BrandPage } from '@/features/brand';
 import { CategoryPage, CategoryFormPage } from '@/features/category';
+import { UploadStage } from '@/features/import';
 import { ProductDetailPage, ProductFormPage, ProductListPage } from '@/features/product';
 import { UserPage } from '@/features/user';
 import i18n from '@/i18n';
@@ -20,7 +21,7 @@ export type AdminNavItem = {
   path: string;
   label: string;
   element: React.ReactNode;
-  icon?: LucideIcon;
+  icon?: React.ElementType;
   sidebar?: boolean;
   group?: 'Catalog' | 'Inventory';
 };
@@ -29,7 +30,7 @@ export const productNavItems: AdminNavItem[] = [
   {
     path: 'product',
     label: i18n.t('sidebar.product'),
-    icon: Package,
+    icon: AppstoreOutlined,
     element: <ProductListPage />,
     sidebar: true,
     group: 'Catalog',
@@ -37,19 +38,19 @@ export const productNavItems: AdminNavItem[] = [
   {
     path: 'product/:id',
     label: i18n.t('sidebar.product'),
-    icon: Package,
+    icon: AppstoreOutlined,
     element: <ProductFormPage mode="create" />,
   },
   {
     path: 'product/:id/edit',
     label: i18n.t('sidebar.product'),
-    icon: Package,
+    icon: AppstoreOutlined,
     element: <ProductFormPage mode="edit" />,
   },
   {
     path: 'product/new',
     label: i18n.t('sidebar.product'),
-    icon: Package,
+    icon: AppstoreOutlined,
     element: <ProductDetailPage />,
   },
 ];
@@ -59,7 +60,7 @@ export const adminNavItems: AdminNavItem[] = [
   {
     path: 'dashboard',
     label: i18n.t('sidebar.dashboard'),
-    icon: LayoutDashboard,
+    icon: DashboardOutlined,
     element: <h2>Dashboard</h2>,
     sidebar: true,
   },
@@ -67,7 +68,7 @@ export const adminNavItems: AdminNavItem[] = [
   {
     path: 'brand',
     label: i18n.t('sidebar.brand'),
-    icon: Tag,
+    icon: TagOutlined,
     element: <BrandPage />,
     sidebar: true,
     group: 'Catalog',
@@ -80,7 +81,7 @@ export const adminNavItems: AdminNavItem[] = [
   {
     path: 'category',
     label: i18n.t('sidebar.category'),
-    icon: FolderTree,
+    icon: FolderOutlined,
     sidebar: true,
     element: <CategoryPage />,
     group: 'Catalog',
@@ -96,9 +97,17 @@ export const adminNavItems: AdminNavItem[] = [
     element: <CategoryFormPage mode="edit" />,
   },
   {
+    path: 'import',
+    label: 'Imports',
+    icon: FileExcelOutlined,
+    element: <UploadStage />,
+    sidebar: true,
+    group: 'Catalog',
+  },
+  {
     path: 'user',
     label: i18n.t('sidebar.user'),
-    icon: Users,
+    icon: TeamOutlined,
     element: <UserPage />,
     sidebar: true,
     group: 'Inventory',
@@ -106,7 +115,7 @@ export const adminNavItems: AdminNavItem[] = [
   {
     path: 'order',
     label: i18n.t('sidebar.order'),
-    icon: ShoppingCart,
+    icon: ShoppingCartOutlined,
     sidebar: true,
     element: <h2>Orders</h2>,
     group: 'Inventory',
@@ -114,7 +123,7 @@ export const adminNavItems: AdminNavItem[] = [
   {
     path: 'setting',
     label: i18n.t('sidebar.setting'),
-    icon: Settings,
+    icon: SettingOutlined,
     sidebar: true,
     element: <h2>Settings</h2>,
     group: 'Inventory',

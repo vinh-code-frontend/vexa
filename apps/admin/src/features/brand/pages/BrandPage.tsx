@@ -1,7 +1,9 @@
+import { PlusOutlined, SwapOutlined } from '@ant-design/icons';
 import { useQueryClient } from '@tanstack/react-query';
 import { Button, Tabs, Typography } from 'antd';
-import { ArrowLeftRight, Plus } from 'lucide-react';
 import { useState } from 'react';
+
+import { BRAND_PAGE_SIZE } from '../components/BrandTable';
 
 import {
   getGetApiAdminBrandsQueryKey,
@@ -19,7 +21,6 @@ import type { BrandStatusFilter } from '@/features/brand/types/types';
 import i18n from '@/i18n';
 import { QueryErrorAlert } from '@/shared/components/ui';
 import { useDebounce } from '@/shared/hooks';
-import { BRAND_PAGE_SIZE } from '../components/BrandTable';
 
 const EMPTY_BRANDS: QueryModels.BrandResponse[] = [];
 
@@ -98,12 +99,12 @@ const BrandPage = () => {
             <Typography.Text type="secondary">{i18n.t('brands.page.description')}</Typography.Text>
           </div>
           <div className="flex items-center gap-2">
-            <Button icon={<ArrowLeftRight size={13} />} style={{ fontSize: 13 }}>
+            <Button icon={<SwapOutlined style={{ fontSize: 13 }} />} style={{ fontSize: 13 }}>
               {i18n.t('brands.actions.import-csv')}
             </Button>
             <Button
               type="primary"
-              icon={<Plus size={13} />}
+              icon={<PlusOutlined style={{ fontSize: 13 }} />}
               style={{ fontSize: 13 }}
               onClick={() => openDrawer()}
             >

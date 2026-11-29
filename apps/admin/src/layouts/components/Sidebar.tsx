@@ -1,17 +1,13 @@
+import {
+  AppstoreOutlined,
+  BoxPlotOutlined,
+  DatabaseOutlined,
+  SettingOutlined,
+  ShoppingCartOutlined,
+  TeamOutlined,
+} from '@ant-design/icons';
 import { Menu, Tag, theme, type MenuProps } from 'antd';
 import clsx from 'clsx';
-import {
-  ArrowDownToLine,
-  Box,
-  FolderTree,
-  LayoutDashboard,
-  Layers3,
-  Package,
-  Settings,
-  ShoppingCart,
-  Tag as TagIcon,
-  Users,
-} from 'lucide-react';
 import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
@@ -19,71 +15,60 @@ import Logo from '@/assets/vexa-logo.png';
 import i18n from '@/i18n';
 import { adminNavItems } from '@/router/admin.routes';
 
-const rootSubmenuKeys = ['catalog', 'inventory'];
-
 const catalogItems: MenuProps['items'] = [
   {
     key: 'product',
-    icon: <Box size={16} strokeWidth={2.2} />,
     label: 'Products',
   },
   {
     key: 'brand',
-    icon: <TagIcon size={16} strokeWidth={2.2} />,
     label: 'Brands',
   },
   {
     key: 'category',
-    icon: <FolderTree size={16} strokeWidth={2.2} />,
     label: 'Categories',
   },
   {
     key: 'attribute',
-    icon: <FolderTree size={16} strokeWidth={2.2} />,
     label: 'Attributes',
   },
   {
     key: 'import',
-    icon: <ArrowDownToLine size={16} strokeWidth={2.2} />,
     label: 'Imports',
-  },
-];
-
-const inventoryItems: MenuProps['items'] = [
-  {
-    key: 'user',
-    icon: <Users size={16} strokeWidth={2.2} />,
-    label: 'Users',
-  },
-  {
-    key: 'order',
-    icon: <ShoppingCart size={16} strokeWidth={2.2} />,
-    label: 'Orders',
-  },
-  {
-    key: 'setting',
-    icon: <Settings size={16} strokeWidth={2.2} />,
-    label: 'Settings',
   },
 ];
 
 const menuItems: MenuProps['items'] = [
   {
     key: 'dashboard',
-    icon: <LayoutDashboard size={16} strokeWidth={2.2} />,
+    icon: <AppstoreOutlined style={{ fontSize: 16 }} />,
     label: i18n.t('sidebar.dashboard'),
   },
   {
     key: 'catalog',
-    icon: <Layers3 size={16} strokeWidth={2.2} />,
+    icon: <DatabaseOutlined style={{ fontSize: 16 }} />,
     label: 'Catalog',
     children: catalogItems,
   },
   {
     key: 'inventory',
-    icon: <Package size={16} strokeWidth={2.2} />,
+    icon: <BoxPlotOutlined style={{ fontSize: 16 }} />,
     label: 'Inventory',
-    children: inventoryItems,
+  },
+  {
+    key: 'user',
+    icon: <TeamOutlined style={{ fontSize: 16 }} />,
+    label: 'Users',
+  },
+  {
+    key: 'order',
+    icon: <ShoppingCartOutlined style={{ fontSize: 16 }} />,
+    label: 'Orders',
+  },
+  {
+    key: 'setting',
+    icon: <SettingOutlined style={{ fontSize: 16 }} />,
+    label: 'Settings',
   },
 ];
 
@@ -94,16 +79,7 @@ const Sidebar = ({ collapsed }: { collapsed: boolean }) => {
 
   const activeKey = location.pathname.split('/').filter(Boolean)[0] ?? adminNavItems[0].path;
 
-  const onOpenChange: MenuProps['onOpenChange'] = (keys) => {
-    const latestOpenKey = keys.find((key) => openKeys.indexOf(key) === -1);
-
-    if (latestOpenKey && rootSubmenuKeys.includes(latestOpenKey)) {
-      setOpenKeys([latestOpenKey]);
-      return;
-    }
-
-    setOpenKeys(keys);
-  };
+  const onOpenChange: MenuProps['onOpenChange'] = (keys) => setOpenKeys(keys);
 
   const handleClick: MenuProps['onClick'] = ({ key }) => {
     const target = String(key);
@@ -112,7 +88,7 @@ const Sidebar = ({ collapsed }: { collapsed: boolean }) => {
       return;
     }
 
-    if (target === 'attribute' || target === 'import') {
+    if (target === 'attribute') {
       return;
     }
 

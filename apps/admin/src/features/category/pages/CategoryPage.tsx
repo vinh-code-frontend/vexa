@@ -1,13 +1,12 @@
-import { useMemo, useState } from 'react';
 
+import { PlusOutlined } from '@ant-design/icons';
 import { Alert, Button, Tabs, Typography } from 'antd';
-import { Plus } from 'lucide-react';
+import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 
 import { QueryModels, useGetApiAdminCategories } from '@/api';
-import i18n from '@/i18n';
-
 import { CategoryFilter, CategoryTable } from '@/features/category/components';
+import i18n from '@/i18n';
 import { useDebounce } from '@/shared/hooks';
 
 
@@ -77,7 +76,7 @@ const CategoryPage = () => {
             </Button>
             <Button
               type="primary"
-              icon={<Plus size={13} />}
+              icon={<PlusOutlined style={{ fontSize: 13 }} />}
               style={{ fontSize: 13 }}
               onClick={() => navigate('/category/new')}
             >

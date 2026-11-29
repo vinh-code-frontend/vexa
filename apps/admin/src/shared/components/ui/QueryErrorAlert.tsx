@@ -3,8 +3,8 @@ import { Alert } from 'antd';
 import i18n from '@/i18n';
 
 type QueryErrorAlertProps = {
-  title: string;
-  error: unknown;
+  title?: string;
+  error?: unknown;
 };
 
 const QueryErrorAlert = ({ title, error }: QueryErrorAlertProps) => (
