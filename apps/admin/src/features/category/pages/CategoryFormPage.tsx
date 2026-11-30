@@ -1,10 +1,10 @@
+import { CloseOutlined } from '@ant-design/icons';
 import { Button, Form, Input, InputNumber, Select, Typography } from 'antd';
-import { X } from 'lucide-react';
-import slugify from 'slugify';
 import { useLocation, useNavigate } from 'react-router';
+import slugify from 'slugify';
 
-import i18n from '@/i18n';
 import { QueryModels } from '@/api';
+import i18n from '@/i18n';
 
 type CategoryFormPageProps = {
   mode: 'create' | 'edit';
@@ -40,7 +40,7 @@ const CategoryFormPage = ({ mode }: CategoryFormPageProps) => {
           type="text"
           size="small"
           aria-label={i18n.t('common.actions.cancel')}
-          icon={<X size={14} />}
+          icon={<CloseOutlined style={{ fontSize: 14 }} />}
           onClick={closePage}
         />
       </header>

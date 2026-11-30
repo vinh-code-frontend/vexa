@@ -1,7 +1,7 @@
-import { useMemo, useState } from 'react';
 
+import { CheckSquareOutlined, PlusOutlined } from '@ant-design/icons';
 import { Button, Typography } from 'antd';
-import { Plus, SquareCheckBig } from 'lucide-react';
+import { useMemo, useState } from 'react';
 
 import { useGetApiAdminUsers } from '@/api';
 import { QueryModels } from '@/api';
@@ -82,14 +82,18 @@ const UserPage = () => {
             <div className="inline-flex items-center gap-2 rounded-lg border border-[#dfe3ea] bg-[#f3f5f8] px-2.5 py-1.5 text-[12px] font-medium text-[#475467]"></div>
             <Button style={{ fontSize: 13 }}>
               <span className="flex h-5 w-5 items-center justify-center rounded-md bg-[#ebe8ff] text-[#4f46e5]">
-                <SquareCheckBig size={12} />
+                <CheckSquareOutlined style={{ fontSize: 12 }} />
               </span>
               <span>{i18n.t('users.selection.selected-count', { count: selectedIds.length })}</span>
 
               <span>{i18n.t('users.actions.bulk')}</span>
             </Button>
             <Button style={{ fontSize: 13 }}>{i18n.t('users.actions.export')}</Button>
-            <Button type="primary" icon={<Plus size={13} />} style={{ fontSize: 13 }}>
+            <Button
+              type="primary"
+              icon={<PlusOutlined style={{ fontSize: 13 }} />}
+              style={{ fontSize: 13 }}
+            >
               {i18n.t('users.actions.create')}
             </Button>
           </div>

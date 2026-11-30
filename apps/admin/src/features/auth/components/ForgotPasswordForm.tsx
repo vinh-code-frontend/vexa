@@ -8,12 +8,8 @@ import i18n from '@/i18n';
 import { QueryErrorAlert } from '@/shared/components';
 
 type ForgotPasswordFields = {
-  email: string;
-};
-
-type ForgotPasswordLocationState = {
   email?: string;
-} | null;
+};
 
 const validationMessage = (message: string) => (
   <span className="inline-flex items-center gap-1 text">
@@ -22,12 +18,12 @@ const validationMessage = (message: string) => (
   </span>
 );
 
-export const ForgotPasswordForm = () => {
+const ForgotPasswordForm = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState(false);
-  const initialEmail = (location.state as ForgotPasswordLocationState)?.email;
+  const initialEmail = (location.state as ForgotPasswordFields)?.email;
 
   const securityNotes = [
     { id: 'email', text: i18n.t('admin-forgot-password.security-note.email') },
@@ -156,3 +152,5 @@ export const ForgotPasswordForm = () => {
     </div>
   );
 };
+
+export default ForgotPasswordForm;

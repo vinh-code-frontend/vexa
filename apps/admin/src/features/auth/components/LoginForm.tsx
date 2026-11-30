@@ -1,6 +1,5 @@
-import { Spin, type FormProps } from 'antd';
-import { Alert, Button, Checkbox, Form, Input } from 'antd';
-import { Mail, Lock, Info } from 'lucide-react';
+import { InfoCircleOutlined, LockOutlined, MailOutlined } from '@ant-design/icons';
+import { Alert, Button, Checkbox, Form, Input, Spin, type FormProps } from 'antd';
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 
@@ -25,7 +24,7 @@ const getSafeRedirect = (value: string | null) => {
   return value;
 };
 
-export const LoginForm = () => {
+const LoginForm = () => {
   const { login } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
@@ -74,7 +73,7 @@ export const LoginForm = () => {
         <Alert
           type="error"
           showIcon
-          icon={<Info size={16} />}
+          icon={<InfoCircleOutlined style={{ fontSize: 16 }} />}
           description={<span style={{ color: 'red' }}>{loginError}</span>}
           style={{
             marginBottom: 20,
@@ -89,7 +88,7 @@ export const LoginForm = () => {
       )}
       <Form.Item label={i18n.t('admin-login.username-label')} name="username" rules={usernameRules}>
         <Input
-          prefix={<Mail size={16} color="black" />}
+          prefix={<MailOutlined style={{ fontSize: 16, color: 'black' }} />}
           placeholder={i18n.t('admin-login.username-placeholder')}
           style={{ height: '40px', fontSize: 14 }}
         />
@@ -108,7 +107,7 @@ export const LoginForm = () => {
         rules={passwordRules}
       >
         <Input.Password
-          prefix={<Lock size={16} color="black" />}
+          prefix={<LockOutlined style={{ fontSize: 16, color: 'black' }} />}
           placeholder={i18n.t('admin-login.password-placeholder')}
           style={{ height: '40px', fontSize: 14 }}
         />
@@ -145,3 +144,5 @@ export const LoginForm = () => {
     </Form>
   );
 };
+
+export default LoginForm;

@@ -1,10 +1,10 @@
+import { EditOutlined, FolderOutlined } from '@ant-design/icons';
 import { Button, Table, Tag, Typography } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
-import { Edit2, Folder } from 'lucide-react';
 import slugify from 'slugify';
 
-import i18n from '@/i18n';
 import { QueryModels } from '@/api';
+import i18n from '@/i18n';
 
 type CategoryTableProps = {
   categories: QueryModels.CategoryResponse[];
@@ -15,7 +15,11 @@ type CategoryTableProps = {
 
 const renderCategoryDetails = (category: QueryModels.CategoryResponse) => (
   <div className="flex items-center gap-3">
-    <Folder size={14} className="shrink-0 text-violet-700" aria-hidden="true" />
+    <FolderOutlined
+      className="shrink-0 text-violet-700"
+      style={{ fontSize: 14 }}
+      aria-hidden="true"
+    />
     <Typography.Text className="text-[#212529]" strong title={category.name}>
       {category.name}
     </Typography.Text>
@@ -66,7 +70,7 @@ const getColumns = (
       <Button
         type="text"
         size="small"
-        icon={<Edit2 size={14} />}
+        icon={<EditOutlined style={{ fontSize: 14 }} />}
         aria-label={i18n.t('categories.actions.edit', { name: category.name })}
         onClick={() => onEdit(category)}
       />

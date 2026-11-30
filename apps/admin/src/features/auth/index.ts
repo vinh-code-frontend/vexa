@@ -1,5 +1,5 @@
 export { default as ForgotPasswordPage } from './pages/ForgotPasswordPage';
 export { default as LoginPage } from './pages/LoginPage';
 export { default as ResetLinkSentPage } from './pages/ResetLinkSentPage';
-export { default as ResetPwdSuccessPage } from './pages/ResetPwdSuccessPage';
-export { default as SetNewPwdPage } from './pages/SetNewPwdPage';
+export { default as ResetPasswordSuccessPage } from './pages/ResetPasswordSuccessPage';
+export { default as SetNewPasswordPage } from './pages/SetNewPasswordPage';

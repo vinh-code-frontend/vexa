@@ -1,3 +1,3 @@
-export { ForgotPasswordForm } from './ForgotPasswordForm';
-export { LoginForm } from './LoginForm';
-export { default as NewPwdForm } from './NewPwdForm';
+export { default as ForgotPasswordForm } from './ForgotPasswordForm';
+export { default as LoginForm } from './LoginForm';
+export { default as NewPasswordForm } from './NewPasswordForm';

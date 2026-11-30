@@ -4,8 +4,8 @@ import {
   ForgotPasswordPage,
   LoginPage,
   ResetLinkSentPage,
-  ResetPwdSuccessPage,
-  SetNewPwdPage,
+  ResetPasswordSuccessPage,
+  SetNewPasswordPage,
 } from '@/features/auth';
 
 export const authRoutes: RouteObject[] = [
@@ -19,14 +19,14 @@ export const authRoutes: RouteObject[] = [
   },
   {
     path: 'reset-token',
-    element: <SetNewPwdPage />,
+    element: <SetNewPasswordPage />,
   },
   {
     path: 'reset-link-sent',
     element: <ResetLinkSentPage />,
   },
   {
-    path: 'reset-pwd-success',
-    element: <ResetPwdSuccessPage />,
+    path: 'reset-password-success',
+    element: <ResetPasswordSuccessPage />,
   },
 ];

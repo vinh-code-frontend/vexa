@@ -1,12 +1,13 @@
+
+import { EllipsisOutlined } from '@ant-design/icons';
+import { Checkbox, Tag } from 'antd';
 import { useState } from 'react';
 
-import { Checkbox, Tag } from 'antd';
-import { MoreHorizontal } from 'lucide-react';
-
-import { Loading, Pagination } from '@/shared/components';
-import i18n from '@/i18n';
 
 import type { UserProps } from '../types/types';
+
+import i18n from '@/i18n';
+import { Loading, Pagination } from '@/shared/components';
 
 const PAGE_SIZE = 10;
 
@@ -120,7 +121,7 @@ const UserTable = ({ users, selectedIds, loading, onToggleRow, onToggleAll }: Us
                     className="text-[#6b7280] hover:text-[#374151]"
                     aria-label={i18n.t('users.table.actions-for', { name: user.name })}
                   >
-                    <MoreHorizontal size={16} />
+                    <EllipsisOutlined style={{ fontSize: 16 }} />
                   </button>
                 </div>
               </div>
