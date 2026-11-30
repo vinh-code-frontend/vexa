@@ -1,6 +1,7 @@
 import { EditOutlined, FolderOutlined } from '@ant-design/icons';
 import { Button, Table, Tag, Typography } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
+import { useState } from 'react';
 import slugify from 'slugify';
 
 import { QueryModels } from '@/api';
@@ -25,6 +26,9 @@ const renderCategoryDetails = (category: QueryModels.CategoryResponse) => (
     </Typography.Text>
   </div>
 );
+
+const getCategoryKey = (category: QueryModels.CategoryResponse) =>
+  category.id == null ? category.name : String(category.id);
 
 const getColumns = (
   categories: QueryModels.CategoryResponse[],
@@ -84,9 +88,19 @@ export const CategoryTable = ({
   loading = false,
   onEdit,
 }: CategoryTableProps) => {
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+
   return (
     <Table<QueryModels.CategoryResponse>
-      rowKey={(category) => String(category.id)}
+      rowKey={getCategoryKey}
+      rowSelection={{
+        selectedRowKeys: selectedIds,
+        preserveSelectedRowKeys: true,
+        getCheckboxProps: (category) => ({
+          'aria-label': i18n.t('categories.table.select-row', { name: category.name }),
+        }),
+        onChange: (selectedRowKeys) => setSelectedIds(selectedRowKeys.map(String)),
+      }}
       columns={getColumns(allCategories, onEdit)}
       dataSource={categories}
       pagination={false}

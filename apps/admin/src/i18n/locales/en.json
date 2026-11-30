@@ -241,6 +241,7 @@
       "delete-confirmation": "Delete {{name}}?"
     },
     "table": {
+      "select-row": "Select {{name}}",
       "brand-details": "Brand Details",
       "slug": "Slug",
       "display-order": "Display Order",
@@ -310,6 +311,7 @@
       "load-title": "Could not load categories"
     },
     "table": {
+      "select-row": "Select {{name}}",
       "category-name-hierarchy": "Category",
       "slug": "Slug preview",
       "status": "Status",
@@ -319,7 +321,9 @@
     },
     "filter": {
       "search-placeholder": "Search categories...",
+      "status-label": "Status",
       "status": {
+        "all": "All Statuses",
         "active": "Active",
         "inactive": "Inactive"
       }
