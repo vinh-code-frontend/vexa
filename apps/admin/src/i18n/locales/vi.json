@@ -241,6 +241,7 @@
       "delete-confirmation": "Bạn có chắc muốn xóa {{name}} không?"
     },
     "table": {
+      "select-row": "Chọn {{name}}",
       "brand-details": "Chi tiết thương hiệu",
       "slug": "Slug",
       "display-order": "Thứ tự hiển thị",
@@ -304,6 +305,7 @@
       "description": "Sắp xếp các danh mục trên mặt tiền cửa hàng của bạn"
     },
     "table": {
+      "select-row": "Chọn {{name}}",
       "category-name-hierarchy": "Danh mục",
       "slug": "Slug",
       "status": "Trạng thái",
@@ -312,7 +314,10 @@
       "actions": "Thao tác"
     },
     "filter": {
+      "search-placeholder": "Tìm kiếm danh mục...",
+      "status-label": "Trạng thái",
       "status": {
+        "all": "Tất cả trạng thái",
         "active": "Đang hoạt động",
         "inactive": "Không hoạt động"
       }

@@ -1,58 +1,56 @@
-
 import { PlusOutlined } from '@ant-design/icons';
-import { Alert, Button, Tabs, Typography } from 'antd';
+import { Alert, Button, Typography } from 'antd';
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 
 import { QueryModels, useGetApiAdminCategories } from '@/api';
 import { CategoryFilter, CategoryTable } from '@/features/category/components';
+import type { CategoryStatusFilter } from '../components/CategoryFilter';
 import i18n from '@/i18n';
 import { useDebounce } from '@/shared/hooks';
 
-
 const EMPTY_CATEGORIES: QueryModels.CategoryResponse[] = [];
-
 
 const CategoryPage = () => {
   const navigate = useNavigate();
   const [search, setSearch] = useState('');
-
-  const [status, setStatus] = useState<'active' | 'inactive'>('active');
-
-  const categoriesQuery = useGetApiAdminCategories();
-  const categories = categoriesQuery.data?.data?.items ?? EMPTY_CATEGORIES;
+  const [status, setStatus] = useState<CategoryStatusFilter>('all');
 
   const debouncedSearch = useDebounce(search, 500);
+  const searchTerm = debouncedSearch?.trim();
+  const categoriesQuery = useGetApiAdminCategories(searchTerm ? { search: searchTerm } : undefined);
+  const allCategoriesQuery = useGetApiAdminCategories();
+  const categories = categoriesQuery.data?.data?.items ?? EMPTY_CATEGORIES;
+  const allCategories = allCategoriesQuery.data?.data?.items ?? EMPTY_CATEGORIES;
 
+  //Temporary
   const filteredCategories = useMemo(() => {
-    const query = debouncedSearch.trim().toLocaleLowerCase();
     return categories.filter((category) => {
       const isRootCategory = category.parentId == null;
-      const matchesSearch = !query || category.name.toLocaleLowerCase().includes(query);
-      const matchesStatus = status === 'active' ? category.isActive : !category.isActive;
-      return isRootCategory && matchesSearch && matchesStatus;
+      const matchesStatus =
+        status === 'all' || (status === 'active' ? category.isActive : !category.isActive);
+      return isRootCategory && matchesStatus;
     });
-  }, [categories, debouncedSearch, status]);
+  }, [categories, status]);
 
   const categoryTable = (
     <CategoryTable
       categories={filteredCategories}
-      allCategories={categories}
-      loading={categoriesQuery.isFetching}
+      allCategories={allCategories}
+      loading={categoriesQuery.isFetching || allCategoriesQuery.isFetching}
       onEdit={(category) => navigate(`/category/${category.id}/edit`, { state: { category } })}
     />
   );
 
-  if (categoriesQuery.error) {
+  const queryError = categoriesQuery.error ?? allCategoriesQuery.error;
+  if (queryError) {
     return (
       <Alert
         type="error"
         showIcon
         title={i18n.t('categories.errors.load-title')}
         description={
-          categoriesQuery.error instanceof Error
-            ? categoriesQuery.error.message
-            : i18n.t('common.errors.unexpected')
+          queryError instanceof Error ? queryError.message : i18n.t('common.errors.unexpected')
         }
       />
     );
@@ -84,30 +82,14 @@ const CategoryPage = () => {
             </Button>
           </div>
         </div>
-        <CategoryFilter search={search} onSearchChange={setSearch} />
+        <CategoryFilter
+          search={search}
+          status={status}
+          onSearchChange={setSearch}
+          onStatusChange={setStatus}
+        />
       </header>
-      <Tabs
-        activeKey={status}
-        onChange={(key) => {
-          if (key === 'active' || key === 'inactive') setStatus(key);
-        }}
-        styles={{
-          item: { paddingBlock: 0, lineHeight: 1.5, paddingBottom: 10, gap: 24, fontSize: 14 },
-          indicator: { display: 'none' },
-        }}
-        items={[
-          {
-            key: 'active',
-            label: i18n.t('categories.filter.status.active'),
-            children: categoryTable,
-          },
-          {
-            key: 'inactive',
-            label: i18n.t('categories.filter.status.inactive'),
-            children: categoryTable,
-          },
-        ]}
-      />
+      {categoryTable}
     </section>
   );
 };
