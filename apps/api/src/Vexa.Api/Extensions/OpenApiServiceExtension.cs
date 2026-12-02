@@ -35,7 +35,7 @@ public static class OpenApiServiceExtension
             {
                 foreach (OpenApiParameter parameter in operation.Parameters)
                 {
-                    if (parameter.In == ParameterLocation.Query)
+                    if (parameter.In == ParameterLocation.Query && parameter.Name is not null)
                     {
                         parameter.Name = JsonNamingPolicy.CamelCase.ConvertName(parameter.Name);
                     }

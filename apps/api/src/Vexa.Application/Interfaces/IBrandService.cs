@@ -7,4 +7,5 @@ public interface IBrandService
     Task DeleteAsync(int id);
     Task<PaginationResponse<BrandResponse>> GetAsync(BrandPaginationRequest request);
     Task<BrandDetailResponse?> GetDetailAsync(int id);
+    Task<int> UpdateStatusAsync(BrandUpdateStatusRequest request);
 }

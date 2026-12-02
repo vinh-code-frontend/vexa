@@ -38,5 +38,15 @@ public class AdminBrandController(IBrandService brandService) : AdminApiControll
         await brandService.DeleteAsync(id);
         return NoContent();
     }
+
+    [HttpPost("status")]
+    public async Task<ActionResult<BrandUpdateStatusResponse>> UpdateStatus([FromBody] BrandUpdateStatusRequest request)
+    {
+        return new BrandUpdateStatusResponse
+        {
+            IsActive = request.IsActive,
+            UpdatedCount = await brandService.UpdateStatusAsync(request)
+        };
+    }
 }
 

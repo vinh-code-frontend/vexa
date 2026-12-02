@@ -47,3 +47,17 @@ public sealed class UpdateBrandRequestValidator : AbstractValidator<UpdateBrandR
             .WithMessage("DisplayOrder must be greater than or equal to 0.");
     }
 }
+
+public sealed class BrandUpdateStatusRequestValidator : AbstractValidator<BrandUpdateStatusRequest>
+{
+    public BrandUpdateStatusRequestValidator()
+    {
+        RuleFor(x => x.Ids)
+            .NotEmpty()
+            .WithMessage("At least one brand ID is required.");
+
+        RuleForEach(x => x.Ids)
+            .GreaterThan(0)
+            .WithMessage("Brand ID must be greater than 0.");
+    }
+}

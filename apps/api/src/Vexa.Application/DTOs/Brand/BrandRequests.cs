@@ -22,3 +22,15 @@ public class BrandPaginationRequest : PaginationRequest
 {
     public bool? IsActive { get; set; }
 }
+
+public class BrandUpdateStatusRequest
+{
+    public bool IsActive { get; set; }
+    public List<int> Ids { get; set; } = [];
+}
+
+public class BrandUpdateStatusResponse
+{
+    public bool IsActive { get; set; }
+    public int UpdatedCount { get; set; }
+}

@@ -84,4 +84,15 @@ public class BrandService(
             TotalCount = totalCount
         };
     }
+
+    public async Task<int> UpdateStatusAsync(BrandUpdateStatusRequest request)
+    {
+        List<int> ids = request.Ids.Distinct().ToList();
+        List<BrandEntity> brands = await brandRepository.GetByListIdsAsync(ids);
+        if (brands.Count != ids.Count)
+        {
+            throw new NotFoundException("One or more brands were not found or deleted");
+        }
+        return await brandRepository.UpdateStatusAsync(brands, request.IsActive);
+    }
 }

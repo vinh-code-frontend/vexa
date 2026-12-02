@@ -2,7 +2,7 @@ using FluentValidation.TestHelper;
 using Vexa.Application.DTOs;
 using Vexa.Application.Validators;
 
-namespace Vexa.Application.Tests.Validators;
+namespace Vexa.Validator.Tests;
 
 public class ProductValidatorTests
 {

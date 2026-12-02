@@ -64,6 +64,11 @@ public class BrandRepository(AppDbContext db) : BaseRepository<BrandEntity>, IBr
         return await db.Brands.AsNoTracking().FirstOrDefaultAsync(item => item.Id == id && item.DeletedAt == null);
     }
 
+    public async Task<List<BrandEntity>> GetByListIdsAsync(List<int> ids)
+    {
+        return await db.Brands.Where(item => ids.Contains(item.Id) && item.DeletedAt == null).ToListAsync();
+    }
+
     public async Task<BrandEntity?> GetByIdIncludingDeletedAsync(int id)
     {
         return await db.Brands.AsNoTracking().FirstOrDefaultAsync(item => item.Id == id);
@@ -76,4 +81,24 @@ public class BrandRepository(AppDbContext db) : BaseRepository<BrandEntity>, IBr
             (item.Name == name || item.Slug == slug));
     }
 
+    public async Task<int> UpdateStatusAsync(List<BrandEntity> brands, bool isActive)
+    {
+        DateTime updatedAt = DateTime.UtcNow;
+        int count = 0;
+        foreach (BrandEntity brand in brands)
+        {
+            if (brand.IsActive != isActive)
+            {
+                brand.IsActive = isActive;
+                brand.UpdatedAt = updatedAt;
+                count++;
+            }
+        }
+        if (count == 0)
+        {
+            return count;
+        }
+        await db.SaveChangesAsync();
+        return count;
+    }
 }
