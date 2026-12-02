@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+
 <Solution>
     <Folder Name="/src/">
         <Project Path="src/Vexa.Api/Vexa.Api.csproj" />
@@ -7,6 +7,7 @@
         <Project Path="src/Vexa.Infrastructure/Vexa.Infrastructure.csproj" />
     </Folder>
     <Folder Name="/tests/">
-        <Project Path="tests/Vexa.Application.Tests/Vexa.Application.Tests.csproj" />
+        <Project Path="tests/Vexa.Service.Tests/Vexa.Service.Tests.csproj" />
+        <Project Path="tests/Vexa.Validator.Tests/Vexa.Validator.Tests.csproj" />
     </Folder>
 </Solution>

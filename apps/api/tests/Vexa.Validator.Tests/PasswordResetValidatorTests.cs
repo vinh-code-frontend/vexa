@@ -2,7 +2,7 @@ using FluentValidation.Results;
 using Vexa.Application.DTOs;
 using Vexa.Application.Validators;
 
-namespace Vexa.Application.Tests;
+namespace Vexa.Validator.Tests;
 
 public class PasswordResetValidatorTests
 {
