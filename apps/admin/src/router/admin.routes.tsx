@@ -12,7 +12,6 @@ import { Navigate, type RouteObject } from 'react-router';
 
 import { BrandDetailPage, BrandPage } from '@/features/brand';
 import { CategoryPage, CategoryFormPage } from '@/features/category';
-import { UploadStage } from '@/features/import';
 import { ProductDetailPage, ProductFormPage, ProductListPage } from '@/features/product';
 import { UserPage } from '@/features/user';
 import i18n from '@/i18n';
@@ -100,7 +99,7 @@ export const adminNavItems: AdminNavItem[] = [
     path: 'import',
     label: 'Imports',
     icon: FileExcelOutlined,
-    element: <UploadStage />,
+    element: <h1>Import</h1>,
     sidebar: true,
     group: 'Catalog',
   },
