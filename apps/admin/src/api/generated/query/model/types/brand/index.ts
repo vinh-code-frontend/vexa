@@ -7,6 +7,8 @@
 
 export * from './brandDetailResponse';
 export * from './brandResponse';
+export * from './brandUpdateStatusRequest';
+export * from './brandUpdateStatusResponse';
 export * from './createBrandRequest';
 export * from './getApiAdminBrandsParams';
 export * from './paginationResponseOfBrandResponse';

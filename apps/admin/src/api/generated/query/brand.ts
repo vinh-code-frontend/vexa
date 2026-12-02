@@ -22,6 +22,8 @@ import type {
 
 import type {
   BrandDetailResponse,
+  BrandUpdateStatusRequest,
+  BrandUpdateStatusResponse,
   CreateBrandRequest,
   GetApiAdminBrandsParams,
   PaginationResponseOfBrandResponse,
@@ -487,4 +489,81 @@ export const useDeleteApiAdminBrandsId = <TError = ErrorType<unknown>, TContext 
   TContext
 > => {
   return useMutation(getDeleteApiAdminBrandsIdMutationOptions(options), queryClient);
+};
+export const postApiAdminBrandsStatus = (
+  brandUpdateStatusRequest: BodyType<BrandUpdateStatusRequest>,
+  signal?: AbortSignal,
+) => {
+  return httpClient<BrandUpdateStatusResponse>({
+    url: `/api/admin/brands/status`,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    data: brandUpdateStatusRequest,
+    signal,
+  });
+};
+
+export const getPostApiAdminBrandsStatusMutationKey = () => ['postApiAdminBrandsStatus'] as const;
+
+export const getPostApiAdminBrandsStatusMutationOptions = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof postApiAdminBrandsStatus>>,
+    TError,
+    PostApiAdminBrandsStatusMutationVariables,
+    TContext
+  >;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof postApiAdminBrandsStatus>>,
+  TError,
+  PostApiAdminBrandsStatusMutationVariables,
+  TContext
+> => {
+  const mutationKey = getPostApiAdminBrandsStatusMutationKey();
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof postApiAdminBrandsStatus>>,
+    PostApiAdminBrandsStatusMutationVariables
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return postApiAdminBrandsStatus(data);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type PostApiAdminBrandsStatusMutationResult = NonNullable<
+  Awaited<ReturnType<typeof postApiAdminBrandsStatus>>
+>;
+export type PostApiAdminBrandsStatusMutationBody = BodyType<BrandUpdateStatusRequest>;
+export type PostApiAdminBrandsStatusMutationError = ErrorType<unknown>;
+export type PostApiAdminBrandsStatusMutationVariables = {
+  data: BodyType<BrandUpdateStatusRequest>;
+};
+
+export const usePostApiAdminBrandsStatus = <TError = ErrorType<unknown>, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof postApiAdminBrandsStatus>>,
+      TError,
+      PostApiAdminBrandsStatusMutationVariables,
+      TContext
+    >;
+  },
+  queryClient?: QueryClient,
+): UseMutationResult<
+  Awaited<ReturnType<typeof postApiAdminBrandsStatus>>,
+  TError,
+  PostApiAdminBrandsStatusMutationVariables,
+  TContext
+> => {
+  return useMutation(getPostApiAdminBrandsStatusMutationOptions(options), queryClient);
 };
