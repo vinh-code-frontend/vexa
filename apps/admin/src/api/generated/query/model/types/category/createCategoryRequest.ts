@@ -8,6 +8,8 @@
 export interface CreateCategoryRequest {
   name: string;
   /** @nullable */
+  slug?: string | null;
+  /** @nullable */
   description?: string | null;
   isActive?: boolean;
   /**
