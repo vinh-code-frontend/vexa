@@ -203,6 +203,17 @@
       "title": "Brands",
       "description": "Configure brand profiles, logos, and global visibility ordering."
     },
+    "edit-page": {
+      "title": "Edit Brand Profile",
+      "description": "Edit brand details and logo.",
+      "details-title": "Brand details",
+      "details-description": "Core information used across the catalog.",
+      "slug-taken": "Slug '{{slug}}' is already taken.",
+      "slug-help": "Choose another slug.",
+      "public-url": "Public URL: vexa.co/brands/{{slug}}",
+      "active": "Active",
+      "active-description": "Enable or disable this brand."
+    },
     "errors": {
       "load-title": "Could not load brands",
       "delete-title": "Could not delete brand"
@@ -262,6 +273,7 @@
       "name": "Brand Name",
       "name-required": "Enter a brand name.",
       "name-placeholder": "Enter brand name",
+      "slug": "Slug",
       "slug-preview": "Slug Preview",
       "slug-prefix": "vexa.co/brands/",
       "description-label": "Brand Description",
