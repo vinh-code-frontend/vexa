@@ -6,6 +6,9 @@
         <Project Path="src/Vexa.Domain/Vexa.Domain.csproj" />
         <Project Path="src/Vexa.Infrastructure/Vexa.Infrastructure.csproj" />
     </Folder>
+    <Folder Name="/tools/">
+        <Project Path="tools/Vexa.Seed/Vexa.Seed.csproj" />
+    </Folder>
     <Folder Name="/tests/">
         <Project Path="tests/Vexa.Service.Tests/Vexa.Service.Tests.csproj" />
         <Project Path="tests/Vexa.Validator.Tests/Vexa.Validator.Tests.csproj" />

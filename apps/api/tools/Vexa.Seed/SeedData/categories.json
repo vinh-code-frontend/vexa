@@ -1,0 +1,47 @@
+[
+  {
+    "name": "Điện thoại",
+    "slug": "phone",
+    "description": "Danh mục các thiết bị điện thoại di động, bao gồm điện thoại thông minh (smartphone) và điện thoại phổ thông (casual phone). Sản phẩm thuộc danh mục này phục vụ nhu cầu liên lạc, giải trí, làm việc và truy cập các dịch vụ kỹ thuật số.",
+    "isActive": true,
+    "displayOrder": 1
+  },
+  {
+    "name": "iPhone",
+    "slug": "iphone",
+    "description": "Các dòng điện thoại thông minh Apple iPhone sử dụng hệ điều hành iOS. Bao gồm nhiều thế hệ và phiên bản iPhone với các tùy chọn về màu sắc, dung lượng lưu trữ và cấu hình khác nhau.",
+    "isActive": true,
+    "displayOrder": 2,
+    "parentSlug": "phone"
+  },
+  {
+    "name": "Android",
+    "slug": "android-phone",
+    "description": "Các dòng điện thoại thông minh sử dụng hệ điều hành Android, đến từ nhiều thương hiệu như Samsung, Xiaomi, OPPO, Vivo, Google Pixel và các nhà sản xuất khác. Sản phẩm có nhiều phân khúc giá, cấu hình và tính năng, đáp ứng đa dạng nhu cầu sử dụng.",
+    "isActive": true,
+    "displayOrder": 3,
+    "parentSlug": "phone"
+  },
+  {
+    "name": "Điện thoại phổ thông",
+    "slug": "casual-phone",
+    "description": "Các dòng điện thoại di động có thiết kế và chức năng cơ bản, tập trung vào nhu cầu nghe gọi, nhắn tin và liên lạc hằng ngày. Thường có bàn phím vật lý, giao diện đơn giản, thời lượng pin dài và cách sử dụng dễ dàng.",
+    "isActive": true,
+    "displayOrder": 4,
+    "parentSlug": "phone"
+  },
+  {
+    "name": "Tablet",
+    "slug": "tablet",
+    "description": "Danh mục các thiết bị máy tính bảng có màn hình cảm ứng, kích thước lớn hơn điện thoại thông minh, phục vụ nhu cầu học tập, làm việc, giải trí, đọc tài liệu và sử dụng các ứng dụng đa phương tiện. Bao gồm nhiều thương hiệu, hệ điều hành và cấu hình khác nhau.",
+    "isActive": true,
+    "displayOrder": 5
+  },
+  {
+    "name": "Phụ kiện",
+    "slug": "accessory",
+    "description": "Các sản phẩm phụ kiện hỗ trợ sử dụng, bảo vệ và nâng cao trải nghiệm cho điện thoại di động, máy tính bảng và các thiết bị công nghệ liên quan. Bao gồm ốp lưng, bao da, kính cường lực, cáp sạc, củ sạc, pin dự phòng, tai nghe, giá đỡ và các thiết bị kết nối khác.",
+    "isActive": true,
+    "displayOrder": 6
+  }
+]

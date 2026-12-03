@@ -4,8 +4,8 @@ import { execSync } from "child_process";
 
 const run = () => {
   try {
-    const cwd = "apps/api/src/Vexa.Api";
-    const cmd = "dotnet run -- seed";
+    const cwd = ".";
+    const cmd = "dotnet run --project apps/api/tools/Vexa.Seed --environment Development";
 
     logger.success(`Running: ${cmd}...`);
     execSync(cmd, { cwd, stdio: "inherit" });

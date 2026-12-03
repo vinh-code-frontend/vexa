@@ -48,7 +48,10 @@ public class CategoryService(ICategoryRepository categoryRepository, IMapper map
         CategoryEntity category = mapper.Map<CategoryEntity>(request);
 
         category.Name = request.Name.Trim();
-        category.Slug = SlugHelper.GenerateSlug(category.Name);
+        if (string.IsNullOrWhiteSpace(request.Slug))
+        {
+            category.Slug = SlugHelper.GenerateSlug(category.Name);
+        }
 
         if (await categoryRepository.ExistsAsync(category.Name, category.Slug))
         {

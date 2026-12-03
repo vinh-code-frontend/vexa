@@ -37,16 +37,4 @@ public static class AppMigrationExtension
         logger.LogInformation("Database migrations applied successfully.");
     }
 
-    public static async Task ApplySeedAsync(this WebApplication app, string[] args)
-    {
-        if (args.Contains("seed"))
-        {
-            using IServiceScope scope = app.Services.CreateScope();
-
-            IServiceProvider services = scope.ServiceProvider;
-            await DatabaseSeeder.SeedAsync(services);
-
-            return;
-        }
-    }
 }

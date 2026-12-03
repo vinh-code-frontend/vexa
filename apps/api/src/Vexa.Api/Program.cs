@@ -39,7 +39,6 @@ try
     WebApplication app = builder.Build();
 
     await app.ApplyMigrationsAsync();
-    await app.ApplySeedAsync(args);
 
     app.UseDevOpenApi();
 

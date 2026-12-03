@@ -19,6 +19,7 @@ module.exports = {
         "agent",
         "lint",
         "skill",
+        "tool"
       ],
     ],
 
