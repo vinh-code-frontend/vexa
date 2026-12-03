@@ -8,6 +8,7 @@ public class CategoryListRequest : ListRequest
 public class CreateCategoryRequest
 {
     public required string Name { get; set; }
+    public string? Slug { get; set; } = string.Empty;
     public string? Description { get; set; }
     public bool IsActive { get; set; } = true;
     public int? DisplayOrder { get; set; }

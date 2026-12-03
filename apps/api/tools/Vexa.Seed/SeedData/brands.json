@@ -1,0 +1,58 @@
+[
+  {
+    "name": "Apple",
+    "slug": "apple",
+    "description": "Thương hiệu công nghệ Apple, nổi tiếng với các dòng điện thoại thông minh iPhone và hệ sinh thái thiết bị di động. Các sản phẩm của Apple được phát triển với hệ điều hành iOS, chú trọng thiết kế, hiệu năng, bảo mật và khả năng kết nối liền mạch giữa các thiết bị.",
+    "isActive": true,
+    "displayOrder": 1
+  },
+  {
+    "name": "Samsung",
+    "slug": "samsung",
+    "description": "Thương hiệu công nghệ Samsung với các dòng điện thoại thông minh Galaxy và nhiều thiết bị di động khác. Sản phẩm đa dạng về phân khúc, thiết kế và cấu hình, bao gồm các dòng Galaxy S, Galaxy Z, Galaxy A, đáp ứng nhiều nhu cầu sử dụng khác nhau.",
+    "isActive": true,
+    "displayOrder": 2
+  },
+  {
+    "name": "Xiaomi",
+    "slug": "xiaomi",
+    "description": "Thương hiệu công nghệ Xiaomi với các dòng điện thoại thông minh và thiết bị di động đa dạng. Sản phẩm nổi bật với cấu hình cạnh tranh, nhiều lựa chọn về thiết kế và mức giá, bao gồm các dòng Xiaomi, Redmi và POCO.",
+    "isActive": true,
+    "displayOrder": 3
+  },
+  {
+    "name": "OPPO",
+    "slug": "oppo",
+    "description": "Thương hiệu công nghệ chuyên phát triển điện thoại thông minh và các thiết bị điện tử tiêu dùng. OPPO chú trọng thiết kế hiện đại, công nghệ camera, khả năng chụp ảnh chân dung, sạc nhanh và trải nghiệm sử dụng thông minh. Các dòng điện thoại nổi bật bao gồm Find Series, Reno Series và A Series, đáp ứng đa dạng nhu cầu từ cao cấp đến phổ thông.",
+    "isActive": true,
+    "displayOrder": 4
+  },
+  {
+    "name": "vivo",
+    "slug": "vivo",
+    "description": "Thương hiệu công nghệ chuyên sản xuất điện thoại thông minh và các thiết bị di động. vivo nổi bật với công nghệ camera, khả năng chụp ảnh chân dung, thiết kế tinh tế và những cải tiến về trải nghiệm hình ảnh. Các dòng điện thoại tiêu biểu bao gồm X Series, V Series và Y Series, phục vụ nhiều phân khúc khách hàng và nhu cầu sử dụng khác nhau.",
+    "isActive": true,
+    "displayOrder": 5
+  },
+  {
+    "name": "realme",
+    "slug": "realme",
+    "description": "Thương hiệu công nghệ tập trung phát triển điện thoại thông minh với thiết kế trẻ trung, cấu hình cạnh tranh và mức giá phù hợp với nhiều đối tượng người dùng. realme chú trọng hiệu năng, trải nghiệm chơi game, công nghệ sạc nhanh và thời lượng pin. Các dòng sản phẩm nổi bật bao gồm GT Series, Number Series và C Series, đáp ứng nhu cầu từ hiệu năng cao đến sử dụng hằng ngày.",
+    "isActive": true,
+    "displayOrder": 6
+  },
+  {
+    "name": "HONOR",
+    "slug": "honor",
+    "description": "Thương hiệu công nghệ chuyên phát triển điện thoại thông minh và các thiết bị thuộc hệ sinh thái công nghệ thông minh. HONOR tập trung vào thiết kế, hiệu năng, công nghệ màn hình, camera, thời lượng pin và các tính năng trí tuệ nhân tạo. Các dòng điện thoại nổi bật bao gồm Magic Series với những sản phẩm cao cấp và điện thoại màn hình gập, N Series và X Series với nhiều lựa chọn ở các phân khúc khác nhau.",
+    "isActive": true,
+    "displayOrder": 7
+  },
+  {
+    "name": "Nokia",
+    "slug": "nokia",
+    "description": "Thương hiệu điện thoại có lịch sử lâu đời, được biết đến với các sản phẩm chú trọng độ bền, thiết kế thực dụng và trải nghiệm sử dụng đơn giản. Danh mục điện thoại mang thương hiệu Nokia bao gồm điện thoại phổ thông với bàn phím vật lý, các thiết bị tập trung vào nhu cầu nghe gọi và một số dòng điện thoại thông minh. Sản phẩm phù hợp với người dùng ưu tiên tính ổn định, sự tiện lợi và các chức năng liên lạc cơ bản.",
+    "isActive": true,
+    "displayOrder": 8
+  }
+]

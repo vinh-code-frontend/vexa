@@ -1,0 +1,20 @@
+﻿
+<Project Sdk="Microsoft.NET.Sdk.Web">
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <UserSecretsId>30daeb33-9550-4ebd-88a4-84ed5ab8c496</UserSecretsId>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\src\Vexa.Infrastructure\Vexa.Infrastructure.csproj" />
+        <PackageReference Include="BCrypt.Net-Next" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Update="SeedData\*.json" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+</Project>

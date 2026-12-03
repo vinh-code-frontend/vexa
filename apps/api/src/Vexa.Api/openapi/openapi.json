@@ -1713,6 +1713,12 @@
           "name": {
             "type": "string"
           },
+          "slug": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
           "description": {
             "type": [
               "null",

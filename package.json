@@ -20,7 +20,7 @@
     "mgt:add": "node scripts/add-migration.mjs",
     "mgt:remove": "node scripts/remove-migration.mjs",
     "db:up": "node scripts/update-database.mjs",
-    "db:seed": "node scripts/database-seeder.mjs"
+    "db:seed": "cd apps/api/tools/Vexa.Seed && dotnet run --environment Development"
   },
   "keywords": [],
   "author": "",
