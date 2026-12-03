@@ -203,6 +203,17 @@
       "title": "Thương hiệu",
       "description": "Quản lý hồ sơ, logo và thứ tự hiển thị của thương hiệu."
     },
+    "edit-page": {
+      "title": "Chỉnh sửa hồ sơ thương hiệu",
+      "description": "Chỉnh sửa thông tin và logo thương hiệu.",
+      "details-title": "Thông tin thương hiệu",
+      "details-description": "Thông tin cốt lõi được sử dụng trong danh mục.",
+      "slug-taken": "Slug '{{slug}}' đã được sử dụng.",
+      "slug-help": "Hãy chọn slug khác.",
+      "public-url": "URL công khai: vexa.co/brands/{{slug}}",
+      "active": "Đang hoạt động",
+      "active-description": "Bật hoặc tắt thương hiệu này."
+    },
     "errors": {
       "load-title": "Không thể tải danh sách thương hiệu",
       "delete-title": "Không thể xóa thương hiệu"
@@ -263,6 +274,7 @@
       "name": "Tên thương hiệu",
       "name-required": "Vui lòng nhập tên thương hiệu.",
       "name-placeholder": "Nhập tên thương hiệu",
+      "slug": "Slug",
       "slug-preview": "Xem trước slug",
       "slug-prefix": "vexa.co/brands",
       "description-label": "Mô tả thương hiệu",

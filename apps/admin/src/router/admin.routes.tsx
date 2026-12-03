@@ -10,7 +10,7 @@ import {
 } from '@ant-design/icons';
 import { Navigate, type RouteObject } from 'react-router';
 
-import { BrandDetailPage, BrandPage } from '@/features/brand';
+import { BrandDetailPage, BrandPage, EditBrandPage } from '@/features/brand';
 import { CategoryPage, CategoryFormPage } from '@/features/category';
 import { ProductDetailPage, ProductFormPage, ProductListPage } from '@/features/product';
 import { UserPage } from '@/features/user';
@@ -76,6 +76,11 @@ export const adminNavItems: AdminNavItem[] = [
     path: 'brand/:id',
     label: i18n.t('sidebar.brand'),
     element: <BrandDetailPage />,
+  },
+  {
+    path: 'brand/:id/edit',
+    label: i18n.t('sidebar.brand'),
+    element: <EditBrandPage />,
   },
   {
     path: 'category',

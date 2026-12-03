@@ -1,15 +1,13 @@
 import { PictureOutlined } from '@ant-design/icons';
 import { Alert, Button, Card, Tabs, Tag, Typography } from 'antd';
-import { useState } from 'react';
-import { useParams } from 'react-router';
+import { useNavigate, useParams } from 'react-router';
 
 import { useGetApiAdminBrandsId } from '@/api';
-import { BrandFormDrawer } from '@/features/brand/components';
 import i18n from '@/i18n';
 import { Loading, QueryErrorAlert } from '@/shared/components/ui';
 
 const BrandDetailPage = () => {
-  const [isEditDrawerOpen, setIsEditDrawerOpen] = useState(false);
+  const navigate = useNavigate();
   const { id } = useParams();
   const brandId = Number(id);
   const hasValidBrandId = Number.isSafeInteger(brandId) && brandId > 0;
@@ -82,7 +80,7 @@ const BrandDetailPage = () => {
           type="primary"
           size="small"
           style={{ height: 28, borderRadius: 6, paddingInline: 12, fontSize: 13 }}
-          onClick={() => setIsEditDrawerOpen(true)}
+          onClick={() => navigate(`/brand/${brandId}/edit`)}
         >
           {i18n.t('brands.detail.actions.edit')}
         </Button>
@@ -211,11 +209,6 @@ const BrandDetailPage = () => {
           { key: 'settings', label: i18n.t('sidebar.setting'), children: null },
           { key: 'activity', label: i18n.t('brands.detail.tabs.activity'), children: null },
         ]}
-      />
-      <BrandFormDrawer
-        open={isEditDrawerOpen}
-        brand={brand}
-        onClose={() => setIsEditDrawerOpen(false)}
       />
     </main>
   );

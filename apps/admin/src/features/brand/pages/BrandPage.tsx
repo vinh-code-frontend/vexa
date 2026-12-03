@@ -2,7 +2,6 @@ import { PlusOutlined, SwapOutlined } from '@ant-design/icons';
 import { useQueryClient } from '@tanstack/react-query';
 import { Button, Tabs, Typography } from 'antd';
 import { useState } from 'react';
-
 import { BRAND_PAGE_SIZE } from '../components/BrandTable';
 
 import {

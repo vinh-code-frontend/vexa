@@ -1,0 +1,170 @@
+.brand-edit-page {
+  display: flex;
+  min-height: calc(100dvh - 104px);
+  flex-direction: column;
+  gap: 12px;
+  background: #f8f9fa;
+  padding: 4px 0;
+}
+
+.brand-edit-page__heading {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-edit-page__card {
+  overflow: hidden;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.brand-edit-page__card-header {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid #e9ecef;
+  padding: 12px 16px;
+}
+
+.brand-edit-page__status {
+  margin: 0;
+  border: 0;
+  border-radius: 999px;
+  font-size: 10px;
+  line-height: 18px;
+}
+
+.brand-edit-page__form {
+  padding: 12px 16px 16px;
+}
+
+.brand-edit-page__form .ant-form-item {
+  margin-bottom: 8px;
+}
+
+.brand-edit-page__url-hint {
+  display: block;
+  margin: -4px 0 8px;
+  font-size: 11px;
+}
+
+.brand-edit-page__slug-error {
+  display: grid;
+  grid-template-areas:
+    'icon message'
+    '. help';
+  grid-template-columns: 12px minmax(0, 1fr);
+  gap: 2px 7px;
+  margin: 0 0 8px;
+  border: 1px solid #ff4d4f;
+  border-radius: 6px;
+  background: #fff2f0;
+  padding: 5px 10px;
+}
+
+.brand-edit-page__slug-error-icon {
+  grid-area: icon;
+  margin-top: 1px;
+  color: #ff4d4f;
+  font-size: 12px;
+}
+
+.brand-edit-page__slug-error-message {
+  grid-area: message;
+  color: #ff4d4f;
+  font-size: 11px;
+}
+
+.brand-edit-page__slug-error-help {
+  grid-area: help;
+  color: #8c8c8c;
+  font-size: 10px;
+}
+
+.brand-edit-page__slug-error > .ant-typography {
+  display: block;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.brand-edit-page__settings {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 1fr);
+  gap: 16px;
+}
+
+.brand-edit-page__settings > .ant-form-item {
+  margin-bottom: 0;
+}
+
+.brand-edit-page__side-fields {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-edit-page__side-fields .ant-input-number {
+  width: 112px;
+}
+
+.brand-edit-page__active-control {
+  display: flex;
+  min-height: 24px;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-edit-page__active-hint {
+  margin-top: -6px;
+  font-size: 11px;
+}
+
+.brand-edit-page .brand-logo-uploader {
+  gap: 8px;
+  border: 0;
+  padding: 0;
+}
+
+.brand-edit-page .brand-logo-uploader__tabs {
+  gap: 4px;
+}
+
+.brand-edit-page .brand-logo-uploader__tab {
+  min-height: 26px;
+  padding-inline: 9px;
+  font-size: 11px;
+}
+
+.brand-edit-page .brand-logo-uploader__preview {
+  min-height: 52px;
+  padding: 8px;
+}
+
+.brand-edit-page .brand-logo-uploader__thumbnail {
+  width: 36px;
+  height: 36px;
+}
+
+.brand-edit-page .brand-logo-uploader__filename {
+  font-size: 11px;
+}
+
+.brand-edit-page .brand-logo-uploader__source {
+  font-size: 10px;
+}
+
+.brand-edit-page__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  border-top: 1px solid #e9ecef;
+  padding: 12px 16px;
+}
+
+@media (max-width: 640px) {
+  .brand-edit-page__settings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
