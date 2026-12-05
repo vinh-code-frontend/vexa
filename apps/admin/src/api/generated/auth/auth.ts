@@ -13,12 +13,12 @@ import type {
   VerifyResetPasswordTokenRequest,
 } from './model';
 
-import { httpClient } from '../../axios/instance';
+import { apiClient } from '../../axios/instance';
 import type { BodyType } from '../../axios/instance';
 
 export const getAuth = () => {
   const postApiAdminAuthRegister = (registerRequest: BodyType<RegisterRequest>) => {
-    return httpClient<boolean>({
+    return apiClient<boolean>({
       url: `/api/admin/auth/register`,
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -26,7 +26,7 @@ export const getAuth = () => {
     });
   };
   const postApiAdminAuthLogin = (loginRequest: BodyType<LoginRequest>) => {
-    return httpClient<LoginResponse>({
+    return apiClient<LoginResponse>({
       url: `/api/admin/auth/login`,
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -34,12 +34,12 @@ export const getAuth = () => {
     });
   };
   const postApiAdminAuthRefresh = () => {
-    return httpClient<LoginResponse>({ url: `/api/admin/auth/refresh`, method: 'POST' });
+    return apiClient<LoginResponse>({ url: `/api/admin/auth/refresh`, method: 'POST' });
   };
   const postApiAdminAuthForgotPassowrd = (
     forgotPasswordRequest: BodyType<ForgotPasswordRequest>,
   ) => {
-    return httpClient<void>({
+    return apiClient<void>({
       url: `/api/admin/auth/forgot-passowrd`,
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -49,7 +49,7 @@ export const getAuth = () => {
   const postApiAdminAuthVerifyResetPasswordToken = (
     verifyResetPasswordTokenRequest: BodyType<VerifyResetPasswordTokenRequest>,
   ) => {
-    return httpClient<void>({
+    return apiClient<void>({
       url: `/api/admin/auth/verify-reset-password-token`,
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -57,7 +57,7 @@ export const getAuth = () => {
     });
   };
   const postApiAdminAuthResetPassword = (resetPasswordRequest: BodyType<ResetPasswordRequest>) => {
-    return httpClient<void>({
+    return apiClient<void>({
       url: `/api/admin/auth/reset-password`,
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

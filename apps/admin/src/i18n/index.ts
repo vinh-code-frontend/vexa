@@ -14,7 +14,7 @@ i18n.use(initReactI18next).init({
     },
   },
 
-  lng: 'en',
+  lng: 'vi',
   fallbackLng: 'vi',
 
   interpolation: {

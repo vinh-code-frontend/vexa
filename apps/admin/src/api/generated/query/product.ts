@@ -28,7 +28,7 @@ import type {
   UpdateProductRequest,
 } from './model';
 
-import { httpClient } from '../../axios/instance';
+import { apiClient } from '../../axios/instance';
 import type { ErrorType, BodyType } from '../../axios/instance';
 
 const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKey: K } => {
@@ -47,7 +47,7 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
 };
 
 export const getApiAdminProducts = (params?: GetApiAdminProductsParams, signal?: AbortSignal) => {
-  return httpClient<PaginationResponseOfProductResponse>({
+  return apiClient<PaginationResponseOfProductResponse>({
     url: `/api/admin/products`,
     method: 'GET',
     params,
@@ -167,7 +167,7 @@ export const postApiAdminProducts = (
   createProductRequest: BodyType<CreateProductRequest>,
   signal?: AbortSignal,
 ) => {
-  return httpClient<ProductDetailResponse>({
+  return apiClient<ProductDetailResponse>({
     url: `/api/admin/products`,
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -239,7 +239,7 @@ export const usePostApiAdminProducts = <TError = ErrorType<unknown>, TContext = 
   return useMutation(getPostApiAdminProductsMutationOptions(options), queryClient);
 };
 export const getApiAdminProductsId = (id: number, signal?: AbortSignal) => {
-  return httpClient<ProductDetailResponse>({
+  return apiClient<ProductDetailResponse>({
     url: `/api/admin/products/${id}`,
     method: 'GET',
     signal,
@@ -362,7 +362,7 @@ export const putApiAdminProductsId = (
   updateProductRequest: BodyType<UpdateProductRequest>,
   signal?: AbortSignal,
 ) => {
-  return httpClient<ProductDetailResponse>({
+  return apiClient<ProductDetailResponse>({
     url: `/api/admin/products/${id}`,
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
@@ -437,7 +437,7 @@ export const usePutApiAdminProductsId = <TError = ErrorType<unknown>, TContext =
   return useMutation(getPutApiAdminProductsIdMutationOptions(options), queryClient);
 };
 export const deleteApiAdminProductsId = (id: number, signal?: AbortSignal) => {
-  return httpClient<void>({ url: `/api/admin/products/${id}`, method: 'DELETE', signal });
+  return apiClient<void>({ url: `/api/admin/products/${id}`, method: 'DELETE', signal });
 };
 
 export const getDeleteApiAdminProductsIdMutationKey = () => ['deleteApiAdminProductsId'] as const;

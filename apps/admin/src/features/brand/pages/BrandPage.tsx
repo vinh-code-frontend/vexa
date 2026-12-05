@@ -48,7 +48,7 @@ const BrandPage = () => {
     pageSize: BRAND_PAGE_SIZE,
   });
 
-  const brandPage = brandsQuery.data?.data;
+  const brandPage = brandsQuery.data;
   const brands = brandPage?.items ?? EMPTY_BRANDS;
   const totalCount = Number(brandPage?.totalCount ?? 0);
   const deletingBrandId = deleteBrandMutation.isPending

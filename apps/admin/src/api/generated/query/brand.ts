@@ -30,7 +30,7 @@ import type {
   UpdateBrandRequest,
 } from './model';
 
-import { httpClient } from '../../axios/instance';
+import { apiClient } from '../../axios/instance';
 import type { ErrorType, BodyType } from '../../axios/instance';
 
 const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKey: K } => {
@@ -49,7 +49,7 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
 };
 
 export const getApiAdminBrands = (params?: GetApiAdminBrandsParams, signal?: AbortSignal) => {
-  return httpClient<PaginationResponseOfBrandResponse>({
+  return apiClient<PaginationResponseOfBrandResponse>({
     url: `/api/admin/brands`,
     method: 'GET',
     params,
@@ -159,7 +159,7 @@ export const postApiAdminBrands = (
   createBrandRequest: BodyType<CreateBrandRequest>,
   signal?: AbortSignal,
 ) => {
-  return httpClient<BrandDetailResponse>({
+  return apiClient<BrandDetailResponse>({
     url: `/api/admin/brands`,
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -231,7 +231,7 @@ export const usePostApiAdminBrands = <TError = ErrorType<unknown>, TContext = un
   return useMutation(getPostApiAdminBrandsMutationOptions(options), queryClient);
 };
 export const getApiAdminBrandsId = (id: number, signal?: AbortSignal) => {
-  return httpClient<BrandDetailResponse>({ url: `/api/admin/brands/${id}`, method: 'GET', signal });
+  return apiClient<BrandDetailResponse>({ url: `/api/admin/brands/${id}`, method: 'GET', signal });
 };
 
 export const getGetApiAdminBrandsIdQueryKey = (id: number) => {
@@ -350,7 +350,7 @@ export const putApiAdminBrandsId = (
   updateBrandRequest: BodyType<UpdateBrandRequest>,
   signal?: AbortSignal,
 ) => {
-  return httpClient<BrandDetailResponse>({
+  return apiClient<BrandDetailResponse>({
     url: `/api/admin/brands/${id}`,
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
@@ -425,7 +425,7 @@ export const usePutApiAdminBrandsId = <TError = ErrorType<unknown>, TContext = u
   return useMutation(getPutApiAdminBrandsIdMutationOptions(options), queryClient);
 };
 export const deleteApiAdminBrandsId = (id: number, signal?: AbortSignal) => {
-  return httpClient<void>({ url: `/api/admin/brands/${id}`, method: 'DELETE', signal });
+  return apiClient<void>({ url: `/api/admin/brands/${id}`, method: 'DELETE', signal });
 };
 
 export const getDeleteApiAdminBrandsIdMutationKey = () => ['deleteApiAdminBrandsId'] as const;
@@ -494,7 +494,7 @@ export const postApiAdminBrandsStatus = (
   brandUpdateStatusRequest: BodyType<BrandUpdateStatusRequest>,
   signal?: AbortSignal,
 ) => {
-  return httpClient<BrandUpdateStatusResponse>({
+  return apiClient<BrandUpdateStatusResponse>({
     url: `/api/admin/brands/status`,
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

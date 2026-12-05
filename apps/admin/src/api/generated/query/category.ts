@@ -28,7 +28,7 @@ import type {
   UpdateCategoryRequest,
 } from './model';
 
-import { httpClient } from '../../axios/instance';
+import { apiClient } from '../../axios/instance';
 import type { ErrorType, BodyType } from '../../axios/instance';
 
 const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKey: K } => {
@@ -50,7 +50,7 @@ export const getApiAdminCategories = (
   params?: GetApiAdminCategoriesParams,
   signal?: AbortSignal,
 ) => {
-  return httpClient<ListResponseOfCategoryResponse>({
+  return apiClient<ListResponseOfCategoryResponse>({
     url: `/api/admin/categories`,
     method: 'GET',
     params,
@@ -170,7 +170,7 @@ export const postApiAdminCategories = (
   createCategoryRequest: BodyType<CreateCategoryRequest>,
   signal?: AbortSignal,
 ) => {
-  return httpClient<CategoryDetailResponse>({
+  return apiClient<CategoryDetailResponse>({
     url: `/api/admin/categories`,
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -242,7 +242,7 @@ export const usePostApiAdminCategories = <TError = ErrorType<unknown>, TContext 
   return useMutation(getPostApiAdminCategoriesMutationOptions(options), queryClient);
 };
 export const getApiAdminCategoriesId = (id: number, signal?: AbortSignal) => {
-  return httpClient<CategoryDetailResponse>({
+  return apiClient<CategoryDetailResponse>({
     url: `/api/admin/categories/${id}`,
     method: 'GET',
     signal,
@@ -366,7 +366,7 @@ export const putApiAdminCategoriesId = (
   updateCategoryRequest: BodyType<UpdateCategoryRequest>,
   signal?: AbortSignal,
 ) => {
-  return httpClient<CategoryDetailResponse>({
+  return apiClient<CategoryDetailResponse>({
     url: `/api/admin/categories/${id}`,
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
@@ -441,7 +441,7 @@ export const usePutApiAdminCategoriesId = <TError = ErrorType<unknown>, TContext
   return useMutation(getPutApiAdminCategoriesIdMutationOptions(options), queryClient);
 };
 export const deleteApiAdminCategoriesId = (id: number, signal?: AbortSignal) => {
-  return httpClient<void>({ url: `/api/admin/categories/${id}`, method: 'DELETE', signal });
+  return apiClient<void>({ url: `/api/admin/categories/${id}`, method: 'DELETE', signal });
 };
 
 export const getDeleteApiAdminCategoriesIdMutationKey = () =>

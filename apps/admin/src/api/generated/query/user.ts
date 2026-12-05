@@ -22,7 +22,7 @@ import type {
 
 import type { CreateUserRequest, CreateUserResponse, UserResponse } from './model';
 
-import { httpClient } from '../../axios/instance';
+import { apiClient } from '../../axios/instance';
 import type { ErrorType, BodyType } from '../../axios/instance';
 
 const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKey: K } => {
@@ -41,7 +41,7 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
 };
 
 export const getApiAdminUsers = (signal?: AbortSignal) => {
-  return httpClient<UserResponse[]>({ url: `/api/admin/users`, method: 'GET', signal });
+  return apiClient<UserResponse[]>({ url: `/api/admin/users`, method: 'GET', signal });
 };
 
 export const getGetApiAdminUsersQueryKey = () => {
@@ -137,7 +137,7 @@ export const postApiAdminUsers = (
   createUserRequest: BodyType<CreateUserRequest>,
   signal?: AbortSignal,
 ) => {
-  return httpClient<CreateUserResponse>({
+  return apiClient<CreateUserResponse>({
     url: `/api/admin/users`,
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -209,7 +209,7 @@ export const usePostApiAdminUsers = <TError = ErrorType<unknown>, TContext = unk
   return useMutation(getPostApiAdminUsersMutationOptions(options), queryClient);
 };
 export const getApiAdminUsersId = (id: string, signal?: AbortSignal) => {
-  return httpClient<UserResponse>({ url: `/api/admin/users/${id}`, method: 'GET', signal });
+  return apiClient<UserResponse>({ url: `/api/admin/users/${id}`, method: 'GET', signal });
 };
 
 export const getGetApiAdminUsersIdQueryKey = (id: string) => {
@@ -316,7 +316,7 @@ export function useGetApiAdminUsersId<
 }
 
 export const deleteApiAdminUsersId = (id: string, signal?: AbortSignal) => {
-  return httpClient<void>({ url: `/api/admin/users/${id}`, method: 'DELETE', signal });
+  return apiClient<void>({ url: `/api/admin/users/${id}`, method: 'DELETE', signal });
 };
 
 export const getDeleteApiAdminUsersIdMutationKey = () => ['deleteApiAdminUsersId'] as const;

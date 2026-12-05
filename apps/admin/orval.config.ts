@@ -4,7 +4,7 @@ const target = '../api/src/Vexa.Api/openapi/admin.openapi.json';
 
 const mutator = {
   path: './src/api/axios/instance.ts',
-  name: 'httpClient',
+  name: 'apiClient',
 };
 
 export default defineConfig({

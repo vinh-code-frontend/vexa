@@ -20,8 +20,8 @@ const CategoryPage = () => {
   const searchTerm = debouncedSearch?.trim();
   const categoriesQuery = useGetApiAdminCategories(searchTerm ? { search: searchTerm } : undefined);
   const allCategoriesQuery = useGetApiAdminCategories();
-  const categories = categoriesQuery.data?.data?.items ?? EMPTY_CATEGORIES;
-  const allCategories = allCategoriesQuery.data?.data?.items ?? EMPTY_CATEGORIES;
+  const categories = categoriesQuery.data?.items ?? EMPTY_CATEGORIES;
+  const allCategories = allCategoriesQuery.data?.items ?? EMPTY_CATEGORIES;
 
   //Temporary
   const filteredCategories = useMemo(() => {

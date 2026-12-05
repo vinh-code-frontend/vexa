@@ -1,7 +1,10 @@
+import { useGetApiAdminProducts } from '@/api';
 import { DeleteIcon, EditIcon } from '@/shared/components/motions';
 import { Card } from 'antd';
 
 const ProductListPage = () => {
+  const { data: products } = useGetApiAdminProducts();
+  console.log(products);
   return (
     <div>
       <Card>

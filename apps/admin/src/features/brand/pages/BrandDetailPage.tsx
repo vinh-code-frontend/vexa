@@ -14,7 +14,7 @@ const BrandDetailPage = () => {
   const brandQuery = useGetApiAdminBrandsId(brandId, {
     query: { enabled: hasValidBrandId },
   });
-  const brand = brandQuery.data?.data;
+  const brand = brandQuery.data;
 
   if (!hasValidBrandId) {
     return <Alert type="error" showIcon title={i18n.t('brands.detail.errors.invalid-id')} />;

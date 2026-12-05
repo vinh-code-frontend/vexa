@@ -42,7 +42,7 @@ const UserPage = () => {
   const [role, setRole] = useState('All Roles');
   const [status, setStatus] = useState('All Statuses');
 
-  const users = useMemo(() => (usersQuery.data?.data ?? []).map(mapUser), [usersQuery.data]);
+  const users = useMemo(() => (usersQuery.data ?? []).map(mapUser), [usersQuery.data]);
 
   const toggleRow = (id: string) => {
     setSelectedIds((current) =>

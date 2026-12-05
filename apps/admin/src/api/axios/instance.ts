@@ -1,4 +1,4 @@
-import axios, { AxiosError } from 'axios';
+import axios, { AxiosError, type AxiosRequestConfig } from 'axios';
 
 declare module 'axios' {
   interface AxiosRequestConfig {
@@ -33,6 +33,9 @@ export const httpClient = axios.create({
   },
   withCredentials: true,
 });
+
+export const apiClient = <T>(config: AxiosRequestConfig): Promise<T> =>
+  httpClient.request<T>(config).then((response) => response.data);
 
 httpClient.interceptors.request.use(async (config) => {
   const accessToken = getAccessToken();
