@@ -23,6 +23,8 @@ public class ProductConfiguration : IEntityTypeConfiguration<ProductEntity>
         builder.HasIndex(e => e.Name).IsUnique();
         builder.Property(e => e.Slug).IsRequired().HasMaxLength(100);
         builder.HasIndex(e => e.Slug).IsUnique();
+        builder.Property(e => e.Code).IsRequired().HasMaxLength(100);
+        builder.HasIndex(e => e.Code).IsUnique();
         builder.Property(e => e.Description).HasMaxLength(500);
 
         builder.HasOne<BrandEntity>()

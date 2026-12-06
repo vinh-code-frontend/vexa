@@ -15,4 +15,7 @@ public class AppDbContext : DbContext
     public DbSet<BrandEntity> Brands => Set<BrandEntity>();
     public DbSet<CategoryEntity> Categories => Set<CategoryEntity>();
     public DbSet<ProductEntity> Products => Set<ProductEntity>();
+    public DbSet<ProductDetailEntity> ProductDetails => Set<ProductDetailEntity>();
+    public DbSet<ProductVariantEntity> ProductVariants => Set<ProductVariantEntity>();
+    public DbSet<ProductMediaEntity> ProductMedias => Set<ProductMediaEntity>();
 }

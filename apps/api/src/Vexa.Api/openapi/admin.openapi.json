@@ -1151,6 +1151,51 @@
         ]
       }
     },
+    "/api/admin/products/draft": {
+      "post": {
+        "tags": [
+          "Product"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
+    "/api/admin/products/{id}/draft": {
+      "post": {
+        "tags": [
+          "Product"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
     "/api/admin/users": {
       "get": {
         "tags": [
@@ -1694,6 +1739,18 @@
               "null",
               "string"
             ]
+          },
+          "code": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "slug": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -1889,7 +1946,8 @@
       "ProductDetailResponse": {
         "required": [
           "name",
-          "slug"
+          "slug",
+          "code"
         ],
         "type": "object",
         "properties": {
@@ -1934,6 +1992,9 @@
           "slug": {
             "type": "string"
           },
+          "code": {
+            "type": "string"
+          },
           "description": {
             "type": [
               "null",
@@ -1945,7 +2006,8 @@
       "ProductResponse": {
         "required": [
           "name",
-          "slug"
+          "slug",
+          "code"
         ],
         "type": "object",
         "properties": {
@@ -1977,6 +2039,9 @@
             "type": "string"
           },
           "slug": {
+            "type": "string"
+          },
+          "code": {
             "type": "string"
           },
           "description": {
@@ -2101,6 +2166,14 @@
       "UpdateProductRequest": {
         "type": "object",
         "properties": {
+          "id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
           "brandId": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
             "type": [
@@ -2118,6 +2191,12 @@
             "format": "int32"
           },
           "description": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "code": {
             "type": [
               "null",
               "string"

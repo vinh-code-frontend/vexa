@@ -14,6 +14,7 @@ export interface ProductResponse {
   categoryId?: number | string;
   name: string;
   slug: string;
+  code: string;
   /** @nullable */
   description?: string | null;
 }

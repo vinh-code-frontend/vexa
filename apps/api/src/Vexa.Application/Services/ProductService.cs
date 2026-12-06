@@ -14,7 +14,10 @@ public class ProductService(
 
         ProductEntity product = mapper.Map<ProductEntity>(request);
         product.Name = request.Name.Trim();
-        product.Slug = SlugHelper.GenerateSlug(product.Name);
+        if (string.IsNullOrWhiteSpace(request.Slug))
+        {
+            product.Slug = SlugHelper.GenerateSlug(product.Name);
+        }
 
         if (await productRepository.ExistsAsync(product.Name, product.Slug))
         {

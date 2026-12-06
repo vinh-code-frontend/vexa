@@ -12,4 +12,6 @@ export interface UpdateProductRequest {
   categoryId?: number | string;
   /** @nullable */
   description?: string | null;
+  /** @nullable */
+  code?: string | null;
 }

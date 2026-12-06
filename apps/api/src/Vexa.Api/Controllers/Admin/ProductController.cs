@@ -38,4 +38,16 @@ public class AdminProductController(IProductService productService) : AdminApiCo
         await productService.DeleteAsync(id);
         return NoContent();
     }
+
+    [HttpPost("draft")]
+    public async Task AddDraftAsync()
+    {
+
+    }
+
+    [HttpPost("{id:int}/draft")]
+    public async Task UpdateDraftAsync()
+    {
+
+    }
 }

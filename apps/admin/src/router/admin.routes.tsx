@@ -38,7 +38,7 @@ export const productNavItems: AdminNavItem[] = [
     path: 'product/:id',
     label: i18n.t('sidebar.product'),
     icon: AppstoreOutlined,
-    element: <ProductFormPage mode="create" />,
+    element: <ProductDetailPage />,
   },
   {
     path: 'product/:id/edit',
@@ -50,7 +50,7 @@ export const productNavItems: AdminNavItem[] = [
     path: 'product/new',
     label: i18n.t('sidebar.product'),
     icon: AppstoreOutlined,
-    element: <ProductDetailPage />,
+    element: <ProductFormPage mode="create" />,
   },
 ];
 

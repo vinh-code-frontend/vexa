@@ -13,4 +13,8 @@ export interface CreateProductRequest {
   categoryId?: number | string;
   /** @nullable */
   description?: string | null;
+  /** @nullable */
+  code?: string | null;
+  /** @nullable */
+  slug?: string | null;
 }

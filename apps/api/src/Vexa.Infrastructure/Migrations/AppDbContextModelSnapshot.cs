@@ -193,6 +193,43 @@ namespace Vexa.Infrastructure.Migrations
                     b.ToTable("PasswordResetTokens");
                 });
 
+            modelBuilder.Entity("Vexa.Domain.Entities.ProductDetailEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("AddressCount")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Dimensions")
+                        .HasColumnType("text");
+
+                    b.Property<string>("OS")
+                        .HasColumnType("text");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateOnly?>("ReleaseDate")
+                        .HasColumnType("date");
+
+                    b.Property<int?>("Weight")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("WeightUnit")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId")
+                        .IsUnique();
+
+                    b.ToTable("ProductDetails");
+                });
+
             modelBuilder.Entity("Vexa.Domain.Entities.ProductEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -206,6 +243,11 @@ namespace Vexa.Infrastructure.Migrations
 
                     b.Property<int>("CategoryId")
                         .HasColumnType("integer");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
 
                     b.Property<DateTime>("CreatedAt")
                         .ValueGeneratedOnAdd()
@@ -227,10 +269,16 @@ namespace Vexa.Infrastructure.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
+                    b.Property<int>("Process")
+                        .HasColumnType("integer");
+
                     b.Property<string>("Slug")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .ValueGeneratedOnUpdate()
@@ -243,6 +291,9 @@ namespace Vexa.Infrastructure.Migrations
 
                     b.HasIndex("CategoryId");
 
+                    b.HasIndex("Code")
+                        .IsUnique();
+
                     b.HasIndex("DeletedAt");
 
                     b.HasIndex("Name")
@@ -252,6 +303,108 @@ namespace Vexa.Infrastructure.Migrations
                         .IsUnique();
 
                     b.ToTable("Products");
+                });
+
+            modelBuilder.Entity("Vexa.Domain.Entities.ProductMediaEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Data")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("IsPrimary")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("Order")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("ProductVariantId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.HasIndex("ProductVariantId");
+
+                    b.ToTable("ProductMedias");
+                });
+
+            modelBuilder.Entity("Vexa.Domain.Entities.ProductVariantEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ActualRom")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Battery")
+                        .HasColumnType("text");
+
+                    b.Property<int>("CostPrice")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Cpu")
+                        .HasColumnType("text");
+
+                    b.Property<string>("CpuSpeed")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Gpu")
+                        .HasColumnType("text");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Ram")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Rom")
+                        .HasColumnType("text");
+
+                    b.Property<int?>("ScreenResolutionId")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("ScreenSizeId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("SellingPrice")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Sku")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("ProductVariants");
                 });
 
             modelBuilder.Entity("Vexa.Domain.Entities.RefreshTokenEntity", b =>
@@ -367,6 +520,15 @@ namespace Vexa.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("Vexa.Domain.Entities.ProductDetailEntity", b =>
+                {
+                    b.HasOne("Vexa.Domain.Entities.ProductEntity", null)
+                        .WithOne("ProductDetailEntity")
+                        .HasForeignKey("Vexa.Domain.Entities.ProductDetailEntity", "ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Vexa.Domain.Entities.ProductEntity", b =>
                 {
                     b.HasOne("Vexa.Domain.Entities.BrandEntity", null)
@@ -379,6 +541,30 @@ namespace Vexa.Infrastructure.Migrations
                         .WithMany()
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Vexa.Domain.Entities.ProductMediaEntity", b =>
+                {
+                    b.HasOne("Vexa.Domain.Entities.ProductEntity", null)
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Vexa.Domain.Entities.ProductVariantEntity", null)
+                        .WithMany("ProductMediaEntities")
+                        .HasForeignKey("ProductVariantId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Vexa.Domain.Entities.ProductVariantEntity", b =>
+                {
+                    b.HasOne("Vexa.Domain.Entities.ProductEntity", null)
+                        .WithMany("ProductVariantEntities")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
@@ -396,6 +582,18 @@ namespace Vexa.Infrastructure.Migrations
             modelBuilder.Entity("Vexa.Domain.Entities.CategoryEntity", b =>
                 {
                     b.Navigation("Children");
+                });
+
+            modelBuilder.Entity("Vexa.Domain.Entities.ProductEntity", b =>
+                {
+                    b.Navigation("ProductDetailEntity");
+
+                    b.Navigation("ProductVariantEntities");
+                });
+
+            modelBuilder.Entity("Vexa.Domain.Entities.ProductVariantEntity", b =>
+                {
+                    b.Navigation("ProductMediaEntities");
                 });
 
             modelBuilder.Entity("Vexa.Domain.Entities.UserEntity", b =>
