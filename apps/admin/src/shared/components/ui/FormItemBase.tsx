@@ -1,12 +1,9 @@
 import { type FormItemProps, Form } from 'antd';
-import type { ReactElement } from 'react';
+import type { PropsWithChildren } from 'react';
 
-const FormItemBase = <T,>({
-  children,
-  ...props
-}: FormItemProps<T> & {
-  children: ReactElement;
-}) => {
+type FromItemBaseProps<T> = PropsWithChildren<FormItemProps<T>>;
+
+const FormItemBase = <T,>({ children, ...props }: FromItemBaseProps<T>) => {
   return <Form.Item<T> {...props}>{children}</Form.Item>;
 };
 

@@ -14,6 +14,7 @@ public class ProductService(
 
         ProductEntity product = mapper.Map<ProductEntity>(request);
         product.Name = request.Name.Trim();
+
         if (string.IsNullOrWhiteSpace(request.Slug))
         {
             product.Slug = SlugHelper.GenerateSlug(product.Name);

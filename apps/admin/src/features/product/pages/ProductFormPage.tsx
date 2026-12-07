@@ -1,4 +1,5 @@
 import ProductBasicForm from '../components/ProductBasicForm';
+import { ProductContextProvider } from '../contexts';
 
 type ProductFormPageProps = {
   mode: 'create' | 'edit';
@@ -6,12 +7,14 @@ type ProductFormPageProps = {
 
 const ProductFormPage = ({ mode }: ProductFormPageProps) => {
   return (
-    <div>
-      <h2>ProductFormPage</h2>
-      <p>{mode}</p>
+    <ProductContextProvider>
+      <div>
+        <h2>ProductFormPage</h2>
+        <p>{mode}</p>
 
-      <ProductBasicForm />
-    </div>
+        <ProductBasicForm />
+      </div>
+    </ProductContextProvider>
   );
 };
 

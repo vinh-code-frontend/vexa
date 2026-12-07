@@ -1,4 +1,3 @@
-
 namespace Vexa.Domain.Entities;
 
 public enum WeightUnit

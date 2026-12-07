@@ -1,5 +1,6 @@
 namespace Vexa.Domain.Entities;
 
+
 public class ProductMediaEntity
 {
     public int Id { get; set; }
@@ -8,6 +9,7 @@ public class ProductMediaEntity
     public string? Data { get; set; } = string.Empty;
     public bool IsPrimary { get; set; }
     public int Order { get; set; }
+    public MediaType Type { get; set; }
     public DateTime CreatedAt { get; set; }
     public DateTime? UpdatedAt { get; set; }
 }

@@ -32,6 +32,24 @@ public class AdminProductController(IProductService productService) : AdminApiCo
         return Ok(result);
     }
 
+    [HttpPut("{id:int}/detatil")]
+    public async Task UpdateDetailAsync([FromRoute] int id)
+    {
+
+    }
+
+    [HttpPost("{id:int}/variants")]
+    public async Task AddVariantAsync([FromRoute] int id)
+    {
+
+    }
+
+    [HttpPost("{productId:int}/variants/{variantId:int}")]
+    public async Task UpdateVariantAsync([FromRoute] int productId, [FromRoute] int variantId)
+    {
+
+    }
+
     [HttpDelete("{id:int}")]
     public async Task<ActionResult> DeleteAsync([FromRoute] int id)
     {
@@ -39,15 +57,5 @@ public class AdminProductController(IProductService productService) : AdminApiCo
         return NoContent();
     }
 
-    [HttpPost("draft")]
-    public async Task AddDraftAsync()
-    {
 
-    }
-
-    [HttpPost("{id:int}/draft")]
-    public async Task UpdateDraftAsync()
-    {
-
-    }
 }
