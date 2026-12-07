@@ -2,7 +2,7 @@ import { PictureOutlined } from '@ant-design/icons';
 import { Table, Tag, Typography } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 
 import BrandDeleteConfirmation from './BrandDeleteConfirmation';
 
@@ -35,7 +35,7 @@ const renderBrandDetails = (brand: QueryModels.BrandResponse) => (
     </div>
     {brand.id !== undefined && brand.id !== null ? (
       <Link
-        to={`/brand/${brand.id}`}
+        to={`/catalog/brand/${brand.id}`}
         state={{ name: brand.name }}
         title={brand.name}
         style={{
@@ -57,9 +57,9 @@ const getBrandKey = (brand: QueryModels.BrandResponse) =>
   brand.id == null ? brand.slug : String(brand.id);
 
 const getColumns = (
-  onEdit: (brand: QueryModels.BrandResponse) => void,
   onDelete: (brand: QueryModels.BrandResponse) => Promise<void>,
   deletingBrandId: number | null,
+  navigate: ReturnType<typeof useNavigate>,
 ): ColumnsType<QueryModels.BrandResponse> => [
   {
     title: i18n.t('brands.table.brand-details'),
@@ -93,7 +93,7 @@ const getColumns = (
     align: 'right',
     render: (_value, brand) => (
       <div className="flex items-center justify-end gap-3">
-        <EditIcon onClick={() => onEdit(brand)} />
+        <EditIcon onClick={() => navigate(`/catalog/brand/${brand.id}/edit`)} />
         <BrandDeleteConfirmation
           brand={brand}
           deletingBrandId={deletingBrandId}
@@ -110,12 +110,11 @@ const BrandTable = ({
   total,
   loading = false,
   deletingBrandId = null,
-  onEdit,
   onDelete,
   onPageChange,
 }: BrandTableProps) => {
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
-
+  const navigate = useNavigate();
   return (
     <>
       <Table<QueryModels.BrandResponse>
@@ -128,7 +127,7 @@ const BrandTable = ({
           }),
           onChange: (selectedRowKeys) => setSelectedIds(selectedRowKeys.map(String)),
         }}
-        columns={getColumns(onEdit, onDelete, deletingBrandId)}
+        columns={getColumns(onDelete, deletingBrandId, navigate)}
         dataSource={brands}
         pagination={false}
         loading={loading}

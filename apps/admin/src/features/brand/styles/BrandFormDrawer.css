@@ -61,6 +61,35 @@
   color: var(--color-primary);
 }
 
+.brand-logo-uploader__dragger .ant-upload-drag {
+  height: 56px;
+  border: 1px dashed #d0d5dd;
+  border-radius: 8px;
+  background: #fff;
+  padding: 0;
+}
+
+.brand-logo-uploader__dragger.has-error .ant-upload-drag,
+.brand-logo-uploader__dragger.has-error {
+  border-color: #f03e3e;
+}
+
+.brand-logo-uploader__dragger .ant-upload-drag-container {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-logo-uploader__drop-prompt {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #6c757d;
+  font-size: 14px;
+  line-height: 20px;
+}
+
 .brand-logo-uploader__tab:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;

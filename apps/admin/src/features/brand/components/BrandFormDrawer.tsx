@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { Button, Drawer, Form, Input, InputNumber, Typography } from 'antd';
+import { Button, Drawer, Form, Input, InputNumber, Switch, Typography } from 'antd';
 import { useEffect, useState } from 'react';
 import slugify from 'slugify';
 
@@ -15,15 +15,15 @@ import {
 import i18n from '@/i18n';
 import { QueryErrorAlert } from '@/shared/components/ui';
 
-
 import '../styles/BrandFormDrawer.css';
 
-type BrandFormValues = {
+export type BrandFormValues = {
   name: string;
   slug: string;
-  description?: string;
-  displayOrder?: number;
-  logoUrl?: string;
+  description?: string | null;
+  displayOrder?: number | string | null;
+  logoUrl?: string | null;
+  isActive?: boolean;
 };
 
 type BrandFormDrawerProps = {
@@ -37,6 +37,7 @@ const defaultValues: BrandFormValues = {
   slug: '',
   description: '',
   displayOrder: 1,
+  isActive: true,
 };
 
 const buildBrandSlug = (name: string) => slugify(name.trim(), { lower: true, strict: true });
@@ -53,6 +54,7 @@ const getBrandDefaultValues = (
     description: brand.description ?? '',
     displayOrder: Number(brand.displayOrder ?? 1),
     logoUrl: brand.logoUrl ?? '',
+    isActive: brand.isActive ?? true,
   };
 };
 
@@ -102,7 +104,8 @@ const BrandFormDrawer = ({ open, brand, onClose }: BrandFormDrawerProps) => {
       slug: normalizedSlug,
       description: values.description || null,
       displayOrder: values.displayOrder ?? 1,
-      logoUrl: values.logoUrl?.trim() || null,
+      logoUrl: values.logoUrl?.trim() || brand?.logoUrl?.trim() || null,
+      isActive: values.isActive ?? true,
     };
 
     try {
@@ -114,14 +117,14 @@ const BrandFormDrawer = ({ open, brand, onClose }: BrandFormDrawerProps) => {
 
         await updateBrandMutation.mutateAsync({
           id: brandId,
-          data: { ...payload, isActive: brand.isActive ?? true },
+          data: payload,
         });
         await queryClient.invalidateQueries({
           queryKey: getGetApiAdminBrandsIdQueryKey(brandId),
         });
       } else {
         await createBrandMutation.mutateAsync({
-          data: { ...payload, isActive: true },
+          data: payload,
         });
       }
 
@@ -178,7 +181,7 @@ const BrandFormDrawer = ({ open, brand, onClose }: BrandFormDrawerProps) => {
         id="brand-form"
         form={form}
         layout="vertical"
-        initialValues={{ displayOrder: 1, logoUrl: '' }}
+        initialValues={{ displayOrder: 1, logoUrl: '', isActive: true }}
         onValuesChange={handleValuesChange}
         onFinish={handleFinish}
         className="brand-form-drawer flex flex-col gap-4"
@@ -233,6 +236,14 @@ const BrandFormDrawer = ({ open, brand, onClose }: BrandFormDrawerProps) => {
           name="displayOrder"
         >
           <InputNumber min={0} style={{ width: '100%', fontSize: 13 }} />
+        </Form.Item>
+
+        <Form.Item
+          label={<span className="text-[13px] font-medium">{i18n.t('brands.edit-page.active')}</span>}
+          name="isActive"
+          valuePropName="checked"
+        >
+          <Switch size="small" />
         </Form.Item>
 
         {open && <BrandLogoUploader onLocalPreviewChange={setHasUnpersistedLogo} />}
