@@ -12,37 +12,24 @@ import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
 import Logo from '@/assets/vexa-logo.png';
-import i18n from '@/i18n';
 import { adminNavItems } from '@/router/admin.routes';
+import { catalogRoutes } from '@/router/catalog';
 
-const catalogItems: MenuProps['items'] = [
-  {
-    key: 'product',
-    label: 'Products',
-  },
-  {
-    key: 'brand',
-    label: 'Brands',
-  },
-  {
-    key: 'category',
-    label: 'Categories',
-  },
-  {
-    key: 'attribute',
-    label: 'Attributes',
-  },
-  {
-    key: 'import',
-    label: 'Imports',
-  },
-];
+const getRouteLabel = (path: string) =>
+  [...adminNavItems, ...catalogRoutes].find((route) => route.path === path)?.handle?.label ?? path;
+
+const catalogItems: MenuProps['items'] = catalogRoutes
+  .filter((route) => route.path && route.handle?.showInMenu)
+  .map((route) => ({
+    key: `catalog/${route.path}`,
+    label: route.handle?.label,
+  }));
 
 const menuItems: MenuProps['items'] = [
   {
     key: 'dashboard',
     icon: <AppstoreOutlined style={{ fontSize: 16 }} />,
-    label: i18n.t('sidebar.dashboard'),
+    label: getRouteLabel('dashboard'),
   },
   {
     key: 'catalog',
@@ -58,41 +45,39 @@ const menuItems: MenuProps['items'] = [
   {
     key: 'user',
     icon: <TeamOutlined style={{ fontSize: 16 }} />,
-    label: 'Users',
+    label: getRouteLabel('user'),
   },
   {
     key: 'order',
     icon: <ShoppingCartOutlined style={{ fontSize: 16 }} />,
-    label: 'Orders',
+    label: getRouteLabel('order'),
   },
   {
     key: 'setting',
     icon: <SettingOutlined style={{ fontSize: 16 }} />,
-    label: 'Settings',
+    label: getRouteLabel('setting'),
   },
 ];
+
+const getActiveKey = (pathname: string) => {
+  const segments = pathname.split('/').filter(Boolean);
+
+  return segments[0] === 'catalog'
+    ? `catalog/${segments[1] ?? ''}`.replace(/\/$/, '')
+    : (segments[0] ?? 'dashboard');
+};
 
 const Sidebar = ({ collapsed }: { collapsed: boolean }) => {
   const location = useLocation();
   const navigate = useNavigate();
   const [openKeys, setOpenKeys] = useState<string[]>(['catalog']);
 
-  const activeKey = location.pathname.split('/').filter(Boolean)[0] ?? adminNavItems[0].path;
-
   const onOpenChange: MenuProps['onOpenChange'] = (keys) => setOpenKeys(keys);
 
   const handleClick: MenuProps['onClick'] = ({ key }) => {
-    const target = String(key);
-
-    if (target === 'catalog' || target === 'inventory') {
-      return;
+    if (key !== 'catalog' && key !== 'inventory') {
+      navigate(`/${key}`);
     }
-
-    if (target === 'attribute') {
-      return;
-    }
-
-    navigate(`/${target}`);
   };
 
   const { token } = theme.useToken();
@@ -131,7 +116,7 @@ const Sidebar = ({ collapsed }: { collapsed: boolean }) => {
         <Menu
           mode="inline"
           items={menuItems}
-          selectedKeys={[activeKey]}
+          selectedKeys={[getActiveKey(location.pathname)]}
           openKeys={openKeys}
           onOpenChange={onOpenChange}
           onClick={handleClick}

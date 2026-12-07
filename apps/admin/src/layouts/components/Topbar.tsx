@@ -1,44 +1,26 @@
 import { Breadcrumb } from 'antd';
-import { useLocation } from 'react-router';
-
-import { adminNavItems } from '@/router/admin.routes';
-
-interface IBreadCrumbName {
-  name?: string;
-  category?: { name?: string };
-}
+import { Link, useMatches } from 'react-router';
 
 const Topbar = () => {
-  const { pathname, state } = useLocation();
-  const [route, ...segments] = pathname.split('/').filter(Boolean);
+  const matches = useMatches();
+  const items = matches.flatMap((match) => {
+    const handle = match.handle as RouteHandle | undefined;
 
-  if (!route) {
-    return <div className="h-full flex items-center px-4 py-3" />;
-  }
+    if (!handle) {
+      return [];
+    }
 
-  const navItem = adminNavItems.find((item) => item.path === route && item.sidebar);
+    const breadcrumbs = handle.breadcrumb ?? [{ label: handle.label }];
 
-  const routeState = state as IBreadCrumbName | null;
-
-  const detail =
-    routeState?.name ??
-    routeState?.category?.name ??
-    segments.find((segment) => segment !== 'new' && segment !== 'edit');
-
-  const label = navItem?.label ?? route;
-
-  const breadcrumbItems = [
-    ...(navItem?.group ? [{ key: 'group', title: navItem.group }] : []),
-    {
-      key: `/${route}`,
-      title: label,
-    },
-    ...(detail ? [{ key: pathname, title: detail }] : []),
-  ];
+    return breadcrumbs.map((breadcrumb, index) => ({
+      key: `${match.id}-${index}`,
+      title: breadcrumb.path ? <Link to={breadcrumb.path}>{breadcrumb.label}</Link> : breadcrumb.label,
+    }));
+  });
 
   return (
-    <div className="h-full flex items-center px-4 py-3">
-      <Breadcrumb items={breadcrumbItems} separator="/" />
+    <div className="flex h-full items-center px-4 py-3">
+      <Breadcrumb items={items} />
     </div>
   );
 };

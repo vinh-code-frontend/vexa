@@ -1,5 +1,3 @@
-import type { RouteObject } from 'react-router';
-
 import {
   ForgotPasswordPage,
   LoginPage,
@@ -8,7 +6,7 @@ import {
   SetNewPasswordPage,
 } from '@/features/auth';
 
-export const authRoutes: RouteObject[] = [
+export const authRoutes: AppRouteObject[] = [
   {
     path: 'login',
     element: <LoginPage />,

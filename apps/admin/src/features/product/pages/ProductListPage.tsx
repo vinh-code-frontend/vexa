@@ -14,7 +14,7 @@ const ProductListPage = () => {
         <h2>Product List</h2>
         <div
           onClick={() => {
-            navigate('/product/new');
+            navigate('/catalog/product/new');
           }}
         >
           New
