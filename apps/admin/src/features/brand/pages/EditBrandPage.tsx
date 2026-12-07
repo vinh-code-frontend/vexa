@@ -1,145 +1,238 @@
-import { ExclamationCircleOutlined, PictureOutlined } from '@ant-design/icons';
+import { useQueryClient } from '@tanstack/react-query';
 import { Button, Form, Input, InputNumber, Switch, Tag, Typography } from 'antd';
+import { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router';
 
+import BrandLogoUploader from '../components/BrandLogoUploader';
+import type { BrandFormValues } from '../components/BrandFormDrawer';
+
+import {
+  getGetApiAdminBrandsIdQueryKey,
+  getGetApiAdminBrandsQueryKey,
+  useGetApiAdminBrandsId,
+  usePutApiAdminBrandsId,
+} from '@/api';
 import i18n from '@/i18n';
+import { QueryErrorAlert } from '@/shared/components/ui';
 
 import '../styles/BrandFormDrawer.css';
 import '../styles/EditBrandPage.css';
+import { getSubmissionError } from '../helper/submissionError';
 
-const EditBrandPage = () => (
-  <main className="brand-edit-page">
-    <header className="brand-edit-page__heading">
-      <Typography.Title level={3} style={{ margin: 0 }}>
-        {i18n.t('brands.edit-page.title')}
-      </Typography.Title>
-      <Typography.Text type="secondary" style={{ fontSize: 13 }}>
-        {i18n.t('brands.edit-page.description')}
-      </Typography.Text>
-    </header>
+const EditBrandPage = () => {
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const { id } = useParams();
+  const brandId = Number(id);
+  const hasValidBrandId = Number.isSafeInteger(brandId) && brandId > 0;
+  const [form] = Form.useForm<BrandFormValues>();
+  const [submitError, setSubmitError] = useState<unknown>(null);
+  const brandQuery = useGetApiAdminBrandsId(brandId, {
+    query: { enabled: hasValidBrandId },
+  });
+  const updateBrandMutation = usePutApiAdminBrandsId();
+  const brandDetails = brandQuery.data;
+  const currentSlug = Form.useWatch('slug', form) ?? brandDetails?.slug ?? '';
+  const isActive = Form.useWatch('isActive', form) ?? brandDetails?.isActive ?? true;
 
-    <section className="brand-edit-page__card">
-      <header className="brand-edit-page__card-header">
-        <div>
-          <Typography.Text strong>{i18n.t('brands.edit-page.details-title')}</Typography.Text>
-          <Typography.Paragraph type="secondary" style={{ margin: '2px 0 0', fontSize: 13 }}>
-            {i18n.t('brands.edit-page.details-description')}
-          </Typography.Paragraph>
-        </div>
-        <Tag color="purple" className="brand-edit-page__status">
-          {i18n.t('brands.filter.status.active')}
-        </Tag>
+  useEffect(() => {
+    if (!brandDetails) {
+      return;
+    }
+    form.setFieldsValue({
+      name: brandDetails.name,
+      slug: brandDetails.slug,
+      description: brandDetails.description,
+      logoUrl: brandDetails.logoUrl,
+      displayOrder: brandDetails.displayOrder,
+      isActive: brandDetails.isActive,
+    });
+  }, [brandDetails, form]);
+
+  const brandFormRules = {
+    name: [
+      {
+        required: true,
+        whitespace: true,
+        message: <QueryErrorAlert title={i18n.t('brands.form.name-required')} />,
+      },
+    ],
+    slug: [
+      {
+        required: true,
+        whitespace: true,
+        message: <QueryErrorAlert title={i18n.t('brands.form.slug-required')} />,
+      },
+    ],
+  };
+
+  const handleFinish = async (values: BrandFormValues) => {
+    if (!brandDetails) {
+      return;
+    }
+
+    setSubmitError(null);
+    try {
+      await updateBrandMutation.mutateAsync({
+        id: brandId,
+        data: {
+          name: values.name.trim(),
+          description: values.description?.trim() || null,
+          displayOrder: values.displayOrder ?? 1,
+          logoUrl: values.logoUrl?.trim() || brandDetails.logoUrl?.trim() || null,
+          isActive: values.isActive ?? brandDetails.isActive,
+        },
+      });
+
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: getGetApiAdminBrandsIdQueryKey(brandId) }),
+        queryClient.invalidateQueries({ queryKey: getGetApiAdminBrandsQueryKey() }),
+      ]);
+      navigate(`/catalog/brand/${brandId}`);
+    } catch (error) {
+      setSubmitError(getSubmissionError(error));
+    }
+  };
+
+  return (
+    <main className="brand-edit-page">
+      <header className="brand-edit-page__heading">
+        <Typography.Title level={3} style={{ margin: 0 }}>
+          {i18n.t('brands.edit-page.title')}
+        </Typography.Title>
+        <Typography.Text type="secondary" style={{ fontSize: 13 }}>
+          {i18n.t('brands.edit-page.description')}
+        </Typography.Text>
       </header>
 
-      <Form
-        layout="vertical"
-        className="brand-form-drawer brand-edit-page__form"
-        requiredMark={false}
-      >
-        <Form.Item
-          label={
-            <span className="text-[14px] font-medium">
-              {i18n.t('brands.form.name')} <span className="text-red-500">*</span>
-            </span>
-          }
-        >
-          <Input size="small" />
-        </Form.Item>
+      <section className="brand-edit-page__card">
+        <header className="brand-edit-page__card-header">
+          <div>
+            <Typography.Text strong>{i18n.t('brands.edit-page.details-title')}</Typography.Text>
+            <Typography.Paragraph type="secondary" style={{ margin: '2px 0 0', fontSize: 13 }}>
+              {i18n.t('brands.edit-page.details-description')}
+            </Typography.Paragraph>
+          </div>
+          <Tag color={isActive ? 'green' : 'red'} className="brand-edit-page__status">
+            {isActive
+              ? i18n.t('brands.filter.status.active')
+              : i18n.t('brands.filter.status.inactive')}
+          </Tag>
+        </header>
 
-        <Form.Item
-          label={<span className="text-[14px] font-medium">{i18n.t('brands.form.slug')}</span>}
+        <Form
+          id="brand-edit-form"
+          form={form}
+          layout="vertical"
+          className="brand-form-drawer brand-edit-page__form "
+          requiredMark={false}
+          onFinish={handleFinish}
         >
-          <Input size="small" />
-        </Form.Item>
-        <Typography.Text type="secondary" className="brand-edit-page__url-hint">
-          {i18n.t('brands.edit-page.public-url', { slug: 'apple' })}
-        </Typography.Text>
-
-        <Form.Item
-          label={
-            <span className="text-[13px] font-medium">
-              {i18n.t('brands.form.description-label')}
-            </span>
-          }
-        >
-          <Input.TextArea rows={3} size="small" />
-        </Form.Item>
-
-        <div className="brand-edit-page__settings">
           <Form.Item
             label={
-              <span className="text-[13px] font-medium">{i18n.t('brands.form.logo-image')}</span>
+              <span className="text-[14px] font-medium">
+                {i18n.t('brands.form.name')} <span className="text-red-500">*</span>
+              </span>
             }
+            name="name"
+            rules={brandFormRules.name}
           >
-            <div className="brand-logo-uploader">
-              <div className="brand-logo-uploader__tabs" role="tablist">
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected="true"
-                  className="brand-logo-uploader__tab is-active"
-                >
-                  {i18n.t('brands.form.logo-upload-tab')}
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                  className="brand-logo-uploader__tab"
-                >
-                  {i18n.t('brands.form.logo-url-tab')}
-                </button>
-              </div>
-              <div className="brand-logo-uploader__preview">
-                <div className="brand-logo-uploader__thumbnail">
-                  <PictureOutlined style={{ fontSize: 18 }} aria-hidden="true" />
-                </div>
-                <div className="brand-logo-uploader__file">
-                  <Typography.Text className="brand-logo-uploader__filename">
-                    apple-logo.png
-                  </Typography.Text>
-                  <Typography.Text className="brand-logo-uploader__source">
-                    {i18n.t('brands.form.logo-preview-from-device')}
-                  </Typography.Text>
-                </div>
-              </div>
-            </div>
+            <Input size="medium" />
           </Form.Item>
 
-          <div className="brand-edit-page__side-fields">
-            <Form.Item
-              label={
-                <span className="text-[13px] font-medium">
-                  {i18n.t('brands.form.display-order')}
-                </span>
-              }
-            >
-              <InputNumber min={0} size="small" defaultValue={1} />
-            </Form.Item>
-            <Form.Item
-              label={
-                <span className="text-[13px] font-medium">{i18n.t('brands.edit-page.active')}</span>
-              }
-            >
-              <div className="brand-edit-page__active-control">
-                <Switch size="small" defaultChecked />
-                <Typography.Text style={{ fontSize: 13 }}>
-                  {i18n.t('brands.filter.status.active')}
-                </Typography.Text>
-              </div>
-            </Form.Item>
-            <Typography.Text type="secondary" className="brand-edit-page__active-hint">
-              {i18n.t('brands.edit-page.active-description')}
-            </Typography.Text>
-          </div>
-        </div>
-      </Form>
+          <Form.Item
+            label={
+              <span className="text-[14px] font-medium">
+                {i18n.t('brands.form.slug')} <span className="text-red-500">*</span>
+              </span>
+            }
+            name="slug"
+            rules={brandFormRules.slug}
+          >
+            <Input size="medium" />
+          </Form.Item>
+          <Typography.Text type="secondary" className="brand-edit-page__url-hint">
+            {i18n.t('brands.edit-page.public-url', { slug: currentSlug })}
+          </Typography.Text>
 
-      <footer className="brand-edit-page__footer">
-        <Button>{i18n.t('common.actions.cancel')}</Button>
-        <Button type="primary">{i18n.t('brands.actions.save')}</Button>
-      </footer>
-    </section>
-  </main>
-);
+          <Form.Item
+            label={
+              <span className="text-[13px] font-medium">
+                {i18n.t('brands.form.description-label')}
+              </span>
+            }
+            name="description"
+          >
+            <Input.TextArea
+              rows={3}
+              size="medium"
+              autoSize={false}
+              style={{ height: 81, resize: 'none' }}
+            />
+          </Form.Item>
+
+          <div className="brand-edit-page__settings">
+            <BrandLogoUploader />
+
+            <div className="brand-edit-page__side-fields">
+              <Form.Item
+                label={
+                  <span className="text-[13px] font-medium">
+                    {i18n.t('brands.form.display-order')}
+                  </span>
+                }
+                name="displayOrder"
+              >
+                <InputNumber min={0} size="medium" name="displayOrder" />
+              </Form.Item>
+              <Form.Item
+                label={
+                  <span className="text-[13px] font-medium">
+                    {i18n.t('brands.edit-page.active')}
+                  </span>
+                }
+              >
+                <div className="brand-edit-page__active-control">
+                  <Form.Item name="isActive" valuePropName="checked" noStyle>
+                    <Switch size="small" />
+                  </Form.Item>
+                  <Typography.Text style={{ fontSize: 13 }}>
+                    {isActive
+                      ? i18n.t('brands.filter.status.active')
+                      : i18n.t('brands.filter.status.inactive')}
+                  </Typography.Text>
+                </div>
+              </Form.Item>
+              <Typography.Text type="secondary" className="brand-edit-page__active-hint">
+                {i18n.t('brands.edit-page.active-description')}
+              </Typography.Text>
+            </div>
+          </div>
+        </Form>
+
+        {submitError !== null && (
+          <div className="px-4 pb-3">
+            <QueryErrorAlert title={i18n.t('brands.form.submit-error')} error={submitError} />
+          </div>
+        )}
+
+        <footer className="brand-edit-page__footer">
+          <Button onClick={() => navigate(`/catalog/brand/${brandId}`)}>
+            {i18n.t('common.actions.cancel')}
+          </Button>
+          <Button
+            type="primary"
+            htmlType="submit"
+            form="brand-edit-form"
+            loading={updateBrandMutation.isPending}
+            disabled={!brandDetails}
+          >
+            {i18n.t('brands.actions.save')}
+          </Button>
+        </footer>
+      </section>
+    </main>
+  );
+};
 
 export default EditBrandPage;

@@ -80,7 +80,7 @@ const BrandDetailPage = () => {
           type="primary"
           size="small"
           style={{ height: 28, borderRadius: 6, paddingInline: 12, fontSize: 13 }}
-          onClick={() => navigate(`/brand/${brandId}/edit`)}
+          onClick={() => navigate(`/catalog/brand/${brandId}/edit`)}
         >
           {i18n.t('brands.detail.actions.edit')}
         </Button>
