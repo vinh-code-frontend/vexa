@@ -54,8 +54,7 @@ namespace Vexa.Infrastructure.Migrations
                         .HasDefaultValue(true);
 
                     b.Property<string>("LogoUrl")
-                        .HasMaxLength(500)
-                        .HasColumnType("character varying(500)");
+                        .HasColumnType("text");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -329,6 +328,9 @@ namespace Vexa.Infrastructure.Migrations
                         .HasColumnType("integer");
 
                     b.Property<int>("ProductVariantId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Type")
                         .HasColumnType("integer");
 
                     b.Property<DateTime?>("UpdatedAt")

@@ -27,7 +27,7 @@ public class BrandConfiguration : IEntityTypeConfiguration<BrandEntity>
         builder.Property(b => b.Slug).IsRequired().HasMaxLength(100);
 
         builder.Property(b => b.Description).HasMaxLength(500);
-        builder.Property(b => b.LogoUrl).HasMaxLength(500);
+        builder.Property(b => b.LogoUrl).HasColumnType("text");
         builder.Property(b => b.IsActive).HasDefaultValue(true);
     }
 }
