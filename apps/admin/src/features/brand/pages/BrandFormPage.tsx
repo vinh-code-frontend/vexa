@@ -2,40 +2,62 @@ import { useQueryClient } from '@tanstack/react-query';
 import { Button, Form, Input, InputNumber, Switch, Tag, Typography } from 'antd';
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
+import slugify from 'slugify';
 
 import BrandLogoUploader from '../components/BrandLogoUploader';
-import type { BrandFormValues } from '../components/BrandFormDrawer';
 
 import {
   getGetApiAdminBrandsIdQueryKey,
   getGetApiAdminBrandsQueryKey,
   useGetApiAdminBrandsId,
+  usePostApiAdminBrands,
   usePutApiAdminBrandsId,
 } from '@/api';
 import i18n from '@/i18n';
 import { QueryErrorAlert } from '@/shared/components/ui';
+import { required } from '@/shared/validation';
 
-import '../styles/BrandFormDrawer.css';
-import '../styles/EditBrandPage.css';
+import '../styles/BrandFormPage.css';
 import { getSubmissionError } from '../helper/submissionError';
+import type { BrandResponse } from '@/api/generated/query/model';
 
-const EditBrandPage = () => {
+type BrandFormPageProps = {
+  mode?: 'create' | 'edit';
+};
+
+const BrandFormPage = ({ mode: modeProp }: BrandFormPageProps) => {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { id } = useParams();
+  const mode = modeProp ?? (id ? 'edit' : 'create');
   const brandId = Number(id);
   const hasValidBrandId = Number.isSafeInteger(brandId) && brandId > 0;
-  const [form] = Form.useForm<BrandFormValues>();
+  const [form] = Form.useForm<BrandResponse>();
   const [submitError, setSubmitError] = useState<unknown>(null);
+  const [hasUnpersistedLogo, setHasUnpersistedLogo] = useState(false);
   const brandQuery = useGetApiAdminBrandsId(brandId, {
-    query: { enabled: hasValidBrandId },
+    query: { enabled: mode === 'edit' && hasValidBrandId },
   });
+  const createBrandMutation = usePostApiAdminBrands();
   const updateBrandMutation = usePutApiAdminBrandsId();
   const brandDetails = brandQuery.data;
   const currentSlug = Form.useWatch('slug', form) ?? brandDetails?.slug ?? '';
   const isActive = Form.useWatch('isActive', form) ?? brandDetails?.isActive ?? true;
+  const isSubmitting = createBrandMutation.isPending || updateBrandMutation.isPending;
 
   useEffect(() => {
+    if (mode === 'create') {
+      form.setFieldsValue({
+        name: '',
+        slug: '',
+        description: '',
+        logoUrl: '',
+        displayOrder: 1,
+        isActive: true,
+      });
+      return;
+    }
+
     if (!brandDetails) {
       return;
     }
@@ -47,50 +69,69 @@ const EditBrandPage = () => {
       displayOrder: brandDetails.displayOrder,
       isActive: brandDetails.isActive,
     });
-  }, [brandDetails, form]);
+  }, [brandDetails, form, mode]);
 
   const brandFormRules = {
     name: [
       {
-        required: true,
+        ...required(i18n.t('brands.form.name-required')),
         whitespace: true,
-        message: <QueryErrorAlert title={i18n.t('brands.form.name-required')} />,
       },
     ],
     slug: [
       {
-        required: true,
+        ...required(i18n.t('brands.form.slug-required')),
         whitespace: true,
-        message: <QueryErrorAlert title={i18n.t('brands.form.slug-required')} />,
       },
     ],
   };
 
-  const handleFinish = async (values: BrandFormValues) => {
-    if (!brandDetails) {
+  const handleFinish = async (values: BrandResponse) => {
+    setSubmitError(null);
+    if (hasUnpersistedLogo) {
+      setSubmitError(new Error(i18n.t('brands.form.logo-upload-not-connected')));
       return;
     }
 
-    setSubmitError(null);
-    try {
-      await updateBrandMutation.mutateAsync({
-        id: brandId,
-        data: {
-          name: values.name.trim(),
-          description: values.description?.trim() || null,
-          displayOrder: values.displayOrder ?? 1,
-          logoUrl: values.logoUrl?.trim() || brandDetails.logoUrl?.trim() || null,
-          isActive: values.isActive ?? brandDetails.isActive,
-        },
-      });
+    const payload = {
+      name: values.name.trim(),
+      description: values.description?.trim() || null,
+      displayOrder: values.displayOrder ?? 1,
+      logoUrl: values.logoUrl?.trim() || brandDetails?.logoUrl?.trim() || null,
+      isActive: values.isActive ?? brandDetails?.isActive ?? true,
+    };
 
-      await Promise.all([
-        queryClient.invalidateQueries({ queryKey: getGetApiAdminBrandsIdQueryKey(brandId) }),
-        queryClient.invalidateQueries({ queryKey: getGetApiAdminBrandsQueryKey() }),
-      ]);
-      navigate(`/catalog/brand/${brandId}`);
+    try {
+      if (mode === 'create') {
+        await createBrandMutation.mutateAsync({ data: payload });
+      } else {
+        if (!brandDetails || !hasValidBrandId) {
+          throw new Error(i18n.t('brands.detail.errors.invalid-id'));
+        }
+        await updateBrandMutation.mutateAsync({
+          id: brandId,
+          data: payload,
+        });
+      }
+
+      await queryClient.invalidateQueries({ queryKey: getGetApiAdminBrandsQueryKey() });
+      if (mode === 'create') {
+        navigate('/catalog/brand');
+      } else {
+        await queryClient.invalidateQueries({
+          queryKey: getGetApiAdminBrandsIdQueryKey(brandId),
+        });
+        navigate(`/catalog/brand/${brandId}`);
+      }
     } catch (error) {
       setSubmitError(getSubmissionError(error));
+    }
+  };
+
+  const handleValuesChange = (changedValues: Partial<BrandResponse>) => {
+    if (typeof changedValues.name === 'string') {
+      const slug = slugify(changedValues.name.trim(), { lower: true, strict: true });
+      form.setFieldValue('slug', slug);
     }
   };
 
@@ -98,10 +139,10 @@ const EditBrandPage = () => {
     <main className="brand-edit-page">
       <header className="brand-edit-page__heading">
         <Typography.Title level={3} style={{ margin: 0 }}>
-          {i18n.t('brands.edit-page.title')}
+          {i18n.t(`brands.form.title.${mode}`)}
         </Typography.Title>
         <Typography.Text type="secondary" style={{ fontSize: 13 }}>
-          {i18n.t('brands.edit-page.description')}
+          {i18n.t('brands.form.description')}
         </Typography.Text>
       </header>
 
@@ -113,8 +154,8 @@ const EditBrandPage = () => {
               {i18n.t('brands.edit-page.details-description')}
             </Typography.Paragraph>
           </div>
-          <Tag color={isActive ? 'green' : 'red'} className="brand-edit-page__status">
-            {isActive
+          <Tag color={brandDetails?.isActive ? 'green' : 'red'} className="brand-edit-page__status">
+            {brandDetails?.isActive
               ? i18n.t('brands.filter.status.active')
               : i18n.t('brands.filter.status.inactive')}
           </Tag>
@@ -124,8 +165,9 @@ const EditBrandPage = () => {
           id="brand-edit-form"
           form={form}
           layout="vertical"
-          className="brand-form-drawer brand-edit-page__form "
+          className="brand-edit-page__form"
           requiredMark={false}
+          onValuesChange={handleValuesChange}
           onFinish={handleFinish}
         >
           <Form.Item
@@ -172,7 +214,7 @@ const EditBrandPage = () => {
           </Form.Item>
 
           <div className="brand-edit-page__settings">
-            <BrandLogoUploader />
+            <BrandLogoUploader onLocalPreviewChange={setHasUnpersistedLogo} />
 
             <div className="brand-edit-page__side-fields">
               <Form.Item
@@ -217,15 +259,19 @@ const EditBrandPage = () => {
         )}
 
         <footer className="brand-edit-page__footer">
-          <Button onClick={() => navigate(`/catalog/brand/${brandId}`)}>
+          <Button
+            onClick={() =>
+              navigate(mode === 'create' ? '/catalog/brand' : `/catalog/brand/${brandId}`)
+            }
+          >
             {i18n.t('common.actions.cancel')}
           </Button>
           <Button
             type="primary"
             htmlType="submit"
             form="brand-edit-form"
-            loading={updateBrandMutation.isPending}
-            disabled={!brandDetails}
+            loading={isSubmitting}
+            disabled={hasUnpersistedLogo || (mode === 'edit' && !brandDetails)}
           >
             {i18n.t('brands.actions.save')}
           </Button>
@@ -235,4 +281,4 @@ const EditBrandPage = () => {
   );
 };
 
-export default EditBrandPage;
+export default BrandFormPage;

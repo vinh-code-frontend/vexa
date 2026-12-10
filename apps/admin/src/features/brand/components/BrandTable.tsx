@@ -19,7 +19,6 @@ type BrandTableProps = {
   total: number;
   loading?: boolean;
   deletingBrandId?: number | null;
-  onEdit: (brand: QueryModels.BrandResponse) => void;
   onDelete: (brand: QueryModels.BrandResponse) => Promise<void>;
   onPageChange: (page: number) => void;
 };
