@@ -3,15 +3,18 @@ import { Button, Form, Input, Typography, Upload } from 'antd';
 import type { UploadProps } from 'antd';
 import { useEffect, useState } from 'react';
 
-import { getBrandLogoPreview, isValidBrandLogoUrl, type LocalLogoPreview } from '../utils/brandLogo';
+import {
+  getBrandLogoPreview,
+  isValidBrandLogoUrl,
+  type LocalLogoPreview,
+} from '../utils/brandLogo';
 
 import i18n from '@/i18n';
+import '../styles/BrandLogoUploader.css';
 
 type BrandLogoUploaderProps = {
   onLocalPreviewChange?: (hasLocalPreview: boolean) => void;
 };
-
-
 
 const BrandLogoUploader = ({ onLocalPreviewChange }: BrandLogoUploaderProps) => {
   const [logoMode, setLogoMode] = useState<'upload' | 'url'>('url');

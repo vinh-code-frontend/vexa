@@ -2,33 +2,28 @@ import { PlusOutlined, SwapOutlined } from '@ant-design/icons';
 import { useQueryClient } from '@tanstack/react-query';
 import { Button, Tabs, Typography } from 'antd';
 import { useState } from 'react';
+import { useNavigate } from 'react-router';
 import { BRAND_PAGE_SIZE } from '../components/BrandTable';
 
 import {
   getGetApiAdminBrandsQueryKey,
-  QueryModels,
   useDeleteApiAdminBrandsId,
   useGetApiAdminBrands,
 } from '@/api';
-import {
-  BrandTable,
-  BrandFilter,
-  BrandFormDrawer,
-  BrandVerification,
-} from '@/features/brand/components';
+import { BrandTable, BrandFilter, BrandVerification } from '@/features/brand/components';
 import type { BrandStatusFilter } from '@/features/brand/types/types';
 import i18n from '@/i18n';
 import { QueryErrorAlert } from '@/shared/components/ui';
 import { useDebounce } from '@/shared/hooks';
+import type { BrandResponse } from '@/api/generated/query/model';
 
-const EMPTY_BRANDS: QueryModels.BrandResponse[] = [];
+const EMPTY_BRANDS: BrandResponse[] = [];
 
 const BrandPage = () => {
+  const navigate = useNavigate();
   const [search, setSearch] = useState('');
   const [status, setStatus] = useState<BrandStatusFilter>('all');
   const [activeTab, setActiveTab] = useState<'all' | 'verification'>('all');
-  const [isBrandDrawerOpen, setIsBrandDrawerOpen] = useState(false);
-  const [selectedBrand, setSelectedBrand] = useState<QueryModels.BrandResponse | null>(null);
   const [page, setPage] = useState(1);
   const [deleteError, setDeleteError] = useState<unknown>(null);
   const queryClient = useQueryClient();
@@ -36,17 +31,15 @@ const BrandPage = () => {
 
   const debouncedSearch = useDebounce(search);
 
-  const openDrawer = (brand?: QueryModels.BrandResponse) => {
-    setSelectedBrand(brand ?? null);
-    setIsBrandDrawerOpen(true);
-  };
-
-  const brandsQuery = useGetApiAdminBrands({
-    search: debouncedSearch.trim() || undefined,
-    isActive: status === 'all' ? undefined : status === 'active',
-    page,
-    pageSize: BRAND_PAGE_SIZE,
-  });
+  const brandsQuery = useGetApiAdminBrands(
+    {
+      search: debouncedSearch.trim() || undefined,
+      isActive: status === 'all' ? undefined : status === 'active',
+      page,
+      pageSize: BRAND_PAGE_SIZE,
+    },
+    { query: { staleTime: 0 } },
+  );
 
   const brandPage = brandsQuery.data;
   const brands = brandPage?.items ?? EMPTY_BRANDS;
@@ -55,7 +48,7 @@ const BrandPage = () => {
     ? Number(deleteBrandMutation.variables?.id)
     : null;
 
-  const handleDelete = async (brand: QueryModels.BrandResponse) => {
+  const handleDelete = async (brand: BrandResponse) => {
     const brandId = Number(brand.id);
     if (!Number.isSafeInteger(brandId) || brandId <= 0) {
       setDeleteError(new Error(i18n.t('brands.detail.errors.invalid-id')));
@@ -105,7 +98,7 @@ const BrandPage = () => {
               type="primary"
               icon={<PlusOutlined style={{ fontSize: 13 }} />}
               style={{ fontSize: 13 }}
-              onClick={() => openDrawer()}
+              onClick={() => navigate('/catalog/brand/create')}
             >
               {i18n.t('brands.actions.create')}
             </Button>
@@ -141,7 +134,6 @@ const BrandPage = () => {
                 total={totalCount}
                 loading={brandsQuery.isFetching}
                 deletingBrandId={deletingBrandId}
-                onEdit={openDrawer}
                 onDelete={handleDelete}
                 onPageChange={setPage}
               />
@@ -153,14 +145,6 @@ const BrandPage = () => {
             children: <BrandVerification />,
           },
         ]}
-      />
-      <BrandFormDrawer
-        open={isBrandDrawerOpen}
-        brand={selectedBrand}
-        onClose={() => {
-          setIsBrandDrawerOpen(false);
-          setSelectedBrand(null);
-        }}
       />
     </section>
   );
