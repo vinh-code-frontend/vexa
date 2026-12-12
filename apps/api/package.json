@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "cd src/Vexa.Api && dotnet run",
+    "dev": "node scripts/dev.mjs",
     "mgt:add": "cd ../.. && node scripts/add-migration.mjs",
     "mgt:remove": "cd ../.. && node scripts/remove-migration.mjs",
     "db:up": "cd ../.. && node scripts/update-database.mjs",

@@ -77,7 +77,7 @@ internal static class BrandLogoValidation
 
     public static bool IsBase64FileWithinLimit(string? logoUrl)
     {
-        if (!IsBase64DataUrl(logoUrl))
+        if (logoUrl is null || !IsBase64DataUrl(logoUrl))
         {
             return true;
         }

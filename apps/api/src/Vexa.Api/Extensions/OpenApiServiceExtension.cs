@@ -5,7 +5,6 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.Hosting.Server;
 using Microsoft.AspNetCore.Hosting.Server.Features;
-using Scalar.AspNetCore;
 
 namespace Vexa.Api.Extensions;
 
@@ -102,13 +101,24 @@ public static class OpenApiServiceExtension
         if (app.Environment.IsDevelopment())
         {
             app.MapOpenApi();
-            app.MapScalarApiReference(options =>
+            app.UseSwaggerUI(options =>
             {
-                options
-                    .AddDocument("v1", "Root API", isDefault: true)
-                    .AddDocument("admin", "Admin API")
-                    .AddDocument("client", "Client API");
-                options.Theme = ScalarTheme.Default;
+                options.RoutePrefix = "swagger";
+                options.SwaggerEndpoint("/openapi/v1.json", "Root API");
+                options.SwaggerEndpoint("/openapi/admin.json", "Admin API");
+                options.SwaggerEndpoint("/openapi/client.json", "Client API");
+            });
+
+            app.UseSwaggerUI(options =>
+            {
+                options.RoutePrefix = "swagger/admin";
+                options.SwaggerEndpoint("/openapi/admin.json", "Admin API");
+            });
+
+            app.UseSwaggerUI(options =>
+            {
+                options.RoutePrefix = "swagger/client";
+                options.SwaggerEndpoint("/openapi/client.json", "Client API");
             });
         }
     }
@@ -134,10 +144,13 @@ public static class OpenApiServiceExtension
                 logger.LogInformation("API documentation:");
                 logger.LogInformation("Admin API documentation:");
                 logger.LogInformation("  - OpenAPI: {Url}/openapi/admin.json", url);
-                logger.LogInformation("  - Scalar : {Url}/scalar/admin", url);
+                logger.LogInformation("  - Swagger: {Url}/swagger/admin", url);
                 logger.LogInformation("Client API documentation:");
                 logger.LogInformation("  - OpenAPI: {Url}/openapi/client.json", url);
-                logger.LogInformation("  - Scalar : {Url}/scalar/client", url);
+                logger.LogInformation("  - Swagger: {Url}/swagger/client", url);
+                logger.LogInformation("Root API documentation:");
+                logger.LogInformation("  - OpenAPI: {Url}/openapi/v1.json", url);
+                logger.LogInformation("  - Swagger: {Url}/swagger", url);
             }
         });
     }

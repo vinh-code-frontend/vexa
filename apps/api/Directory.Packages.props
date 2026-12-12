@@ -2,9 +2,11 @@
     <PropertyGroup>
         <!-- Enable central package management, https://learn.microsoft.com/en-us/nuget/consume-packages/Central-Package-Management -->
         <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+        <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
     </PropertyGroup>
     <ItemGroup>
         <PackageVersion Include="AutoMapper" Version="16.3.0" />
+        <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
         <PackageVersion Include="Slugify.Core" Version="5.1.1" />
         <PackageVersion Include="BCrypt.Net-Next" Version="4.2.0" />
 
@@ -30,9 +32,9 @@
         <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
         <PackageVersion Include="NSubstitute" Version="6.2.0" />
 
-        <PackageVersion Include="Scalar.AspNetCore" Version="2.16.11" />
         <PackageVersion Include="Serilog.AspNetCore" Version="10.0.0" />
         <PackageVersion Include="Serilog.Sinks.File" Version="7.0.0" />
+        <PackageVersion Include="Swashbuckle.AspNetCore.SwaggerUI" Version="11.0.1" />
         <PackageVersion Include="System.IdentityModel.Tokens.Jwt" Version="8.22.0" />
         <PackageVersion Include="xunit.v3" Version="4.0.1" />
     </ItemGroup>
