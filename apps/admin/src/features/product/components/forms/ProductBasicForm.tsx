@@ -1,23 +1,29 @@
 import type { FormProps } from 'antd';
-import { Button, Form, Input, Select } from 'antd';
-import type { CreateProductRequest } from '@/api/generated/query/model';
-import { useGetApiAdminBrands, useGetApiAdminCategories } from '@/api';
+import { Button, Form, Input, Select, Space } from 'antd';
+import type {
+  BrandResponse,
+  CategoryResponse,
+  CreateProductRequest,
+} from '@/api/generated/query/model';
+import { useGetApiAdminBrands, useGetApiAdminCategories, usePostApiAdminProducts } from '@/api';
 import { FormItemBase } from '@/shared/components';
 import { required } from '@/shared/validation';
 import { useEffect } from 'react';
 import slugify from 'slugify';
 
-const onFinish: FormProps<CreateProductRequest>['onFinish'] = (values) => {
-  console.log('Success:', values);
-};
-
 const onFinishFailed: FormProps<CreateProductRequest>['onFinishFailed'] = (errorInfo) => {
   console.log('Failed:', errorInfo);
 };
 
+const mapOptions = (input?: BrandResponse[] | CategoryResponse[]) =>
+  input?.map((item) => ({ label: item.name, value: item.id })) ?? [];
+
 const FormItem = FormItemBase<CreateProductRequest>;
 
-const ProductBasicForm: React.FC = () => {
+const useProductBasicForm = () => {
+  const [form] = Form.useForm<CreateProductRequest>();
+  const productName = Form.useWatch('name', form);
+
   const { data: brandResponse, isFetching: isFetchingBrand } = useGetApiAdminBrands({
     isActive: true,
     pageSize: 20,
@@ -28,12 +34,11 @@ const ProductBasicForm: React.FC = () => {
     skip: 0,
   });
 
-  const brands = brandResponse?.items ?? [];
-  const categories = categoryResponse?.items ?? [];
+  // const { mutate, isPending } = usePostApiAdminProducts();
 
-  const [form] = Form.useForm<CreateProductRequest>();
-
-  const productName = Form.useWatch('name', form);
+  const onSubmit = (values: CreateProductRequest) => {
+    console.log('Success:', values);
+  };
 
   useEffect(() => {
     if (!productName) {
@@ -43,6 +48,25 @@ const ProductBasicForm: React.FC = () => {
     form.setFieldValue('slug', slugify(productName, { lower: true, strict: true }));
   }, [productName, form]);
 
+  return {
+    form,
+    isFetchingCategory,
+    brand: {
+      isFetching: isFetchingBrand,
+      list: mapOptions(brandResponse?.items),
+    },
+    category: {
+      isFetching: isFetchingCategory,
+      list: mapOptions(categoryResponse?.items),
+    },
+    handleSave: () => form.submit(),
+    onSubmit,
+  };
+};
+
+const ProductBasicForm = () => {
+  const { form, onSubmit, brand, category, handleSave } = useProductBasicForm();
+
   return (
     <Form
       name="basic"
@@ -51,7 +75,7 @@ const ProductBasicForm: React.FC = () => {
       wrapperCol={{ span: 16 }}
       style={{ maxWidth: 600 }}
       initialValues={{ remember: true }}
-      onFinish={onFinish}
+      onFinish={onSubmit}
       onFinishFailed={onFinishFailed}
       autoComplete="off"
     >
@@ -61,23 +85,17 @@ const ProductBasicForm: React.FC = () => {
       <FormItem label="Brand" name="brandId" rules={[required()]}>
         <Select
           placeholder="Select brand"
-          loading={isFetchingBrand}
+          loading={brand.isFetching}
           allowClear
-          options={brands.map((item) => ({
-            value: item.id,
-            label: item.name,
-          }))}
+          options={brand.list}
         />
       </FormItem>
       <FormItem label="Category" name="categoryId">
         <Select
           placeholder="Select category"
-          loading={isFetchingCategory}
+          loading={category.isFetching}
           allowClear
-          options={categories.map((item) => ({
-            value: item.id,
-            label: item.name,
-          }))}
+          options={category.list}
         />
       </FormItem>
       <FormItem label="Description" name="description">
@@ -89,11 +107,14 @@ const ProductBasicForm: React.FC = () => {
       <FormItem label="Product Slug" name="slug" rules={[required()]}>
         <Input />
       </FormItem>
-      <Form.Item label={null}>
-        <Button type="primary" htmlType="submit">
-          Submit
+      <Space>
+        <Button type="primary" onClick={handleSave}>
+          Save
         </Button>
-      </Form.Item>
+        <Button type="primary" onClick={handleSave}>
+          Save & Next
+        </Button>
+      </Space>
     </Form>
   );
 };

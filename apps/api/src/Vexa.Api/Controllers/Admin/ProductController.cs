@@ -56,6 +56,4 @@ public class AdminProductController(IProductService productService) : AdminApiCo
         await productService.DeleteAsync(id);
         return NoContent();
     }
-
-
 }

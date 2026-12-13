@@ -1,12 +1,19 @@
 import { createContext, useContext, useState, type PropsWithChildren } from 'react';
+import { ProductFormStage } from '../types';
 
-interface ProductFormContextValue {
-  productId?: number;
-  setProductId: (id?: number) => void;
-}
+const useProductFormValue = () => {
+  const [productId, setProductId] = useState<number>();
+  const [process, setProcess] = useState<ProductFormStage>(ProductFormStage.Init);
 
-const ProductFormContext = createContext<ProductFormContextValue | null>(null);
+  return {
+    productId,
+    setProductId,
+    process,
+    setProcess,
+  };
+};
 
+const ProductFormContext = createContext<ReturnType<typeof useProductFormValue> | null>(null);
 const useProductFormContext = () => {
   const context = useContext(ProductFormContext);
 
@@ -18,13 +25,8 @@ const useProductFormContext = () => {
 };
 
 const ProductContextProvider = ({ children }: PropsWithChildren) => {
-  const [productId, setProductId] = useState<number>();
-
-  return (
-    <ProductFormContext.Provider value={{ productId, setProductId }}>
-      {children}
-    </ProductFormContext.Provider>
-  );
+  const value = useProductFormValue();
+  return <ProductFormContext.Provider value={value}>{children}</ProductFormContext.Provider>;
 };
 
 export { ProductContextProvider, useProductFormContext };
