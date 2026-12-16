@@ -2,6 +2,8 @@ import { PictureOutlined } from '@ant-design/icons';
 import { Alert, Button, Card, Tabs, Tag, Typography } from 'antd';
 import { useNavigate, useParams } from 'react-router';
 
+import { isBase64DataUrl } from '../utils/brandLogo';
+
 import { useGetApiAdminBrandsId } from '@/api';
 import i18n from '@/i18n';
 import { Loading, QueryErrorAlert } from '@/shared/components/ui';
@@ -40,6 +42,7 @@ const BrandDetailPage = () => {
     { label: i18n.t('brands.table.display-order'), value: brand.displayOrder ?? '—' },
   ];
   const logoAlt = i18n.t('brands.detail.logo-alt', { name: brand.name });
+  const isBase64Logo = isBase64DataUrl(brand.logoUrl);
   const slugPrefix = i18n.t('brands.form.slug-prefix');
 
   return (
@@ -192,10 +195,14 @@ const BrandDetailPage = () => {
                         </div>
                         <div className="flex min-w-0 flex-col">
                           <Typography.Text className="truncate text-[10px] font-medium text-[#212529]">
-                            {brand.logoUrl?.split('/').pop() || i18n.t('brands.detail.no-logo')}
+                            {isBase64Logo
+                              ? i18n.t('brands.form.logo-image')
+                              : brand.logoUrl?.split('/').pop() || i18n.t('brands.detail.no-logo')}
                           </Typography.Text>
                           <Typography.Text className="truncate text-[9px] text-[#6C757D]">
-                            {brand.logoUrl || i18n.t('brands.detail.logo-unavailable')}
+                            {isBase64Logo
+                              ? i18n.t('brands.form.logo-preview-from-device')
+                              : brand.logoUrl || i18n.t('brands.detail.logo-unavailable')}
                           </Typography.Text>
                         </div>
                       </div>

@@ -243,7 +243,7 @@
       }
     },
     "actions": {
-      "import-csv": "Nhập CSV",
+      "import": "Nhập",
       "create": "Tạo thương hiệu",
       "edit": "Chỉnh sửa",
       "save": "Lưu thương hiệu",
@@ -290,7 +290,8 @@
       "logo-url-tab": "URL ảnh",
       "logo-select-file": "Chọn ảnh",
       "logo-drop-prompt": "Thả ảnh logo vào đây hoặc duyệt tệp trên thiết bị",
-      "logo-upload-not-connected": "Chỉ xem trước ảnh cục bộ. Tính năng tải ảnh lên chưa được kết nối.",
+      "logo-upload-too-large": "Kích thước ảnh không được vượt quá 5 MB.",
+      "logo-upload-failed": "Không thể đọc tệp ảnh đã chọn. Vui lòng thử lại.",
       "logo-upload-invalid": "Vui lòng chọn tệp ảnh hợp lệ.",
       "logo-preview-from-device": "Ảnh được chọn từ thiết bị",
       "logo-preview-from-url": "Ảnh được tải từ URL",

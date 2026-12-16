@@ -243,7 +243,7 @@
       }
     },
     "actions": {
-      "import-csv": "Import CSV",
+      "import": "Import",
       "create": "Create Brand",
       "edit": "Edit",
       "save": "Save Brand",
@@ -289,7 +289,8 @@
       "logo-url-tab": "Image URL",
       "logo-select-file": "Choose an image",
       "logo-drop-prompt": "Drop logo image here, or browse local files",
-      "logo-upload-not-connected": "Local image preview only. Upload service is not connected yet.",
+      "logo-upload-too-large": "Image size must not exceed 5 MB.",
+      "logo-upload-failed": "Could not read the selected image. Please try again.",
       "logo-upload-invalid": "This file is not an image. Choose an image file.",
       "logo-preview-from-device": "Image selected from device",
       "logo-preview-from-url": "Image loaded from URL",
