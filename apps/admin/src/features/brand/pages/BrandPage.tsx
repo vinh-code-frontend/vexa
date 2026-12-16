@@ -92,7 +92,7 @@ const BrandPage = () => {
           </div>
           <div className="flex items-center gap-2">
             <Button icon={<SwapOutlined style={{ fontSize: 13 }} />} style={{ fontSize: 13 }}>
-              {i18n.t('brands.actions.import-csv')}
+              {i18n.t('brands.actions.import')}
             </Button>
             <Button
               type="primary"

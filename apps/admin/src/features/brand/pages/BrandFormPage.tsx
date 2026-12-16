@@ -14,6 +14,7 @@ import {
   usePutApiAdminBrandsId,
 } from '@/api';
 import i18n from '@/i18n';
+import { FormItemBase } from '@/shared/components';
 import { QueryErrorAlert } from '@/shared/components/ui';
 import { required } from '@/shared/validation';
 
@@ -25,6 +26,8 @@ type BrandFormPageProps = {
   mode?: 'create' | 'edit';
 };
 
+const FormItem = FormItemBase<BrandResponse>;
+
 const BrandFormPage = ({ mode: modeProp }: BrandFormPageProps) => {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -34,7 +37,7 @@ const BrandFormPage = ({ mode: modeProp }: BrandFormPageProps) => {
   const hasValidBrandId = Number.isSafeInteger(brandId) && brandId > 0;
   const [form] = Form.useForm<BrandResponse>();
   const [submitError, setSubmitError] = useState<unknown>(null);
-  const [hasUnpersistedLogo, setHasUnpersistedLogo] = useState(false);
+  const [isLogoProcessing, setIsLogoProcessing] = useState(false);
   const brandQuery = useGetApiAdminBrandsId(brandId, {
     query: { enabled: mode === 'edit' && hasValidBrandId },
   });
@@ -88,16 +91,12 @@ const BrandFormPage = ({ mode: modeProp }: BrandFormPageProps) => {
 
   const handleFinish = async (values: BrandResponse) => {
     setSubmitError(null);
-    if (hasUnpersistedLogo) {
-      setSubmitError(new Error(i18n.t('brands.form.logo-upload-not-connected')));
-      return;
-    }
 
     const payload = {
       name: values.name.trim(),
       description: values.description?.trim() || null,
       displayOrder: values.displayOrder ?? 1,
-      logoUrl: values.logoUrl?.trim() || brandDetails?.logoUrl?.trim() || null,
+      logoUrl: values.logoUrl?.trim() || null,
       isActive: values.isActive ?? brandDetails?.isActive ?? true,
     };
 
@@ -170,7 +169,7 @@ const BrandFormPage = ({ mode: modeProp }: BrandFormPageProps) => {
           onValuesChange={handleValuesChange}
           onFinish={handleFinish}
         >
-          <Form.Item
+          <FormItem
             label={
               <span className="text-[14px] font-medium">
                 {i18n.t('brands.form.name')} <span className="text-red-500">*</span>
@@ -180,9 +179,9 @@ const BrandFormPage = ({ mode: modeProp }: BrandFormPageProps) => {
             rules={brandFormRules.name}
           >
             <Input size="medium" />
-          </Form.Item>
+          </FormItem>
 
-          <Form.Item
+          <FormItem
             label={
               <span className="text-[14px] font-medium">
                 {i18n.t('brands.form.slug')} <span className="text-red-500">*</span>
@@ -192,12 +191,12 @@ const BrandFormPage = ({ mode: modeProp }: BrandFormPageProps) => {
             rules={brandFormRules.slug}
           >
             <Input size="medium" />
-          </Form.Item>
+          </FormItem>
           <Typography.Text type="secondary" className="brand-edit-page__url-hint">
             {i18n.t('brands.edit-page.public-url', { slug: currentSlug })}
           </Typography.Text>
 
-          <Form.Item
+          <FormItem
             label={
               <span className="text-[13px] font-medium">
                 {i18n.t('brands.form.description-label')}
@@ -211,13 +210,13 @@ const BrandFormPage = ({ mode: modeProp }: BrandFormPageProps) => {
               autoSize={false}
               style={{ height: 81, resize: 'none' }}
             />
-          </Form.Item>
+          </FormItem>
 
           <div className="brand-edit-page__settings">
-            <BrandLogoUploader onLocalPreviewChange={setHasUnpersistedLogo} />
+            <BrandLogoUploader onProcessingChange={setIsLogoProcessing} />
 
             <div className="brand-edit-page__side-fields">
-              <Form.Item
+              <FormItem
                 label={
                   <span className="text-[13px] font-medium">
                     {i18n.t('brands.form.display-order')}
@@ -226,8 +225,8 @@ const BrandFormPage = ({ mode: modeProp }: BrandFormPageProps) => {
                 name="displayOrder"
               >
                 <InputNumber min={0} size="medium" name="displayOrder" />
-              </Form.Item>
-              <Form.Item
+              </FormItem>
+              <FormItem
                 label={
                   <span className="text-[13px] font-medium">
                     {i18n.t('brands.edit-page.active')}
@@ -235,16 +234,16 @@ const BrandFormPage = ({ mode: modeProp }: BrandFormPageProps) => {
                 }
               >
                 <div className="brand-edit-page__active-control">
-                  <Form.Item name="isActive" valuePropName="checked" noStyle>
+                  <FormItem name="isActive" valuePropName="checked" noStyle>
                     <Switch size="small" />
-                  </Form.Item>
+                  </FormItem>
                   <Typography.Text style={{ fontSize: 13 }}>
                     {isActive
                       ? i18n.t('brands.filter.status.active')
                       : i18n.t('brands.filter.status.inactive')}
                   </Typography.Text>
                 </div>
-              </Form.Item>
+              </FormItem>
               <Typography.Text type="secondary" className="brand-edit-page__active-hint">
                 {i18n.t('brands.edit-page.active-description')}
               </Typography.Text>
@@ -271,7 +270,7 @@ const BrandFormPage = ({ mode: modeProp }: BrandFormPageProps) => {
             htmlType="submit"
             form="brand-edit-form"
             loading={isSubmitting}
-            disabled={hasUnpersistedLogo || (mode === 'edit' && !brandDetails)}
+            disabled={isLogoProcessing || (mode === 'edit' && !brandDetails)}
           >
             {i18n.t('brands.actions.save')}
           </Button>
