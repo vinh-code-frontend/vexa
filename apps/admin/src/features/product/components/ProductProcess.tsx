@@ -24,7 +24,6 @@ const ProductProcess = () => {
       <Radio.Group
         defaultValue={process}
         buttonStyle="solid"
-        size="large"
         onChange={(e) => setProcess(e.target.value)}
       >
         {processList.map((item) => (

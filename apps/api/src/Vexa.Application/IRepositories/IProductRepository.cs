@@ -2,8 +2,7 @@ namespace Vexa.Application.Interfaces;
 
 public interface IProductRepository
 {
-    Task<ProductEntity?> GetByIdAsync(int id);
-    Task<ProductEntity?> GetByIdIncludingDeletedAsync(int id);
+    Task<ProductEntity?> GetByIdAsync(int id, bool tracking = true, bool includeDeleted = false);
     Task<bool> ExistsAsync(string name, string slug, int? excludedId = null);
     Task<bool> ReferencesExistAsync(int brandId, int categoryId);
     Task<(List<ProductEntity> Items, int TotalCount)> GetProductListAsync(

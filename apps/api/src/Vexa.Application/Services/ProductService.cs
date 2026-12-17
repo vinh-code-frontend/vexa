@@ -2,6 +2,7 @@ namespace Vexa.Application.Services;
 
 public class ProductService(
     IProductRepository productRepository,
+    IProductDetailRepository productDetailRepository,
     IMapper mapper,
     ICurrentUserService currentUserService) : IProductService
 {
@@ -49,7 +50,7 @@ public class ProductService(
 
     public async Task DeleteAsync(int id)
     {
-        ProductEntity? product = await productRepository.GetByIdIncludingDeletedAsync(id);
+        ProductEntity? product = await productRepository.GetByIdAsync(id, includeDeleted: true);
         if (product is null)
         {
             throw new NotFoundException("Product not found!");
@@ -68,7 +69,7 @@ public class ProductService(
         return product is null ? null : mapper.Map<ProductDetailResponse>(product);
     }
 
-    public async Task<PaginationResponse<ProductResponse>> GetAsync(ProductPaginationRequest request)
+    public async Task<PaginationResponse<ProductItemResponse>> GetAsync(ProductPaginationRequest request)
     {
         int page = request.Page > 0 ? request.Page : 1;
         int pageSize = request.PageSize > 0 ? request.PageSize : 10;
@@ -81,12 +82,18 @@ public class ProductService(
             request.BrandId,
             request.CategoryId);
 
-        return new PaginationResponse<ProductResponse>
+        return new PaginationResponse<ProductItemResponse>
         {
-            Items = mapper.Map<List<ProductResponse>>(productItems),
+            Items = mapper.Map<List<ProductItemResponse>>(productItems),
             Page = page,
             PageSize = pageSize,
             TotalCount = totalCount
         };
     }
+
+    public async Task<bool> UpdateDetailAsync(int id, ProductDetailRequest request)
+    {
+        throw new NotImplementedException();
+    }
+
 }

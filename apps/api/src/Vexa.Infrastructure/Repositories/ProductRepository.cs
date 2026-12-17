@@ -1,5 +1,3 @@
-using Vexa.Application.Interfaces;
-
 namespace Vexa.Infrastructure.Repositories;
 
 public class ProductRepository(AppDbContext db) : BaseRepository<ProductEntity>, IProductRepository
@@ -59,14 +57,24 @@ public class ProductRepository(AppDbContext db) : BaseRepository<ProductEntity>,
         return (items, totalCount);
     }
 
-    public async Task<ProductEntity?> GetByIdAsync(int id)
+    public async Task<ProductEntity?> GetByIdAsync(
+        int id,
+        bool tracking = false,
+        bool includeDeleted = false)
     {
-        return await db.Products.AsNoTracking().FirstOrDefaultAsync(item => item.Id == id && item.DeletedAt == null);
-    }
+        IQueryable<ProductEntity> query = db.Products;
 
-    public async Task<ProductEntity?> GetByIdIncludingDeletedAsync(int id)
-    {
-        return await db.Products.AsNoTracking().FirstOrDefaultAsync(item => item.Id == id);
+        if (!tracking)
+        {
+            query = query.AsNoTracking();
+        }
+
+        if (!includeDeleted)
+        {
+            query = query.Where(x => x.DeletedAt == null);
+        }
+
+        return await query.FirstOrDefaultAsync(x => x.Id == id);
     }
 
     public async Task<bool> ExistsAsync(string name, string slug, int? excludedId = null)

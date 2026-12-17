@@ -5,9 +5,9 @@ namespace Vexa.Api.Controllers;
 public class AdminProductController(IProductService productService) : AdminApiControllerBase
 {
     [HttpGet]
-    public async Task<ActionResult<PaginationResponse<ProductResponse>>> GetAsync([FromQuery] ProductPaginationRequest request)
+    public async Task<ActionResult<PaginationResponse<ProductItemResponse>>> GetAsync([FromQuery] ProductPaginationRequest request)
     {
-        PaginationResponse<ProductResponse> result = await productService.GetAsync(request);
+        PaginationResponse<ProductItemResponse> result = await productService.GetAsync(request);
         return Ok(result);
     }
 
@@ -32,10 +32,11 @@ public class AdminProductController(IProductService productService) : AdminApiCo
         return Ok(result);
     }
 
-    [HttpPut("{id:int}/detatil")]
-    public async Task UpdateDetailAsync([FromRoute] int id)
+    [HttpPost("{id:int}/detail")]
+    public async Task<ActionResult> UpdateDetailAsync([FromRoute] int id, ProductDetailRequest request)
     {
-
+        bool isUpdate = await productService.UpdateDetailAsync(id, request);
+        return isUpdate ? NoContent() : Created();
     }
 
     [HttpPost("{id:int}/variants")]

@@ -6,7 +6,7 @@ public class ProductMappingProfile : Profile
     {
         CreateMap<CreateProductRequest, ProductEntity>();
         CreateMap<UpdateProductRequest, ProductEntity>();
-        CreateMap<ProductEntity, ProductResponse>();
+        CreateMap<ProductEntity, ProductItemResponse>();
         CreateMap<ProductEntity, ProductDetailResponse>();
     }
 }

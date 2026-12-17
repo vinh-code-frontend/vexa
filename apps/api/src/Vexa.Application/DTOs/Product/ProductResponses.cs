@@ -1,6 +1,6 @@
 namespace Vexa.Application.DTOs;
 
-public class ProductResponse
+public class ProductItemResponse
 {
     public int Id { get; set; }
     public int BrandId { get; set; }
@@ -11,7 +11,7 @@ public class ProductResponse
     public string? Description { get; set; }
 }
 
-public class ProductDetailResponse : ProductResponse
+public class ProductDetailResponse : ProductItemResponse
 {
     public DateTime CreatedAt { get; set; }
     public DateTime? UpdatedAt { get; set; }

@@ -939,17 +939,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/PaginationResponseOfProductResponse"
+                  "$ref": "#/components/schemas/PaginationResponseOfProductItemResponse"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PaginationResponseOfProductResponse"
+                  "$ref": "#/components/schemas/PaginationResponseOfProductItemResponse"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PaginationResponseOfProductResponse"
+                  "$ref": "#/components/schemas/PaginationResponseOfProductItemResponse"
                 }
               }
             }
@@ -1151,8 +1151,8 @@
         ]
       }
     },
-    "/api/admin/products/{id}/detatil": {
-      "put": {
+    "/api/admin/products/{id}/detail": {
+      "post": {
         "tags": [
           "Product"
         ],
@@ -1168,6 +1168,26 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductDetailRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductDetailRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductDetailRequest"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "200": {
             "description": "OK"
@@ -2042,13 +2062,13 @@
           }
         }
       },
-      "PaginationResponseOfProductResponse": {
+      "PaginationResponseOfProductItemResponse": {
         "type": "object",
         "properties": {
           "items": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/ProductResponse"
+              "$ref": "#/components/schemas/ProductItemResponse"
             }
           },
           "page": {
@@ -2082,6 +2102,58 @@
               "string"
             ],
             "format": "int32"
+          }
+        }
+      },
+      "ProductDetailRequest": {
+        "type": "object",
+        "properties": {
+          "addressCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "os": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "releaseDate": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "weight": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "weightUnit": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/WeightUnit"
+              }
+            ]
+          },
+          "dimensions": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -2145,7 +2217,7 @@
           }
         }
       },
-      "ProductResponse": {
+      "ProductItemResponse": {
         "required": [
           "name",
           "slug",
@@ -2399,6 +2471,13 @@
             "type": "string"
           }
         }
+      },
+      "WeightUnit": {
+        "enum": [
+          "gram",
+          "kg",
+          null
+        ]
       }
     },
     "securitySchemes": {
