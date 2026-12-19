@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Http.Metadata;
+
 namespace Vexa.Api.Controllers;
 
 [Route("api/admin/brands")]
@@ -5,6 +7,8 @@ namespace Vexa.Api.Controllers;
 public class AdminBrandController(IBrandService brandService) : AdminApiControllerBase
 {
     [HttpGet]
+    [EndpointSummary("Admin - Get brands")]
+    [EndpointDescription("Query: Page, PageSize, Search, SortBy, SortDirection, IsActive.")]
     public async Task<ActionResult<PaginationResponse<BrandResponse>>> GetAsync([FromQuery] BrandPaginationRequest request)
     {
         PaginationResponse<BrandResponse> result = await brandService.GetAsync(request);
@@ -12,6 +16,8 @@ public class AdminBrandController(IBrandService brandService) : AdminApiControll
     }
 
     [HttpGet("{id:int}")]
+    [EndpointSummary("Admin - Get brand details")]
+    [EndpointDescription("Route: id (brand ID).")]
     public async Task<ActionResult<BrandDetailResponse?>> GetDetailAsync([FromRoute] int id)
     {
         BrandDetailResponse? result = await brandService.GetDetailAsync(id);
@@ -19,6 +25,8 @@ public class AdminBrandController(IBrandService brandService) : AdminApiControll
     }
 
     [HttpPost]
+    [EndpointSummary("Admin - Create a brand")]
+    [EndpointDescription("Body: Name (required), Description, IsActive, DisplayOrder, LogoUrl.")]
     public async Task<ActionResult<BrandDetailResponse>> AddAsync([FromBody] CreateBrandRequest request)
     {
         BrandDetailResponse result = await brandService.AddAsync(request);
@@ -26,6 +34,8 @@ public class AdminBrandController(IBrandService brandService) : AdminApiControll
     }
 
     [HttpPut("{id:int}")]
+    [EndpointSummary("Admin - Update a brand")]
+    [EndpointDescription("Route: id (brand ID). Body: Name (required), Description, IsActive, DisplayOrder, LogoUrl.")]
     public async Task<ActionResult<BrandDetailResponse>> UpdateAsync([FromRoute] int id, [FromBody] UpdateBrandRequest request)
     {
         BrandDetailResponse result = await brandService.UpdateAsync(id, request);
@@ -33,6 +43,8 @@ public class AdminBrandController(IBrandService brandService) : AdminApiControll
     }
 
     [HttpDelete("{id:int}")]
+    [EndpointSummary("Admin - Delete a brand")]
+    [EndpointDescription("Route: id (brand ID). No request body.")]
     public async Task<ActionResult> DeleteAsync([FromRoute] int id)
     {
         await brandService.DeleteAsync(id);
@@ -40,6 +52,8 @@ public class AdminBrandController(IBrandService brandService) : AdminApiControll
     }
 
     [HttpPost("status")]
+    [EndpointSummary("Admin - Update brand status in bulk")]
+    [EndpointDescription("Body: IsActive and Ids (array of brand IDs).")]
     public async Task<ActionResult<BrandUpdateStatusResponse>> UpdateStatus([FromBody] BrandUpdateStatusRequest request)
     {
         return new BrandUpdateStatusResponse

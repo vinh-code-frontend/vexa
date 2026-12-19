@@ -12,12 +12,16 @@ public class AdminAuthController(IAuthService authService, ITokenService tokenSe
     private readonly string _csrfHeaderKey = "X-CSRF-Token";
 
     [HttpPost("register")]
+    [EndpointSummary("Admin - Register")]
+    [EndpointDescription("Body: Username, Email, Password.")]
     public async Task<bool> RegisterAsync([FromBody] RegisterRequest registerRequest)
     {
         return await authService.RegisterAsync(registerRequest);
     }
 
     [HttpPost("login")]
+    [EndpointSummary("Admin - Login")]
+    [EndpointDescription("Body: Username, Password.")]
     public async Task<LoginResponse> Login([FromBody] LoginRequest loginRequest)
     {
         LoginResponse result = await authService.LoginAsync(loginRequest, isAdmin: true);
@@ -28,6 +32,8 @@ public class AdminAuthController(IAuthService authService, ITokenService tokenSe
 
     [HttpPost("refresh")]
     [RequireCsrfToken]
+    [EndpointSummary("Admin - Refresh token")]
+    [EndpointDescription("No request body. Requires refresh-token cookie and X-CSRF-Token header.")]
     public async Task<LoginResponse> RefreshAsync()
     {
         string? refreshToken = Request.Cookies[_refreshTokenKey];
@@ -44,6 +50,8 @@ public class AdminAuthController(IAuthService authService, ITokenService tokenSe
     }
 
     [HttpPost("forgot-passowrd")]
+    [EndpointSummary("Admin - Forgot password")]
+    [EndpointDescription("Body: Email.")]
     public async Task<IActionResult> ForgotPasswordAsync([FromBody] ForgotPasswordRequest request)
     {
         await authService.ForgotPasswordAsync(request.Email);
@@ -52,6 +60,8 @@ public class AdminAuthController(IAuthService authService, ITokenService tokenSe
     }
 
     [HttpPost("verify-reset-password-token")]
+    [EndpointSummary("Admin - Verify reset password token")]
+    [EndpointDescription("Body: Token.")]
     public async Task<IActionResult> VerifyResetPasswordTokenAsync([FromBody] VerifyResetPasswordTokenRequest request)
     {
         _ = await authService.VerifyResetPasswordTokenAsync(request.Token);
@@ -59,6 +69,8 @@ public class AdminAuthController(IAuthService authService, ITokenService tokenSe
     }
 
     [HttpPost("reset-password")]
+    [EndpointSummary("Admin - Reset password")]
+    [EndpointDescription("Body: Token, NewPassword.")]
     public async Task<IActionResult> ResetPasswordAsync([FromBody] ResetPasswordRequest request)
     {
         await authService.ResetPasswordAsync(request);

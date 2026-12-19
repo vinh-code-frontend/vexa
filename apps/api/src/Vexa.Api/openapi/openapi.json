@@ -249,6 +249,8 @@
         "tags": [
           "Brand"
         ],
+        "summary": "Admin - Get brands",
+        "description": "Query: Page, PageSize, Search, SortBy, SortDirection, IsActive.",
         "parameters": [
           {
             "name": "isActive",
@@ -335,6 +337,8 @@
         "tags": [
           "Brand"
         ],
+        "summary": "Admin - Create a brand",
+        "description": "Body: Name (required), Description, IsActive, DisplayOrder, LogoUrl.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -389,6 +393,8 @@
         "tags": [
           "Brand"
         ],
+        "summary": "Admin - Get brand details",
+        "description": "Route: id (brand ID).",
         "parameters": [
           {
             "name": "id",
@@ -433,6 +439,8 @@
         "tags": [
           "Brand"
         ],
+        "summary": "Admin - Update a brand",
+        "description": "Route: id (brand ID). Body: Name (required), Description, IsActive, DisplayOrder, LogoUrl.",
         "parameters": [
           {
             "name": "id",
@@ -497,6 +505,8 @@
         "tags": [
           "Brand"
         ],
+        "summary": "Admin - Delete a brand",
+        "description": "Route: id (brand ID). No request body.",
         "parameters": [
           {
             "name": "id",
@@ -526,6 +536,8 @@
         "tags": [
           "Brand"
         ],
+        "summary": "Admin - Update brand status in bulk",
+        "description": "Body: IsActive and Ids (array of brand IDs).",
         "requestBody": {
           "content": {
             "application/json": {
