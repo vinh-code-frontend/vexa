@@ -15,6 +15,8 @@
         "tags": [
           "Auth"
         ],
+        "summary": "Admin - Register",
+        "description": "Body: Username, Email, Password.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -64,6 +66,8 @@
         "tags": [
           "Auth"
         ],
+        "summary": "Admin - Login",
+        "description": "Body: Username, Password.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -113,6 +117,8 @@
         "tags": [
           "Auth"
         ],
+        "summary": "Admin - Refresh token",
+        "description": "No request body. Requires refresh-token cookie and X-CSRF-Token header.",
         "parameters": [
           {
             "name": "X-CSRF-Token",
@@ -153,6 +159,8 @@
         "tags": [
           "Auth"
         ],
+        "summary": "Admin - Forgot password",
+        "description": "Body: Email.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -185,6 +193,8 @@
         "tags": [
           "Auth"
         ],
+        "summary": "Admin - Verify reset password token",
+        "description": "Body: Token.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -217,6 +227,8 @@
         "tags": [
           "Auth"
         ],
+        "summary": "Admin - Reset password",
+        "description": "Body: Token, NewPassword.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -592,6 +604,8 @@
         "tags": [
           "Category"
         ],
+        "summary": "Admin - Get categories",
+        "description": "Query: Page, PageSize, Search, SortBy, SortDirection, ParentId.",
         "parameters": [
           {
             "name": "parentId",
@@ -683,6 +697,8 @@
         "tags": [
           "Category"
         ],
+        "summary": "Admin - Create a category",
+        "description": "Body: Name (required), Slug, Description, IsActive, DisplayOrder, LogoUrl, ParentId.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -737,6 +753,8 @@
         "tags": [
           "Category"
         ],
+        "summary": "Admin - Get category details",
+        "description": "Route: id (category ID).",
         "parameters": [
           {
             "name": "id",
@@ -781,6 +799,8 @@
         "tags": [
           "Category"
         ],
+        "summary": "Admin - Update a category",
+        "description": "Route: id (category ID). Body: Name (required), Description, IsActive, DisplayOrder, LogoUrl, ParentId.",
         "parameters": [
           {
             "name": "id",
@@ -845,6 +865,8 @@
         "tags": [
           "Category"
         ],
+        "summary": "Admin - Delete a category",
+        "description": "Route: id (category ID). No request body.",
         "parameters": [
           {
             "name": "id",
@@ -874,6 +896,8 @@
         "tags": [
           "Product"
         ],
+        "summary": "Admin - Get products",
+        "description": "Query: Page, PageSize, Search, SortBy, SortDirection, BrandId, CategoryId.",
         "parameters": [
           {
             "name": "brandId",
@@ -977,6 +1001,8 @@
         "tags": [
           "Product"
         ],
+        "summary": "Admin - Create a product",
+        "description": "Body: Name, BrandId, CategoryId, Description, Code, Slug.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -1031,6 +1057,8 @@
         "tags": [
           "Product"
         ],
+        "summary": "Admin - Get product details",
+        "description": "Route: id (product ID).",
         "parameters": [
           {
             "name": "id",
@@ -1075,6 +1103,8 @@
         "tags": [
           "Product"
         ],
+        "summary": "Admin - Update a product",
+        "description": "Route: id (product ID). Body: Id, BrandId, CategoryId, Description, Code.",
         "parameters": [
           {
             "name": "id",
@@ -1139,6 +1169,8 @@
         "tags": [
           "Product"
         ],
+        "summary": "Admin - Delete a product",
+        "description": "Route: id (product ID). No request body.",
         "parameters": [
           {
             "name": "id",
@@ -1168,6 +1200,8 @@
         "tags": [
           "Product"
         ],
+        "summary": "Admin - Update product details",
+        "description": "Route: id (product ID). Body: AddressCount, OS, ReleaseDate, Weight, WeightUnit, Dimensions.",
         "parameters": [
           {
             "name": "id",
@@ -1217,6 +1251,8 @@
         "tags": [
           "Product"
         ],
+        "summary": "Admin - Add a product variant",
+        "description": "Route: id (product ID). No request body.",
         "parameters": [
           {
             "name": "id",
@@ -1246,6 +1282,8 @@
         "tags": [
           "Product"
         ],
+        "summary": "Admin - Update a product variant",
+        "description": "Route: productId (product ID), variantId (variant ID). No request body.",
         "parameters": [
           {
             "name": "productId",
@@ -1285,6 +1323,8 @@
         "tags": [
           "User"
         ],
+        "summary": "Admin - Get users",
+        "description": "No request parameters.",
         "responses": {
           "200": {
             "description": "OK",
@@ -1326,6 +1366,8 @@
         "tags": [
           "User"
         ],
+        "summary": "Admin - Create a user",
+        "description": "Body: Username, Email, Role.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -1380,6 +1422,8 @@
         "tags": [
           "User"
         ],
+        "summary": "Admin - Get user details",
+        "description": "Route: id (user ID).",
         "parameters": [
           {
             "name": "id",
@@ -1423,6 +1467,8 @@
         "tags": [
           "User"
         ],
+        "summary": "Admin - Delete a user",
+        "description": "Route: id (user ID). No request body.",
         "parameters": [
           {
             "name": "id",
