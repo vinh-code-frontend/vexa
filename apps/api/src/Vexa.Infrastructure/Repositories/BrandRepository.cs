@@ -1,13 +1,12 @@
-using Vexa.Application.Interfaces;
-
 namespace Vexa.Infrastructure.Repositories;
 
-public class BrandRepository(AppDbContext db) : BaseRepository<BrandEntity>, IBrandRepository
+public class BrandRepository : BaseRepository<BrandEntity>, IBrandRepository
 {
-    public async Task AddAsync(BrandEntity brand)
+    private readonly AppDbContext _db;
+
+    public BrandRepository(AppDbContext db) : base(db)
     {
-        db.Brands.Add(brand);
-        await db.SaveChangesAsync();
+        _db = db;
     }
 
     public async Task SoftDeleteAsync(BrandEntity brand, Guid? deletedBy)
@@ -16,16 +15,16 @@ public class BrandRepository(AppDbContext db) : BaseRepository<BrandEntity>, IBr
         brand.DeletedAt = deletedAt;
         brand.UpdatedAt = deletedAt;
         brand.DeletedBy = deletedBy;
-        db.Brands.Update(brand);
-        await db.SaveChangesAsync();
+        _db.Brands.Update(brand);
+        await _db.SaveChangesAsync();
     }
 
-    public async Task UpdateAsync(BrandEntity brand)
+    public override async Task UpdateAsync(BrandEntity brand)
     {
         brand.UpdatedAt = DateTime.UtcNow;
 
-        db.Brands.Update(brand);
-        await db.SaveChangesAsync();
+        _db.Brands.Update(brand);
+        await _db.SaveChangesAsync();
     }
 
     public async Task<(List<BrandEntity> Items, int TotalCount)> GetBrandListAsync(
@@ -36,7 +35,7 @@ public class BrandRepository(AppDbContext db) : BaseRepository<BrandEntity>, IBr
         SortDirection? sortDirection,
         bool? isActive)
     {
-        IQueryable<BrandEntity> query = db.Brands.AsNoTracking().Where(item => item.DeletedAt == null);
+        IQueryable<BrandEntity> query = _db.Brands.AsNoTracking().Where(item => item.DeletedAt == null);
 
         if (isActive != null)
         {
@@ -59,24 +58,24 @@ public class BrandRepository(AppDbContext db) : BaseRepository<BrandEntity>, IBr
         return (items, totalCount);
     }
 
-    public async Task<BrandEntity?> GetByIdAsync(int id)
+    public async Task<BrandEntity?> GetByIdAsync(Guid id)
     {
-        return await db.Brands.AsNoTracking().FirstOrDefaultAsync(item => item.Id == id && item.DeletedAt == null);
+        return await _db.Brands.AsNoTracking().FirstOrDefaultAsync(item => item.Id == id && item.DeletedAt == null);
     }
 
-    public async Task<List<BrandEntity>> GetByListIdsAsync(List<int> ids)
+    public async Task<List<BrandEntity>> GetByListIdsAsync(List<Guid> ids)
     {
-        return await db.Brands.Where(item => ids.Contains(item.Id) && item.DeletedAt == null).ToListAsync();
+        return await _db.Brands.Where(item => ids.Contains(item.Id) && item.DeletedAt == null).ToListAsync();
     }
 
-    public async Task<BrandEntity?> GetByIdIncludingDeletedAsync(int id)
+    public async Task<BrandEntity?> GetByIdIncludingDeletedAsync(Guid id)
     {
-        return await db.Brands.AsNoTracking().FirstOrDefaultAsync(item => item.Id == id);
+        return await _db.Brands.AsNoTracking().FirstOrDefaultAsync(item => item.Id == id);
     }
 
-    public async Task<bool> ExistsAsync(string name, string slug, int? excludedId = null)
+    public async Task<bool> ExistsAsync(string name, string slug, Guid? excludedId = null)
     {
-        return await db.Brands.AnyAsync(item =>
+        return await _db.Brands.AnyAsync(item =>
             (excludedId == null || item.Id != excludedId) &&
             (item.Name == name || item.Slug == slug));
     }
@@ -98,7 +97,7 @@ public class BrandRepository(AppDbContext db) : BaseRepository<BrandEntity>, IBr
         {
             return count;
         }
-        await db.SaveChangesAsync();
+        await _db.SaveChangesAsync();
         return count;
     }
 }

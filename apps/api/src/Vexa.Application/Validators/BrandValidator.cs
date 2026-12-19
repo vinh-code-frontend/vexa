@@ -60,7 +60,7 @@ public sealed class UpdateBrandRequestValidator : AbstractValidator<UpdateBrandR
 
 internal static class BrandLogoValidation
 {
-    private const long MaxBase64FileSize = 5L * 1024 * 1024;
+    private const long _maxBase64FileSize = 5L * 1024 * 1024;
 
     public static bool IsBase64DataUrl(string? logoUrl)
     {
@@ -107,7 +107,7 @@ internal static class BrandLogoValidation
         }
 
         long decodedFileSize = (base64Length / 4 * 3) - Math.Min(paddingLength, 2);
-        return decodedFileSize <= MaxBase64FileSize;
+        return decodedFileSize <= _maxBase64FileSize;
     }
 }
 
@@ -120,7 +120,7 @@ public sealed class BrandUpdateStatusRequestValidator : AbstractValidator<BrandU
             .WithMessage("At least one brand ID is required.");
 
         RuleForEach(x => x.Ids)
-            .GreaterThan(0)
-            .WithMessage("Brand ID must be greater than 0.");
+            .NotEqual(Guid.Empty)
+            .WithMessage("Brand ID is required.");
     }
 }

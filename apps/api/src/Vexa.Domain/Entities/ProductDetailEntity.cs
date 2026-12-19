@@ -6,10 +6,10 @@ public enum WeightUnit
     kg
 }
 
-public class ProductDetailEntity
+public class ProductDetailEntity : IBaseEntity
 {
-    public int Id { get; set; }
-    public int ProductId { get; set; }
+    public Guid Id { get; set; }
+    public Guid ProductId { get; set; }
     public int? AddressCount { get; set; }
     public string? OS { get; set; }
     public DateOnly? ReleaseDate { get; set; }

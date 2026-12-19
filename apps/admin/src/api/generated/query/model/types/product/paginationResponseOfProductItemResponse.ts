@@ -4,10 +4,10 @@
  * Vexa.Api | admin
  * OpenAPI spec version: 1.0.0
  */
-import type { ProductResponse } from './productResponse';
+import type { ProductItemResponse } from './productItemResponse';
 
-export interface PaginationResponseOfProductResponse {
-  items?: ProductResponse[];
+export interface PaginationResponseOfProductItemResponse {
+  items?: ProductItemResponse[];
   /** @pattern ^-?(?:0|[1-9]\d*)$ */
   page?: number | string;
   /** @pattern ^-?(?:0|[1-9]\d*)$ */

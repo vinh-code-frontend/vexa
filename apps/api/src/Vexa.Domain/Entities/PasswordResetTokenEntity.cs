@@ -1,8 +1,8 @@
 namespace Vexa.Domain.Entities;
 
-public class PasswordResetTokenEntity
+public class PasswordResetTokenEntity : IBaseEntity
 {
-    public int Id { get; set; }
+    public Guid Id { get; set; }
     public Guid UserId { get; set; }
     public string HashedToken { get; set; } = string.Empty;
     public DateTime CreatedAt { get; set; }

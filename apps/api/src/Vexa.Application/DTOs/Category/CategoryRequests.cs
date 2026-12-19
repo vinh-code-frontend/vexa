@@ -2,7 +2,7 @@ namespace Vexa.Application.DTOs;
 
 public class CategoryListRequest : ListRequest
 {
-    public int? ParentId { get; set; }
+    public Guid? ParentId { get; set; }
 }
 
 public class CreateCategoryRequest
@@ -13,7 +13,7 @@ public class CreateCategoryRequest
     public bool IsActive { get; set; } = true;
     public int? DisplayOrder { get; set; }
     public string? LogoUrl { get; set; }
-    public int? ParentId { get; set; }
+    public Guid? ParentId { get; set; }
 }
 
 public class UpdateCategoryRequest
@@ -23,5 +23,5 @@ public class UpdateCategoryRequest
     public bool IsActive { get; set; } = true;
     public int? DisplayOrder { get; set; }
     public string? LogoUrl { get; set; }
-    public int? ParentId { get; set; }
+    public Guid? ParentId { get; set; }
 }

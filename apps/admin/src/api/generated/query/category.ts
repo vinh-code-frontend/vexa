@@ -46,6 +46,10 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   return result;
 };
 
+/**
+ * Query: Page, PageSize, Search, SortBy, SortDirection, ParentId.
+ * @summary Admin - Get categories
+ */
 export const getApiAdminCategories = (
   params?: GetApiAdminCategoriesParams,
   signal?: AbortSignal,
@@ -144,6 +148,9 @@ export function useGetApiAdminCategories<
   },
   queryClient?: QueryClient,
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+/**
+ * @summary Admin - Get categories
+ */
 
 export function useGetApiAdminCategories<
   TData = Awaited<ReturnType<typeof getApiAdminCategories>>,
@@ -166,6 +173,10 @@ export function useGetApiAdminCategories<
   return withQueryKey(query, queryOptions.queryKey);
 }
 
+/**
+ * Body: Name (required), Slug, Description, IsActive, DisplayOrder, LogoUrl, ParentId.
+ * @summary Admin - Create a category
+ */
 export const postApiAdminCategories = (
   createCategoryRequest: BodyType<CreateCategoryRequest>,
   signal?: AbortSignal,
@@ -223,6 +234,9 @@ export type PostApiAdminCategoriesMutationBody = BodyType<CreateCategoryRequest>
 export type PostApiAdminCategoriesMutationError = ErrorType<unknown>;
 export type PostApiAdminCategoriesMutationVariables = { data: BodyType<CreateCategoryRequest> };
 
+/**
+ * @summary Admin - Create a category
+ */
 export const usePostApiAdminCategories = <TError = ErrorType<unknown>, TContext = unknown>(
   options?: {
     mutation?: UseMutationOptions<
@@ -241,7 +255,11 @@ export const usePostApiAdminCategories = <TError = ErrorType<unknown>, TContext 
 > => {
   return useMutation(getPostApiAdminCategoriesMutationOptions(options), queryClient);
 };
-export const getApiAdminCategoriesId = (id: number, signal?: AbortSignal) => {
+/**
+ * Route: id (category ID).
+ * @summary Admin - Get category details
+ */
+export const getApiAdminCategoriesId = (id: string, signal?: AbortSignal) => {
   return apiClient<CategoryDetailResponse>({
     url: `/api/admin/categories/${id}`,
     method: 'GET',
@@ -249,7 +267,7 @@ export const getApiAdminCategoriesId = (id: number, signal?: AbortSignal) => {
   });
 };
 
-export const getGetApiAdminCategoriesIdQueryKey = (id: number) => {
+export const getGetApiAdminCategoriesIdQueryKey = (id: string) => {
   return [`/api/admin/categories/${id}`] as const;
 };
 
@@ -257,7 +275,7 @@ export const getGetApiAdminCategoriesIdQueryOptions = <
   TData = Awaited<ReturnType<typeof getApiAdminCategoriesId>>,
   TError = ErrorType<unknown>,
 >(
-  id: number,
+  id: string,
   options?: {
     query?: Partial<
       UseQueryOptions<Awaited<ReturnType<typeof getApiAdminCategoriesId>>, TError, TData>
@@ -291,7 +309,7 @@ export function useGetApiAdminCategoriesId<
   TData = Awaited<ReturnType<typeof getApiAdminCategoriesId>>,
   TError = ErrorType<unknown>,
 >(
-  id: number,
+  id: string,
   options: {
     query: Partial<
       UseQueryOptions<Awaited<ReturnType<typeof getApiAdminCategoriesId>>, TError, TData>
@@ -311,7 +329,7 @@ export function useGetApiAdminCategoriesId<
   TData = Awaited<ReturnType<typeof getApiAdminCategoriesId>>,
   TError = ErrorType<unknown>,
 >(
-  id: number,
+  id: string,
   options?: {
     query?: Partial<
       UseQueryOptions<Awaited<ReturnType<typeof getApiAdminCategoriesId>>, TError, TData>
@@ -331,7 +349,7 @@ export function useGetApiAdminCategoriesId<
   TData = Awaited<ReturnType<typeof getApiAdminCategoriesId>>,
   TError = ErrorType<unknown>,
 >(
-  id: number,
+  id: string,
   options?: {
     query?: Partial<
       UseQueryOptions<Awaited<ReturnType<typeof getApiAdminCategoriesId>>, TError, TData>
@@ -339,12 +357,15 @@ export function useGetApiAdminCategoriesId<
   },
   queryClient?: QueryClient,
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+/**
+ * @summary Admin - Get category details
+ */
 
 export function useGetApiAdminCategoriesId<
   TData = Awaited<ReturnType<typeof getApiAdminCategoriesId>>,
   TError = ErrorType<unknown>,
 >(
-  id: number,
+  id: string,
   options?: {
     query?: Partial<
       UseQueryOptions<Awaited<ReturnType<typeof getApiAdminCategoriesId>>, TError, TData>
@@ -361,8 +382,12 @@ export function useGetApiAdminCategoriesId<
   return withQueryKey(query, queryOptions.queryKey);
 }
 
+/**
+ * Route: id (category ID). Body: Name (required), Description, IsActive, DisplayOrder, LogoUrl, ParentId.
+ * @summary Admin - Update a category
+ */
 export const putApiAdminCategoriesId = (
-  id: number,
+  id: string,
   updateCategoryRequest: BodyType<UpdateCategoryRequest>,
   signal?: AbortSignal,
 ) => {
@@ -418,10 +443,13 @@ export type PutApiAdminCategoriesIdMutationResult = NonNullable<
 export type PutApiAdminCategoriesIdMutationBody = BodyType<UpdateCategoryRequest>;
 export type PutApiAdminCategoriesIdMutationError = ErrorType<unknown>;
 export type PutApiAdminCategoriesIdMutationVariables = {
-  id: number;
+  id: string;
   data: BodyType<UpdateCategoryRequest>;
 };
 
+/**
+ * @summary Admin - Update a category
+ */
 export const usePutApiAdminCategoriesId = <TError = ErrorType<unknown>, TContext = unknown>(
   options?: {
     mutation?: UseMutationOptions<
@@ -440,7 +468,11 @@ export const usePutApiAdminCategoriesId = <TError = ErrorType<unknown>, TContext
 > => {
   return useMutation(getPutApiAdminCategoriesIdMutationOptions(options), queryClient);
 };
-export const deleteApiAdminCategoriesId = (id: number, signal?: AbortSignal) => {
+/**
+ * Route: id (category ID). No request body.
+ * @summary Admin - Delete a category
+ */
+export const deleteApiAdminCategoriesId = (id: string, signal?: AbortSignal) => {
   return apiClient<void>({ url: `/api/admin/categories/${id}`, method: 'DELETE', signal });
 };
 
@@ -487,8 +519,11 @@ export type DeleteApiAdminCategoriesIdMutationResult = NonNullable<
 >;
 
 export type DeleteApiAdminCategoriesIdMutationError = ErrorType<unknown>;
-export type DeleteApiAdminCategoriesIdMutationVariables = { id: number };
+export type DeleteApiAdminCategoriesIdMutationVariables = { id: string };
 
+/**
+ * @summary Admin - Delete a category
+ */
 export const useDeleteApiAdminCategoriesId = <TError = ErrorType<unknown>, TContext = unknown>(
   options?: {
     mutation?: UseMutationOptions<

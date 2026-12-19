@@ -24,11 +24,9 @@ namespace Vexa.Infrastructure.Migrations
 
             modelBuilder.Entity("Vexa.Domain.Entities.BrandEntity", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                        .HasColumnType("uuid");
 
                     b.Property<DateTime>("CreatedAt")
                         .ValueGeneratedOnAdd()
@@ -86,11 +84,9 @@ namespace Vexa.Infrastructure.Migrations
 
             modelBuilder.Entity("Vexa.Domain.Entities.CategoryEntity", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                        .HasColumnType("uuid");
 
                     b.Property<DateTime>("CreatedAt")
                         .ValueGeneratedOnAdd()
@@ -124,8 +120,8 @@ namespace Vexa.Infrastructure.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
-                    b.Property<int?>("ParentId")
-                        .HasColumnType("integer");
+                    b.Property<Guid?>("ParentId")
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Slug")
                         .IsRequired()
@@ -154,11 +150,9 @@ namespace Vexa.Infrastructure.Migrations
 
             modelBuilder.Entity("Vexa.Domain.Entities.PasswordResetTokenEntity", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                        .HasColumnType("uuid");
 
                     b.Property<DateTime>("CreatedAt")
                         .ValueGeneratedOnAdd()
@@ -194,11 +188,9 @@ namespace Vexa.Infrastructure.Migrations
 
             modelBuilder.Entity("Vexa.Domain.Entities.ProductDetailEntity", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                        .HasColumnType("uuid");
 
                     b.Property<int?>("AddressCount")
                         .HasColumnType("integer");
@@ -209,8 +201,8 @@ namespace Vexa.Infrastructure.Migrations
                     b.Property<string>("OS")
                         .HasColumnType("text");
 
-                    b.Property<int>("ProductId")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("ProductId")
+                        .HasColumnType("uuid");
 
                     b.Property<DateOnly?>("ReleaseDate")
                         .HasColumnType("date");
@@ -231,17 +223,15 @@ namespace Vexa.Infrastructure.Migrations
 
             modelBuilder.Entity("Vexa.Domain.Entities.ProductEntity", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
+                        .HasColumnType("uuid");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                    b.Property<Guid>("BrandId")
+                        .HasColumnType("uuid");
 
-                    b.Property<int>("BrandId")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("CategoryId")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("CategoryId")
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Code")
                         .IsRequired()
@@ -306,11 +296,9 @@ namespace Vexa.Infrastructure.Migrations
 
             modelBuilder.Entity("Vexa.Domain.Entities.ProductMediaEntity", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                        .HasColumnType("uuid");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -324,11 +312,11 @@ namespace Vexa.Infrastructure.Migrations
                     b.Property<int>("Order")
                         .HasColumnType("integer");
 
-                    b.Property<int>("ProductId")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("ProductId")
+                        .HasColumnType("uuid");
 
-                    b.Property<int>("ProductVariantId")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("ProductVariantId")
+                        .HasColumnType("uuid");
 
                     b.Property<int>("Type")
                         .HasColumnType("integer");
@@ -347,11 +335,9 @@ namespace Vexa.Infrastructure.Migrations
 
             modelBuilder.Entity("Vexa.Domain.Entities.ProductVariantEntity", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                        .HasColumnType("uuid");
 
                     b.Property<string>("ActualRom")
                         .HasColumnType("text");
@@ -374,8 +360,8 @@ namespace Vexa.Infrastructure.Migrations
                     b.Property<string>("Gpu")
                         .HasColumnType("text");
 
-                    b.Property<int>("ProductId")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("ProductId")
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Ram")
                         .HasColumnType("text");
@@ -383,11 +369,11 @@ namespace Vexa.Infrastructure.Migrations
                     b.Property<string>("Rom")
                         .HasColumnType("text");
 
-                    b.Property<int?>("ScreenResolutionId")
-                        .HasColumnType("integer");
+                    b.Property<Guid?>("ScreenResolutionId")
+                        .HasColumnType("uuid");
 
-                    b.Property<int?>("ScreenSizeId")
-                        .HasColumnType("integer");
+                    b.Property<Guid?>("ScreenSizeId")
+                        .HasColumnType("uuid");
 
                     b.Property<int>("SellingPrice")
                         .HasColumnType("integer");

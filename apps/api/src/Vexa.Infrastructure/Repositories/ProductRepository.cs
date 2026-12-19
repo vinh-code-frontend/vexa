@@ -1,18 +1,11 @@
 namespace Vexa.Infrastructure.Repositories;
 
-public class ProductRepository(AppDbContext db) : BaseRepository<ProductEntity>, IProductRepository
+public class ProductRepository : BaseRepository<ProductEntity>, IProductRepository
 {
-    public async Task AddAsync(ProductEntity product)
+    private readonly AppDbContext _context;
+    public ProductRepository(AppDbContext db) : base(db)
     {
-        db.Products.Add(product);
-        await db.SaveChangesAsync();
-    }
-
-    public async Task UpdateAsync(ProductEntity product)
-    {
-        product.UpdatedAt = DateTime.UtcNow;
-        db.Products.Update(product);
-        await db.SaveChangesAsync();
+        _context = db;
     }
 
     public async Task SoftDeleteAsync(ProductEntity product, Guid? deletedBy)
@@ -21,8 +14,8 @@ public class ProductRepository(AppDbContext db) : BaseRepository<ProductEntity>,
         product.DeletedAt = deletedAt;
         product.UpdatedAt = deletedAt;
         product.DeletedBy = deletedBy;
-        db.Products.Update(product);
-        await db.SaveChangesAsync();
+        _context.Products.Update(product);
+        await _context.SaveChangesAsync();
     }
 
     public async Task<(List<ProductEntity> Items, int TotalCount)> GetProductListAsync(
@@ -31,10 +24,10 @@ public class ProductRepository(AppDbContext db) : BaseRepository<ProductEntity>,
         string? search,
         string? sortBy,
         SortDirection? sortDirection,
-        int? brandId,
-        int? categoryId)
+        Guid? brandId,
+        Guid? categoryId)
     {
-        IQueryable<ProductEntity> query = db.Products.AsNoTracking().Where(item => item.DeletedAt == null);
+        IQueryable<ProductEntity> query = _context.Products.AsNoTracking().Where(item => item.DeletedAt == null);
 
         if (brandId != null)
         {
@@ -57,12 +50,12 @@ public class ProductRepository(AppDbContext db) : BaseRepository<ProductEntity>,
         return (items, totalCount);
     }
 
-    public async Task<ProductEntity?> GetByIdAsync(
-        int id,
+    public override async Task<ProductEntity?> GetByIdAsync(
+        Guid id,
         bool tracking = false,
         bool includeDeleted = false)
     {
-        IQueryable<ProductEntity> query = db.Products;
+        IQueryable<ProductEntity> query = _context.Products;
 
         if (!tracking)
         {
@@ -77,16 +70,16 @@ public class ProductRepository(AppDbContext db) : BaseRepository<ProductEntity>,
         return await query.FirstOrDefaultAsync(x => x.Id == id);
     }
 
-    public async Task<bool> ExistsAsync(string name, string slug, int? excludedId = null)
+    public async Task<bool> ExistsAsync(string name, string slug, Guid? excludedId = null)
     {
-        return await db.Products.AnyAsync(item =>
+        return await _context.Products.AnyAsync(item =>
             (excludedId == null || item.Id != excludedId) &&
             (item.Name == name || item.Slug == slug));
     }
 
-    public async Task<bool> ReferencesExistAsync(int brandId, int categoryId)
+    public async Task<bool> ReferencesExistAsync(Guid brandId, Guid categoryId)
     {
-        return await db.Brands.AnyAsync(item => item.Id == brandId && item.DeletedAt == null) &&
-            await db.Categories.AnyAsync(item => item.Id == categoryId && item.DeletedAt == null);
+        return await _context.Brands.AnyAsync(item => item.Id == brandId && item.DeletedAt == null) &&
+            await _context.Categories.AnyAsync(item => item.Id == categoryId && item.DeletedAt == null);
     }
 }

@@ -7,7 +7,8 @@
 
 export * from './createProductRequest';
 export * from './getApiAdminProductsParams';
-export * from './paginationResponseOfProductResponse';
+export * from './paginationResponseOfProductItemResponse';
+export * from './productDetailRequest';
 export * from './productDetailResponse';
-export * from './productResponse';
+export * from './productItemResponse';
 export * from './updateProductRequest';

@@ -6,10 +6,9 @@
  */
 
 export interface UpdateProductRequest {
-  /** @pattern ^-?(?:0|[1-9]\d*)$ */
-  brandId?: number | string;
-  /** @pattern ^-?(?:0|[1-9]\d*)$ */
-  categoryId?: number | string;
+  id?: string;
+  brandId?: string;
+  categoryId?: string;
   /** @nullable */
   description?: string | null;
   /** @nullable */

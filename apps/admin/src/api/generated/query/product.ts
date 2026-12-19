@@ -23,7 +23,8 @@ import type {
 import type {
   CreateProductRequest,
   GetApiAdminProductsParams,
-  PaginationResponseOfProductResponse,
+  PaginationResponseOfProductItemResponse,
+  ProductDetailRequest,
   ProductDetailResponse,
   UpdateProductRequest,
 } from './model';
@@ -46,8 +47,12 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   return result;
 };
 
+/**
+ * Query: Page, PageSize, Search, SortBy, SortDirection, BrandId, CategoryId.
+ * @summary Admin - Get products
+ */
 export const getApiAdminProducts = (params?: GetApiAdminProductsParams, signal?: AbortSignal) => {
-  return apiClient<PaginationResponseOfProductResponse>({
+  return apiClient<PaginationResponseOfProductItemResponse>({
     url: `/api/admin/products`,
     method: 'GET',
     params,
@@ -141,6 +146,9 @@ export function useGetApiAdminProducts<
   },
   queryClient?: QueryClient,
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+/**
+ * @summary Admin - Get products
+ */
 
 export function useGetApiAdminProducts<
   TData = Awaited<ReturnType<typeof getApiAdminProducts>>,
@@ -163,6 +171,10 @@ export function useGetApiAdminProducts<
   return withQueryKey(query, queryOptions.queryKey);
 }
 
+/**
+ * Body: Name, BrandId, CategoryId, Description, Code, Slug.
+ * @summary Admin - Create a product
+ */
 export const postApiAdminProducts = (
   createProductRequest: BodyType<CreateProductRequest>,
   signal?: AbortSignal,
@@ -220,6 +232,9 @@ export type PostApiAdminProductsMutationBody = BodyType<CreateProductRequest>;
 export type PostApiAdminProductsMutationError = ErrorType<unknown>;
 export type PostApiAdminProductsMutationVariables = { data: BodyType<CreateProductRequest> };
 
+/**
+ * @summary Admin - Create a product
+ */
 export const usePostApiAdminProducts = <TError = ErrorType<unknown>, TContext = unknown>(
   options?: {
     mutation?: UseMutationOptions<
@@ -238,7 +253,11 @@ export const usePostApiAdminProducts = <TError = ErrorType<unknown>, TContext = 
 > => {
   return useMutation(getPostApiAdminProductsMutationOptions(options), queryClient);
 };
-export const getApiAdminProductsId = (id: number, signal?: AbortSignal) => {
+/**
+ * Route: id (product ID).
+ * @summary Admin - Get product details
+ */
+export const getApiAdminProductsId = (id: string, signal?: AbortSignal) => {
   return apiClient<ProductDetailResponse>({
     url: `/api/admin/products/${id}`,
     method: 'GET',
@@ -246,7 +265,7 @@ export const getApiAdminProductsId = (id: number, signal?: AbortSignal) => {
   });
 };
 
-export const getGetApiAdminProductsIdQueryKey = (id: number) => {
+export const getGetApiAdminProductsIdQueryKey = (id: string) => {
   return [`/api/admin/products/${id}`] as const;
 };
 
@@ -254,7 +273,7 @@ export const getGetApiAdminProductsIdQueryOptions = <
   TData = Awaited<ReturnType<typeof getApiAdminProductsId>>,
   TError = ErrorType<unknown>,
 >(
-  id: number,
+  id: string,
   options?: {
     query?: Partial<
       UseQueryOptions<Awaited<ReturnType<typeof getApiAdminProductsId>>, TError, TData>
@@ -287,7 +306,7 @@ export function useGetApiAdminProductsId<
   TData = Awaited<ReturnType<typeof getApiAdminProductsId>>,
   TError = ErrorType<unknown>,
 >(
-  id: number,
+  id: string,
   options: {
     query: Partial<
       UseQueryOptions<Awaited<ReturnType<typeof getApiAdminProductsId>>, TError, TData>
@@ -307,7 +326,7 @@ export function useGetApiAdminProductsId<
   TData = Awaited<ReturnType<typeof getApiAdminProductsId>>,
   TError = ErrorType<unknown>,
 >(
-  id: number,
+  id: string,
   options?: {
     query?: Partial<
       UseQueryOptions<Awaited<ReturnType<typeof getApiAdminProductsId>>, TError, TData>
@@ -327,7 +346,7 @@ export function useGetApiAdminProductsId<
   TData = Awaited<ReturnType<typeof getApiAdminProductsId>>,
   TError = ErrorType<unknown>,
 >(
-  id: number,
+  id: string,
   options?: {
     query?: Partial<
       UseQueryOptions<Awaited<ReturnType<typeof getApiAdminProductsId>>, TError, TData>
@@ -335,12 +354,15 @@ export function useGetApiAdminProductsId<
   },
   queryClient?: QueryClient,
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+/**
+ * @summary Admin - Get product details
+ */
 
 export function useGetApiAdminProductsId<
   TData = Awaited<ReturnType<typeof getApiAdminProductsId>>,
   TError = ErrorType<unknown>,
 >(
-  id: number,
+  id: string,
   options?: {
     query?: Partial<
       UseQueryOptions<Awaited<ReturnType<typeof getApiAdminProductsId>>, TError, TData>
@@ -357,8 +379,12 @@ export function useGetApiAdminProductsId<
   return withQueryKey(query, queryOptions.queryKey);
 }
 
+/**
+ * Route: id (product ID). Body: Id, BrandId, CategoryId, Description, Code.
+ * @summary Admin - Update a product
+ */
 export const putApiAdminProductsId = (
-  id: number,
+  id: string,
   updateProductRequest: BodyType<UpdateProductRequest>,
   signal?: AbortSignal,
 ) => {
@@ -414,10 +440,13 @@ export type PutApiAdminProductsIdMutationResult = NonNullable<
 export type PutApiAdminProductsIdMutationBody = BodyType<UpdateProductRequest>;
 export type PutApiAdminProductsIdMutationError = ErrorType<unknown>;
 export type PutApiAdminProductsIdMutationVariables = {
-  id: number;
+  id: string;
   data: BodyType<UpdateProductRequest>;
 };
 
+/**
+ * @summary Admin - Update a product
+ */
 export const usePutApiAdminProductsId = <TError = ErrorType<unknown>, TContext = unknown>(
   options?: {
     mutation?: UseMutationOptions<
@@ -436,7 +465,11 @@ export const usePutApiAdminProductsId = <TError = ErrorType<unknown>, TContext =
 > => {
   return useMutation(getPutApiAdminProductsIdMutationOptions(options), queryClient);
 };
-export const deleteApiAdminProductsId = (id: number, signal?: AbortSignal) => {
+/**
+ * Route: id (product ID). No request body.
+ * @summary Admin - Delete a product
+ */
+export const deleteApiAdminProductsId = (id: string, signal?: AbortSignal) => {
   return apiClient<void>({ url: `/api/admin/products/${id}`, method: 'DELETE', signal });
 };
 
@@ -482,8 +515,11 @@ export type DeleteApiAdminProductsIdMutationResult = NonNullable<
 >;
 
 export type DeleteApiAdminProductsIdMutationError = ErrorType<unknown>;
-export type DeleteApiAdminProductsIdMutationVariables = { id: number };
+export type DeleteApiAdminProductsIdMutationVariables = { id: string };
 
+/**
+ * @summary Admin - Delete a product
+ */
 export const useDeleteApiAdminProductsId = <TError = ErrorType<unknown>, TContext = unknown>(
   options?: {
     mutation?: UseMutationOptions<
@@ -501,4 +537,256 @@ export const useDeleteApiAdminProductsId = <TError = ErrorType<unknown>, TContex
   TContext
 > => {
   return useMutation(getDeleteApiAdminProductsIdMutationOptions(options), queryClient);
+};
+/**
+ * Route: id (product ID). Body: AddressCount, OS, ReleaseDate, Weight, WeightUnit, Dimensions.
+ * @summary Admin - Update product details
+ */
+export const postApiAdminProductsIdDetail = (
+  id: string,
+  productDetailRequest: BodyType<ProductDetailRequest>,
+  signal?: AbortSignal,
+) => {
+  return apiClient<void>({
+    url: `/api/admin/products/${id}/detail`,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    data: productDetailRequest,
+    signal,
+  });
+};
+
+export const getPostApiAdminProductsIdDetailMutationKey = () =>
+  ['postApiAdminProductsIdDetail'] as const;
+
+export const getPostApiAdminProductsIdDetailMutationOptions = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof postApiAdminProductsIdDetail>>,
+    TError,
+    PostApiAdminProductsIdDetailMutationVariables,
+    TContext
+  >;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof postApiAdminProductsIdDetail>>,
+  TError,
+  PostApiAdminProductsIdDetailMutationVariables,
+  TContext
+> => {
+  const mutationKey = getPostApiAdminProductsIdDetailMutationKey();
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof postApiAdminProductsIdDetail>>,
+    PostApiAdminProductsIdDetailMutationVariables
+  > = (props) => {
+    const { id, data } = props ?? {};
+
+    return postApiAdminProductsIdDetail(id, data);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type PostApiAdminProductsIdDetailMutationResult = NonNullable<
+  Awaited<ReturnType<typeof postApiAdminProductsIdDetail>>
+>;
+export type PostApiAdminProductsIdDetailMutationBody = BodyType<ProductDetailRequest>;
+export type PostApiAdminProductsIdDetailMutationError = ErrorType<unknown>;
+export type PostApiAdminProductsIdDetailMutationVariables = {
+  id: string;
+  data: BodyType<ProductDetailRequest>;
+};
+
+/**
+ * @summary Admin - Update product details
+ */
+export const usePostApiAdminProductsIdDetail = <TError = ErrorType<unknown>, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof postApiAdminProductsIdDetail>>,
+      TError,
+      PostApiAdminProductsIdDetailMutationVariables,
+      TContext
+    >;
+  },
+  queryClient?: QueryClient,
+): UseMutationResult<
+  Awaited<ReturnType<typeof postApiAdminProductsIdDetail>>,
+  TError,
+  PostApiAdminProductsIdDetailMutationVariables,
+  TContext
+> => {
+  return useMutation(getPostApiAdminProductsIdDetailMutationOptions(options), queryClient);
+};
+/**
+ * Route: id (product ID). No request body.
+ * @summary Admin - Add a product variant
+ */
+export const postApiAdminProductsIdVariants = (id: string, signal?: AbortSignal) => {
+  return apiClient<void>({ url: `/api/admin/products/${id}/variants`, method: 'POST', signal });
+};
+
+export const getPostApiAdminProductsIdVariantsMutationKey = () =>
+  ['postApiAdminProductsIdVariants'] as const;
+
+export const getPostApiAdminProductsIdVariantsMutationOptions = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof postApiAdminProductsIdVariants>>,
+    TError,
+    PostApiAdminProductsIdVariantsMutationVariables,
+    TContext
+  >;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof postApiAdminProductsIdVariants>>,
+  TError,
+  PostApiAdminProductsIdVariantsMutationVariables,
+  TContext
+> => {
+  const mutationKey = getPostApiAdminProductsIdVariantsMutationKey();
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof postApiAdminProductsIdVariants>>,
+    PostApiAdminProductsIdVariantsMutationVariables
+  > = (props) => {
+    const { id } = props ?? {};
+
+    return postApiAdminProductsIdVariants(id);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type PostApiAdminProductsIdVariantsMutationResult = NonNullable<
+  Awaited<ReturnType<typeof postApiAdminProductsIdVariants>>
+>;
+
+export type PostApiAdminProductsIdVariantsMutationError = ErrorType<unknown>;
+export type PostApiAdminProductsIdVariantsMutationVariables = { id: string };
+
+/**
+ * @summary Admin - Add a product variant
+ */
+export const usePostApiAdminProductsIdVariants = <TError = ErrorType<unknown>, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof postApiAdminProductsIdVariants>>,
+      TError,
+      PostApiAdminProductsIdVariantsMutationVariables,
+      TContext
+    >;
+  },
+  queryClient?: QueryClient,
+): UseMutationResult<
+  Awaited<ReturnType<typeof postApiAdminProductsIdVariants>>,
+  TError,
+  PostApiAdminProductsIdVariantsMutationVariables,
+  TContext
+> => {
+  return useMutation(getPostApiAdminProductsIdVariantsMutationOptions(options), queryClient);
+};
+/**
+ * Route: productId (product ID), variantId (variant ID). No request body.
+ * @summary Admin - Update a product variant
+ */
+export const postApiAdminProductsProductIdVariantsVariantId = (
+  productId: string,
+  variantId: string,
+  signal?: AbortSignal,
+) => {
+  return apiClient<void>({
+    url: `/api/admin/products/${productId}/variants/${variantId}`,
+    method: 'POST',
+    signal,
+  });
+};
+
+export const getPostApiAdminProductsProductIdVariantsVariantIdMutationKey = () =>
+  ['postApiAdminProductsProductIdVariantsVariantId'] as const;
+
+export const getPostApiAdminProductsProductIdVariantsVariantIdMutationOptions = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof postApiAdminProductsProductIdVariantsVariantId>>,
+    TError,
+    PostApiAdminProductsProductIdVariantsVariantIdMutationVariables,
+    TContext
+  >;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof postApiAdminProductsProductIdVariantsVariantId>>,
+  TError,
+  PostApiAdminProductsProductIdVariantsVariantIdMutationVariables,
+  TContext
+> => {
+  const mutationKey = getPostApiAdminProductsProductIdVariantsVariantIdMutationKey();
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof postApiAdminProductsProductIdVariantsVariantId>>,
+    PostApiAdminProductsProductIdVariantsVariantIdMutationVariables
+  > = (props) => {
+    const { productId, variantId } = props ?? {};
+
+    return postApiAdminProductsProductIdVariantsVariantId(productId, variantId);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type PostApiAdminProductsProductIdVariantsVariantIdMutationResult = NonNullable<
+  Awaited<ReturnType<typeof postApiAdminProductsProductIdVariantsVariantId>>
+>;
+
+export type PostApiAdminProductsProductIdVariantsVariantIdMutationError = ErrorType<unknown>;
+export type PostApiAdminProductsProductIdVariantsVariantIdMutationVariables = {
+  productId: string;
+  variantId: string;
+};
+
+/**
+ * @summary Admin - Update a product variant
+ */
+export const usePostApiAdminProductsProductIdVariantsVariantId = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof postApiAdminProductsProductIdVariantsVariantId>>,
+      TError,
+      PostApiAdminProductsProductIdVariantsVariantIdMutationVariables,
+      TContext
+    >;
+  },
+  queryClient?: QueryClient,
+): UseMutationResult<
+  Awaited<ReturnType<typeof postApiAdminProductsProductIdVariantsVariantId>>,
+  TError,
+  PostApiAdminProductsProductIdVariantsVariantIdMutationVariables,
+  TContext
+> => {
+  return useMutation(
+    getPostApiAdminProductsProductIdVariantsVariantIdMutationOptions(options),
+    queryClient,
+  );
 };

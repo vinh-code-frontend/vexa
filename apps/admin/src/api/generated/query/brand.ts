@@ -48,6 +48,10 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   return result;
 };
 
+/**
+ * Query: Page, PageSize, Search, SortBy, SortDirection, IsActive.
+ * @summary Admin - Get brands
+ */
 export const getApiAdminBrands = (params?: GetApiAdminBrandsParams, signal?: AbortSignal) => {
   return apiClient<PaginationResponseOfBrandResponse>({
     url: `/api/admin/brands`,
@@ -135,6 +139,9 @@ export function useGetApiAdminBrands<
   },
   queryClient?: QueryClient,
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+/**
+ * @summary Admin - Get brands
+ */
 
 export function useGetApiAdminBrands<
   TData = Awaited<ReturnType<typeof getApiAdminBrands>>,
@@ -155,6 +162,10 @@ export function useGetApiAdminBrands<
   return withQueryKey(query, queryOptions.queryKey);
 }
 
+/**
+ * Body: Name (required), Description, IsActive, DisplayOrder, LogoUrl.
+ * @summary Admin - Create a brand
+ */
 export const postApiAdminBrands = (
   createBrandRequest: BodyType<CreateBrandRequest>,
   signal?: AbortSignal,
@@ -212,6 +223,9 @@ export type PostApiAdminBrandsMutationBody = BodyType<CreateBrandRequest>;
 export type PostApiAdminBrandsMutationError = ErrorType<unknown>;
 export type PostApiAdminBrandsMutationVariables = { data: BodyType<CreateBrandRequest> };
 
+/**
+ * @summary Admin - Create a brand
+ */
 export const usePostApiAdminBrands = <TError = ErrorType<unknown>, TContext = unknown>(
   options?: {
     mutation?: UseMutationOptions<
@@ -230,11 +244,15 @@ export const usePostApiAdminBrands = <TError = ErrorType<unknown>, TContext = un
 > => {
   return useMutation(getPostApiAdminBrandsMutationOptions(options), queryClient);
 };
-export const getApiAdminBrandsId = (id: number, signal?: AbortSignal) => {
+/**
+ * Route: id (brand ID).
+ * @summary Admin - Get brand details
+ */
+export const getApiAdminBrandsId = (id: string, signal?: AbortSignal) => {
   return apiClient<BrandDetailResponse>({ url: `/api/admin/brands/${id}`, method: 'GET', signal });
 };
 
-export const getGetApiAdminBrandsIdQueryKey = (id: number) => {
+export const getGetApiAdminBrandsIdQueryKey = (id: string) => {
   return [`/api/admin/brands/${id}`] as const;
 };
 
@@ -242,7 +260,7 @@ export const getGetApiAdminBrandsIdQueryOptions = <
   TData = Awaited<ReturnType<typeof getApiAdminBrandsId>>,
   TError = ErrorType<unknown>,
 >(
-  id: number,
+  id: string,
   options?: {
     query?: Partial<
       UseQueryOptions<Awaited<ReturnType<typeof getApiAdminBrandsId>>, TError, TData>
@@ -275,7 +293,7 @@ export function useGetApiAdminBrandsId<
   TData = Awaited<ReturnType<typeof getApiAdminBrandsId>>,
   TError = ErrorType<unknown>,
 >(
-  id: number,
+  id: string,
   options: {
     query: Partial<
       UseQueryOptions<Awaited<ReturnType<typeof getApiAdminBrandsId>>, TError, TData>
@@ -295,7 +313,7 @@ export function useGetApiAdminBrandsId<
   TData = Awaited<ReturnType<typeof getApiAdminBrandsId>>,
   TError = ErrorType<unknown>,
 >(
-  id: number,
+  id: string,
   options?: {
     query?: Partial<
       UseQueryOptions<Awaited<ReturnType<typeof getApiAdminBrandsId>>, TError, TData>
@@ -315,7 +333,7 @@ export function useGetApiAdminBrandsId<
   TData = Awaited<ReturnType<typeof getApiAdminBrandsId>>,
   TError = ErrorType<unknown>,
 >(
-  id: number,
+  id: string,
   options?: {
     query?: Partial<
       UseQueryOptions<Awaited<ReturnType<typeof getApiAdminBrandsId>>, TError, TData>
@@ -323,12 +341,15 @@ export function useGetApiAdminBrandsId<
   },
   queryClient?: QueryClient,
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+/**
+ * @summary Admin - Get brand details
+ */
 
 export function useGetApiAdminBrandsId<
   TData = Awaited<ReturnType<typeof getApiAdminBrandsId>>,
   TError = ErrorType<unknown>,
 >(
-  id: number,
+  id: string,
   options?: {
     query?: Partial<
       UseQueryOptions<Awaited<ReturnType<typeof getApiAdminBrandsId>>, TError, TData>
@@ -345,8 +366,12 @@ export function useGetApiAdminBrandsId<
   return withQueryKey(query, queryOptions.queryKey);
 }
 
+/**
+ * Route: id (brand ID). Body: Name (required), Description, IsActive, DisplayOrder, LogoUrl.
+ * @summary Admin - Update a brand
+ */
 export const putApiAdminBrandsId = (
-  id: number,
+  id: string,
   updateBrandRequest: BodyType<UpdateBrandRequest>,
   signal?: AbortSignal,
 ) => {
@@ -402,10 +427,13 @@ export type PutApiAdminBrandsIdMutationResult = NonNullable<
 export type PutApiAdminBrandsIdMutationBody = BodyType<UpdateBrandRequest>;
 export type PutApiAdminBrandsIdMutationError = ErrorType<unknown>;
 export type PutApiAdminBrandsIdMutationVariables = {
-  id: number;
+  id: string;
   data: BodyType<UpdateBrandRequest>;
 };
 
+/**
+ * @summary Admin - Update a brand
+ */
 export const usePutApiAdminBrandsId = <TError = ErrorType<unknown>, TContext = unknown>(
   options?: {
     mutation?: UseMutationOptions<
@@ -424,7 +452,11 @@ export const usePutApiAdminBrandsId = <TError = ErrorType<unknown>, TContext = u
 > => {
   return useMutation(getPutApiAdminBrandsIdMutationOptions(options), queryClient);
 };
-export const deleteApiAdminBrandsId = (id: number, signal?: AbortSignal) => {
+/**
+ * Route: id (brand ID). No request body.
+ * @summary Admin - Delete a brand
+ */
+export const deleteApiAdminBrandsId = (id: string, signal?: AbortSignal) => {
   return apiClient<void>({ url: `/api/admin/brands/${id}`, method: 'DELETE', signal });
 };
 
@@ -470,8 +502,11 @@ export type DeleteApiAdminBrandsIdMutationResult = NonNullable<
 >;
 
 export type DeleteApiAdminBrandsIdMutationError = ErrorType<unknown>;
-export type DeleteApiAdminBrandsIdMutationVariables = { id: number };
+export type DeleteApiAdminBrandsIdMutationVariables = { id: string };
 
+/**
+ * @summary Admin - Delete a brand
+ */
 export const useDeleteApiAdminBrandsId = <TError = ErrorType<unknown>, TContext = unknown>(
   options?: {
     mutation?: UseMutationOptions<
@@ -490,6 +525,10 @@ export const useDeleteApiAdminBrandsId = <TError = ErrorType<unknown>, TContext 
 > => {
   return useMutation(getDeleteApiAdminBrandsIdMutationOptions(options), queryClient);
 };
+/**
+ * Body: IsActive and Ids (array of brand IDs).
+ * @summary Admin - Update brand status in bulk
+ */
 export const postApiAdminBrandsStatus = (
   brandUpdateStatusRequest: BodyType<BrandUpdateStatusRequest>,
   signal?: AbortSignal,
@@ -549,6 +588,9 @@ export type PostApiAdminBrandsStatusMutationVariables = {
   data: BodyType<BrandUpdateStatusRequest>;
 };
 
+/**
+ * @summary Admin - Update brand status in bulk
+ */
 export const usePostApiAdminBrandsStatus = <TError = ErrorType<unknown>, TContext = unknown>(
   options?: {
     mutation?: UseMutationOptions<

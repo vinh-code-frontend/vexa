@@ -11,12 +11,12 @@ public sealed class CreateProductRequestValidator : AbstractValidator<CreateProd
             .WithMessage("Name must not exceed 100 characters.");
 
         RuleFor(request => request.BrandId)
-            .GreaterThan(0)
-            .WithMessage("BrandId must be greater than 0.");
+            .NotEqual(Guid.Empty)
+            .WithMessage("BrandId is required.");
 
         RuleFor(request => request.CategoryId)
-            .GreaterThan(0)
-            .WithMessage("CategoryId must be greater than 0.");
+            .NotEqual(Guid.Empty)
+            .WithMessage("CategoryId is required.");
 
         RuleFor(request => request.Description)
             .MaximumLength(500)
@@ -29,12 +29,12 @@ public sealed class UpdateProductRequestValidator : AbstractValidator<UpdateProd
     public UpdateProductRequestValidator()
     {
         RuleFor(request => request.BrandId)
-            .GreaterThan(0)
-            .WithMessage("BrandId must be greater than 0.");
+            .NotEqual(Guid.Empty)
+            .WithMessage("BrandId is required.");
 
         RuleFor(request => request.CategoryId)
-            .GreaterThan(0)
-            .WithMessage("CategoryId must be greater than 0.");
+            .NotEqual(Guid.Empty)
+            .WithMessage("CategoryId is required.");
 
         RuleFor(request => request.Description)
             .MaximumLength(500)

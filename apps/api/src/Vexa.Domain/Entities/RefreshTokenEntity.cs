@@ -1,6 +1,6 @@
 namespace Vexa.Domain.Entities;
 
-public class RefreshTokenEntity
+public class RefreshTokenEntity : IBaseEntity
 {
     public Guid Id { get; set; }
     public Guid UserId { get; set; }

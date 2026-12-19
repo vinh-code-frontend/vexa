@@ -1,6 +1,6 @@
 namespace Vexa.Domain.Entities;
 
-public class UserEntity
+public class UserEntity : IBaseEntity, ITimestampEntity, ISoftDeleteEntity
 {
     public Guid Id { get; set; }
     public string Username { get; set; } = string.Empty;

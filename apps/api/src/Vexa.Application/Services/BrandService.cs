@@ -20,7 +20,7 @@ public class BrandService(
         return mapper.Map<BrandDetailResponse>(brand);
     }
 
-    public async Task<BrandDetailResponse> UpdateAsync(int id, UpdateBrandRequest request)
+    public async Task<BrandDetailResponse> UpdateAsync(Guid id, UpdateBrandRequest request)
     {
         BrandEntity? brand = await brandRepository.GetByIdAsync(id);
         if (brand is null)
@@ -42,7 +42,7 @@ public class BrandService(
         return mapper.Map<BrandDetailResponse>(brand);
     }
 
-    public async Task DeleteAsync(int id)
+    public async Task DeleteAsync(Guid id)
     {
         BrandEntity? brand = await brandRepository.GetByIdIncludingDeletedAsync(id);
         if (brand is null)
@@ -56,7 +56,7 @@ public class BrandService(
         await brandRepository.SoftDeleteAsync(brand, currentUserService.UserId);
     }
 
-    public async Task<BrandDetailResponse?> GetDetailAsync(int id)
+    public async Task<BrandDetailResponse?> GetDetailAsync(Guid id)
     {
         BrandEntity? brand = await brandRepository.GetByIdAsync(id);
 
@@ -87,7 +87,7 @@ public class BrandService(
 
     public async Task<int> UpdateStatusAsync(BrandUpdateStatusRequest request)
     {
-        List<int> ids = request.Ids.Distinct().ToList();
+        List<Guid> ids = request.Ids.Distinct().ToList();
         List<BrandEntity> brands = await brandRepository.GetByListIdsAsync(ids);
         if (brands.Count != ids.Count)
         {

@@ -9,7 +9,7 @@ public static class NextLinkHelper
         string? search,
         string? sortBy,
         string? sortDirection,
-        int? parentId)
+        Guid? parentId)
     {
         List<string> queryParams =
         [

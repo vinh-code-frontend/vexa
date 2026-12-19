@@ -7,14 +7,8 @@
 import type { SortDirection } from '../../enums/shared/sortDirection';
 
 export type GetApiAdminProductsParams = {
-  /**
-   * @pattern ^-?(?:0|[1-9]\d*)$
-   */
-  brandId?: number | string;
-  /**
-   * @pattern ^-?(?:0|[1-9]\d*)$
-   */
-  categoryId?: number | string;
+  brandId?: string;
+  categoryId?: string;
   /**
    * @pattern ^-?(?:0|[1-9]\d*)$
    */

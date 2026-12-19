@@ -1,8 +1,8 @@
 namespace Vexa.Domain.Entities;
 
-public class ScreenResolution
+public class ScreenResolution : IBaseEntity
 {
-    public int Id { get; set; }
+    public Guid Id { get; set; }
     public required string Resolution { get; set; }
     public string? Note { get; set; } = string.Empty;
 }

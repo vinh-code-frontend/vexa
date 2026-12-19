@@ -1,8 +1,8 @@
 namespace Vexa.Domain.Entities;
 
-public class BrandEntity
+public class BrandEntity : IBaseEntity, ITimestampEntity, ISoftDeleteEntity
 {
-    public int Id { get; set; }
+    public Guid Id { get; set; }
     public required string Name { get; set; }
     public required string Slug { get; set; }
     public string? Description { get; set; }
@@ -13,4 +13,5 @@ public class BrandEntity
     public DateTime? UpdatedAt { get; set; }
     public DateTime? DeletedAt { get; set; }
     public Guid? DeletedBy { get; set; }
+
 }

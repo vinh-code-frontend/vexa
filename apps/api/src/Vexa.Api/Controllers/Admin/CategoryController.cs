@@ -15,10 +15,10 @@ public class AdminCategoryController(ICategoryService categoryService) : AdminAp
         return Ok(result);
     }
 
-    [HttpGet("{id:int}")]
+    [HttpGet("{id:guid}")]
     [EndpointSummary("Admin - Get category details")]
     [EndpointDescription("Route: id (category ID).")]
-    public async Task<ActionResult<CategoryDetailResponse?>> GetDetailAsync([FromRoute] int id)
+    public async Task<ActionResult<CategoryDetailResponse?>> GetDetailAsync([FromRoute] Guid id)
     {
         CategoryDetailResponse? result = await categoryService.GetDetailAsync(id);
         return Ok(result);
@@ -33,19 +33,19 @@ public class AdminCategoryController(ICategoryService categoryService) : AdminAp
         return Ok(result);
     }
 
-    [HttpPut("{id:int}")]
+    [HttpPut("{id:guid}")]
     [EndpointSummary("Admin - Update a category")]
     [EndpointDescription("Route: id (category ID). Body: Name (required), Description, IsActive, DisplayOrder, LogoUrl, ParentId.")]
-    public async Task<ActionResult<CategoryDetailResponse>> UpdateAsync([FromRoute] int id, [FromBody] UpdateCategoryRequest request)
+    public async Task<ActionResult<CategoryDetailResponse>> UpdateAsync([FromRoute] Guid id, [FromBody] UpdateCategoryRequest request)
     {
         CategoryDetailResponse result = await categoryService.UpdateAsync(id, request);
         return Ok(result);
     }
 
-    [HttpDelete("{id:int}")]
+    [HttpDelete("{id:guid}")]
     [EndpointSummary("Admin - Delete a category")]
     [EndpointDescription("Route: id (category ID). No request body.")]
-    public async Task<ActionResult> DeleteAsync([FromRoute] int id)
+    public async Task<ActionResult> DeleteAsync([FromRoute] Guid id)
     {
         await categoryService.DeleteAsync(id);
         return NoContent();

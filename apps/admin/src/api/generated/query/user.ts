@@ -40,6 +40,10 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   return result;
 };
 
+/**
+ * No request parameters.
+ * @summary Admin - Get users
+ */
 export const getApiAdminUsers = (signal?: AbortSignal) => {
   return apiClient<UserResponse[]>({ url: `/api/admin/users`, method: 'GET', signal });
 };
@@ -114,6 +118,9 @@ export function useGetApiAdminUsers<
   },
   queryClient?: QueryClient,
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+/**
+ * @summary Admin - Get users
+ */
 
 export function useGetApiAdminUsers<
   TData = Awaited<ReturnType<typeof getApiAdminUsers>>,
@@ -133,6 +140,10 @@ export function useGetApiAdminUsers<
   return withQueryKey(query, queryOptions.queryKey);
 }
 
+/**
+ * Body: Username, Email, Role.
+ * @summary Admin - Create a user
+ */
 export const postApiAdminUsers = (
   createUserRequest: BodyType<CreateUserRequest>,
   signal?: AbortSignal,
@@ -190,6 +201,9 @@ export type PostApiAdminUsersMutationBody = BodyType<CreateUserRequest>;
 export type PostApiAdminUsersMutationError = ErrorType<unknown>;
 export type PostApiAdminUsersMutationVariables = { data: BodyType<CreateUserRequest> };
 
+/**
+ * @summary Admin - Create a user
+ */
 export const usePostApiAdminUsers = <TError = ErrorType<unknown>, TContext = unknown>(
   options?: {
     mutation?: UseMutationOptions<
@@ -208,6 +222,10 @@ export const usePostApiAdminUsers = <TError = ErrorType<unknown>, TContext = unk
 > => {
   return useMutation(getPostApiAdminUsersMutationOptions(options), queryClient);
 };
+/**
+ * Route: id (user ID).
+ * @summary Admin - Get user details
+ */
 export const getApiAdminUsersId = (id: string, signal?: AbortSignal) => {
   return apiClient<UserResponse>({ url: `/api/admin/users/${id}`, method: 'GET', signal });
 };
@@ -295,6 +313,9 @@ export function useGetApiAdminUsersId<
   },
   queryClient?: QueryClient,
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+/**
+ * @summary Admin - Get user details
+ */
 
 export function useGetApiAdminUsersId<
   TData = Awaited<ReturnType<typeof getApiAdminUsersId>>,
@@ -315,6 +336,10 @@ export function useGetApiAdminUsersId<
   return withQueryKey(query, queryOptions.queryKey);
 }
 
+/**
+ * Route: id (user ID). No request body.
+ * @summary Admin - Delete a user
+ */
 export const deleteApiAdminUsersId = (id: string, signal?: AbortSignal) => {
   return apiClient<void>({ url: `/api/admin/users/${id}`, method: 'DELETE', signal });
 };
@@ -363,6 +388,9 @@ export type DeleteApiAdminUsersIdMutationResult = NonNullable<
 export type DeleteApiAdminUsersIdMutationError = ErrorType<unknown>;
 export type DeleteApiAdminUsersIdMutationVariables = { id: string };
 
+/**
+ * @summary Admin - Delete a user
+ */
 export const useDeleteApiAdminUsersId = <TError = ErrorType<unknown>, TContext = unknown>(
   options?: {
     mutation?: UseMutationOptions<

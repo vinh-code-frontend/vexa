@@ -5,5 +5,6 @@
  * OpenAPI spec version: 1.0.0
  */
 
+export * from './product/index';
 export * from './shared/index';
 export * from './user/index';

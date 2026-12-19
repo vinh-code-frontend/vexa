@@ -6,8 +6,7 @@
  */
 
 export interface BrandResponse {
-  /** @pattern ^-?(?:0|[1-9]\d*)$ */
-  id?: number | string;
+  id?: string;
   name: string;
   slug: string;
   /** @nullable */

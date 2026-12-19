@@ -17,6 +17,10 @@ import { apiClient } from '../../axios/instance';
 import type { BodyType } from '../../axios/instance';
 
 export const getAuth = () => {
+  /**
+   * Body: Username, Email, Password.
+   * @summary Admin - Register
+   */
   const postApiAdminAuthRegister = (registerRequest: BodyType<RegisterRequest>) => {
     return apiClient<boolean>({
       url: `/api/admin/auth/register`,
@@ -25,6 +29,10 @@ export const getAuth = () => {
       data: registerRequest,
     });
   };
+  /**
+   * Body: Username, Password.
+   * @summary Admin - Login
+   */
   const postApiAdminAuthLogin = (loginRequest: BodyType<LoginRequest>) => {
     return apiClient<LoginResponse>({
       url: `/api/admin/auth/login`,
@@ -33,9 +41,17 @@ export const getAuth = () => {
       data: loginRequest,
     });
   };
+  /**
+   * No request body. Requires refresh-token cookie and X-CSRF-Token header.
+   * @summary Admin - Refresh token
+   */
   const postApiAdminAuthRefresh = () => {
     return apiClient<LoginResponse>({ url: `/api/admin/auth/refresh`, method: 'POST' });
   };
+  /**
+   * Body: Email.
+   * @summary Admin - Forgot password
+   */
   const postApiAdminAuthForgotPassowrd = (
     forgotPasswordRequest: BodyType<ForgotPasswordRequest>,
   ) => {
@@ -46,6 +62,10 @@ export const getAuth = () => {
       data: forgotPasswordRequest,
     });
   };
+  /**
+   * Body: Token.
+   * @summary Admin - Verify reset password token
+   */
   const postApiAdminAuthVerifyResetPasswordToken = (
     verifyResetPasswordTokenRequest: BodyType<VerifyResetPasswordTokenRequest>,
   ) => {
@@ -56,6 +76,10 @@ export const getAuth = () => {
       data: verifyResetPasswordTokenRequest,
     });
   };
+  /**
+   * Body: Token, NewPassword.
+   * @summary Admin - Reset password
+   */
   const postApiAdminAuthResetPassword = (resetPasswordRequest: BodyType<ResetPasswordRequest>) => {
     return apiClient<void>({
       url: `/api/admin/auth/reset-password`,

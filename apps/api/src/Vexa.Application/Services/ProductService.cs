@@ -30,7 +30,7 @@ public class ProductService(
         return mapper.Map<ProductDetailResponse>(product);
     }
 
-    public async Task<ProductDetailResponse> UpdateAsync(int id, UpdateProductRequest request)
+    public async Task<ProductDetailResponse> UpdateAsync(Guid id, UpdateProductRequest request)
     {
         ProductEntity? product = await productRepository.GetByIdAsync(id);
         if (product is null)
@@ -48,7 +48,7 @@ public class ProductService(
         return mapper.Map<ProductDetailResponse>(product);
     }
 
-    public async Task DeleteAsync(int id)
+    public async Task DeleteAsync(Guid id)
     {
         ProductEntity? product = await productRepository.GetByIdAsync(id, includeDeleted: true);
         if (product is null)
@@ -63,7 +63,7 @@ public class ProductService(
         await productRepository.SoftDeleteAsync(product, currentUserService.UserId);
     }
 
-    public async Task<ProductDetailResponse?> GetDetailAsync(int id)
+    public async Task<ProductDetailResponse?> GetDetailAsync(Guid id)
     {
         ProductEntity? product = await productRepository.GetByIdAsync(id);
         return product is null ? null : mapper.Map<ProductDetailResponse>(product);
@@ -91,7 +91,7 @@ public class ProductService(
         };
     }
 
-    public async Task<bool> UpdateDetailAsync(int id, ProductDetailRequest request)
+    public async Task<bool> UpdateDetailAsync(Guid id, ProductDetailRequest request)
     {
         throw new NotImplementedException();
     }

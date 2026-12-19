@@ -19,9 +19,6 @@ export interface CreateCategoryRequest {
   displayOrder?: number | string | null;
   /** @nullable */
   logoUrl?: string | null;
-  /**
-   * @nullable
-   * @pattern ^-?(?:0|[1-9]\d*)$
-   */
-  parentId?: number | string | null;
+  /** @nullable */
+  parentId?: string | null;
 }

@@ -1,5 +1,3 @@
-using Microsoft.AspNetCore.Http.Metadata;
-
 namespace Vexa.Api.Controllers;
 
 [Route("api/admin/products")]
@@ -15,10 +13,10 @@ public class AdminProductController(IProductService productService) : AdminApiCo
         return Ok(result);
     }
 
-    [HttpGet("{id:int}")]
+    [HttpGet("{id:guid}")]
     [EndpointSummary("Admin - Get product details")]
     [EndpointDescription("Route: id (product ID).")]
-    public async Task<ActionResult<ProductDetailResponse?>> GetDetailAsync([FromRoute] int id)
+    public async Task<ActionResult<ProductDetailResponse?>> GetDetailAsync([FromRoute] Guid id)
     {
         ProductDetailResponse? result = await productService.GetDetailAsync(id);
         return Ok(result);
@@ -33,44 +31,44 @@ public class AdminProductController(IProductService productService) : AdminApiCo
         return Ok(result);
     }
 
-    [HttpPut("{id:int}")]
+    [HttpPut("{id:guid}")]
     [EndpointSummary("Admin - Update a product")]
     [EndpointDescription("Route: id (product ID). Body: Id, BrandId, CategoryId, Description, Code.")]
-    public async Task<ActionResult<ProductDetailResponse>> UpdateAsync([FromRoute] int id, [FromBody] UpdateProductRequest request)
+    public async Task<ActionResult<ProductDetailResponse>> UpdateAsync([FromRoute] Guid id, [FromBody] UpdateProductRequest request)
     {
         ProductDetailResponse result = await productService.UpdateAsync(id, request);
         return Ok(result);
     }
 
-    [HttpPost("{id:int}/detail")]
+    [HttpPost("{id:guid}/detail")]
     [EndpointSummary("Admin - Update product details")]
     [EndpointDescription("Route: id (product ID). Body: AddressCount, OS, ReleaseDate, Weight, WeightUnit, Dimensions.")]
-    public async Task<ActionResult> UpdateDetailAsync([FromRoute] int id, ProductDetailRequest request)
+    public async Task<ActionResult> UpdateDetailAsync([FromRoute] Guid id, ProductDetailRequest request)
     {
         bool isUpdate = await productService.UpdateDetailAsync(id, request);
         return isUpdate ? NoContent() : Created();
     }
 
-    [HttpPost("{id:int}/variants")]
+    [HttpPost("{id:guid}/variants")]
     [EndpointSummary("Admin - Add a product variant")]
     [EndpointDescription("Route: id (product ID). No request body.")]
-    public async Task AddVariantAsync([FromRoute] int id)
+    public async Task AddVariantAsync([FromRoute] Guid id)
     {
 
     }
 
-    [HttpPost("{productId:int}/variants/{variantId:int}")]
+    [HttpPost("{productId:guid}/variants/{variantId:guid}")]
     [EndpointSummary("Admin - Update a product variant")]
     [EndpointDescription("Route: productId (product ID), variantId (variant ID). No request body.")]
-    public async Task UpdateVariantAsync([FromRoute] int productId, [FromRoute] int variantId)
+    public async Task UpdateVariantAsync([FromRoute] Guid productId, [FromRoute] Guid variantId)
     {
 
     }
 
-    [HttpDelete("{id:int}")]
+    [HttpDelete("{id:guid}")]
     [EndpointSummary("Admin - Delete a product")]
     [EndpointDescription("Route: id (product ID). No request body.")]
-    public async Task<ActionResult> DeleteAsync([FromRoute] int id)
+    public async Task<ActionResult> DeleteAsync([FromRoute] Guid id)
     {
         await productService.DeleteAsync(id);
         return NoContent();

@@ -7,6 +7,5 @@
 
 export interface BrandUpdateStatusRequest {
   isActive?: boolean;
-  /** @items.pattern ^-?(?:0|[1-9]\d*)$ */
-  ids?: (number | string)[];
+  ids?: string[];
 }

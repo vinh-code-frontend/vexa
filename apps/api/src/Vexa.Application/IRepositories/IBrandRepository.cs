@@ -2,10 +2,10 @@ namespace Vexa.Application.Interfaces;
 
 public interface IBrandRepository
 {
-    Task<BrandEntity?> GetByIdAsync(int id);
-    Task<List<BrandEntity>> GetByListIdsAsync(List<int> id);
-    Task<BrandEntity?> GetByIdIncludingDeletedAsync(int id);
-    Task<bool> ExistsAsync(string name, string slug, int? excludedId = null);
+    Task<BrandEntity?> GetByIdAsync(Guid id);
+    Task<List<BrandEntity>> GetByListIdsAsync(List<Guid> id);
+    Task<BrandEntity?> GetByIdIncludingDeletedAsync(Guid id);
+    Task<bool> ExistsAsync(string name, string slug, Guid? excludedId = null);
     Task<(List<BrandEntity> Items, int TotalCount)> GetBrandListAsync(
         int page,
         int pageSize,

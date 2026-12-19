@@ -8,8 +8,8 @@ public class BrandController() : ClientApiControllerBase
         return Ok();
     }
 
-    [HttpGet("{id:int}")]
-    public async Task<ActionResult> GetDetailAsync([FromRoute] int id)
+    [HttpGet("{id:guid}")]
+    public async Task<ActionResult> GetDetailAsync([FromRoute] Guid id)
     {
         return Ok(id);
     }
@@ -20,14 +20,14 @@ public class BrandController() : ClientApiControllerBase
         return Ok();
     }
 
-    [HttpPut("{id:int}")]
-    public async Task<ActionResult> UpdateAsync([FromRoute] int id)
+    [HttpPut("{id:guid}")]
+    public async Task<ActionResult> UpdateAsync([FromRoute] Guid id)
     {
         return Ok(id);
     }
 
-    [HttpDelete("{id:int}")]
-    public async Task<ActionResult> DeleteAsync([FromRoute] int id)
+    [HttpDelete("{id:guid}")]
+    public async Task<ActionResult> DeleteAsync([FromRoute] Guid id)
     {
         return NoContent();
     }

@@ -2,9 +2,9 @@ namespace Vexa.Application.DTOs;
 
 public class ProductItemResponse
 {
-    public int Id { get; set; }
-    public int BrandId { get; set; }
-    public int CategoryId { get; set; }
+    public Guid Id { get; set; }
+    public Guid BrandId { get; set; }
+    public Guid CategoryId { get; set; }
     public required string Name { get; set; }
     public required string Slug { get; set; }
     public required string Code { get; set; }

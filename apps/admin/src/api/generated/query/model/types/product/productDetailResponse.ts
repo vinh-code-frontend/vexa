@@ -9,12 +9,9 @@ export interface ProductDetailResponse {
   createdAt?: string;
   /** @nullable */
   updatedAt?: string | null;
-  /** @pattern ^-?(?:0|[1-9]\d*)$ */
-  id?: number | string;
-  /** @pattern ^-?(?:0|[1-9]\d*)$ */
-  brandId?: number | string;
-  /** @pattern ^-?(?:0|[1-9]\d*)$ */
-  categoryId?: number | string;
+  id?: string;
+  brandId?: string;
+  categoryId?: string;
   name: string;
   slug: string;
   code: string;

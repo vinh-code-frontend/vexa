@@ -1,10 +1,8 @@
-using Vexa.Application.Interfaces;
-
 namespace Vexa.Infrastructure.Repositories;
 
 public class CategoryRepository(AppDbContext db) : ICategoryRepository
 {
-    public async Task<List<CategoryEntity>> GetListAsync(int take, int skip, string? search, string? sortBy, SortDirection? sortDirection, int? parentId = null)
+    public async Task<List<CategoryEntity>> GetListAsync(int take, int skip, string? search, string? sortBy, SortDirection? sortDirection, Guid? parentId = null)
     {
         IQueryable<CategoryEntity> query = db.Categories.AsNoTracking().Where(item => item.DeletedAt == null);
 
@@ -46,7 +44,7 @@ public class CategoryRepository(AppDbContext db) : ICategoryRepository
         return items;
     }
 
-    public async Task<CategoryEntity?> GetByIdAsync(int id, bool includeDeleted = false)
+    public async Task<CategoryEntity?> GetByIdAsync(Guid id, bool includeDeleted = false)
     {
         return await db.Categories.AsNoTracking().FirstOrDefaultAsync(item => item.Id == id && (includeDeleted || item.DeletedAt == null));
     }
@@ -72,7 +70,7 @@ public class CategoryRepository(AppDbContext db) : ICategoryRepository
         await db.SaveChangesAsync();
     }
 
-    public async Task<bool> ExistsAsync(string name, string slug, int? excludedId = null)
+    public async Task<bool> ExistsAsync(string name, string slug, Guid? excludedId = null)
     {
         return await db.Categories.AnyAsync(item =>
             (item.Id != excludedId || excludedId == null) &&

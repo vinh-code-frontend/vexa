@@ -15,10 +15,10 @@ public class AdminBrandController(IBrandService brandService) : AdminApiControll
         return Ok(result);
     }
 
-    [HttpGet("{id:int}")]
+    [HttpGet("{id:guid}")]
     [EndpointSummary("Admin - Get brand details")]
     [EndpointDescription("Route: id (brand ID).")]
-    public async Task<ActionResult<BrandDetailResponse?>> GetDetailAsync([FromRoute] int id)
+    public async Task<ActionResult<BrandDetailResponse?>> GetDetailAsync([FromRoute] Guid id)
     {
         BrandDetailResponse? result = await brandService.GetDetailAsync(id);
         return Ok(result);
@@ -33,19 +33,19 @@ public class AdminBrandController(IBrandService brandService) : AdminApiControll
         return Ok(result);
     }
 
-    [HttpPut("{id:int}")]
+    [HttpPut("{id:guid}")]
     [EndpointSummary("Admin - Update a brand")]
     [EndpointDescription("Route: id (brand ID). Body: Name (required), Description, IsActive, DisplayOrder, LogoUrl.")]
-    public async Task<ActionResult<BrandDetailResponse>> UpdateAsync([FromRoute] int id, [FromBody] UpdateBrandRequest request)
+    public async Task<ActionResult<BrandDetailResponse>> UpdateAsync([FromRoute] Guid id, [FromBody] UpdateBrandRequest request)
     {
         BrandDetailResponse result = await brandService.UpdateAsync(id, request);
         return Ok(result);
     }
 
-    [HttpDelete("{id:int}")]
+    [HttpDelete("{id:guid}")]
     [EndpointSummary("Admin - Delete a brand")]
     [EndpointDescription("Route: id (brand ID). No request body.")]
-    public async Task<ActionResult> DeleteAsync([FromRoute] int id)
+    public async Task<ActionResult> DeleteAsync([FromRoute] Guid id)
     {
         await brandService.DeleteAsync(id);
         return NoContent();

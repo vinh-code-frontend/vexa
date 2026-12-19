@@ -9,7 +9,7 @@ public class ProductValidatorTests
     [Fact]
     public void Create_should_require_name_and_references()
     {
-        CreateProductRequest request = new() { Name = "", BrandId = 0, CategoryId = 0 };
+        CreateProductRequest request = new() { Name = "", BrandId = Guid.Empty, CategoryId = Guid.Empty };
         CreateProductRequestValidator validator = new();
 
         TestValidationResult<CreateProductRequest> result = validator.TestValidate(request);
@@ -22,7 +22,7 @@ public class ProductValidatorTests
     [Fact]
     public void Update_should_allow_missing_name_and_slug()
     {
-        UpdateProductRequest request = new() { BrandId = 1, CategoryId = 1 };
+        UpdateProductRequest request = new() { BrandId = Guid.NewGuid(), CategoryId = Guid.NewGuid() };
         UpdateProductRequestValidator validator = new();
 
         TestValidationResult<UpdateProductRequest> result = validator.TestValidate(request);

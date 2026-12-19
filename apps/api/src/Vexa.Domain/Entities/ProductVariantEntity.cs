@@ -1,9 +1,9 @@
 namespace Vexa.Domain.Entities;
 
-public class ProductVariantEntity
+public class ProductVariantEntity : IBaseEntity, ITimestampEntity
 {
-    public int Id { get; set; }
-    public int ProductId { get; set; }
+    public Guid Id { get; set; }
+    public Guid ProductId { get; set; }
     public ProductStatus Status { get; set; }
     public required string Sku { get; set; }
     public required int SellingPrice { get; set; }
@@ -15,8 +15,8 @@ public class ProductVariantEntity
     public string? ActualRom { get; set; }
     public string? Ram { get; set; }
     public string? Battery { get; set; }
-    public int? ScreenSizeId { get; set; }
-    public int? ScreenResolutionId { get; set; }
+    public Guid? ScreenSizeId { get; set; }
+    public Guid? ScreenResolutionId { get; set; }
     public DateTime CreatedAt { get; set; }
     public DateTime? UpdatedAt { get; set; }
     public ICollection<ProductMediaEntity> ProductMediaEntities { get; set; } = [];

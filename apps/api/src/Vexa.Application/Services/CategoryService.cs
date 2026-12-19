@@ -37,7 +37,7 @@ public class CategoryService(ICategoryRepository categoryRepository, IMapper map
         };
     }
 
-    public async Task<CategoryDetailResponse?> GetDetailAsync(int id)
+    public async Task<CategoryDetailResponse?> GetDetailAsync(Guid id)
     {
         CategoryEntity? item = await categoryRepository.GetByIdAsync(id);
 
@@ -63,12 +63,12 @@ public class CategoryService(ICategoryRepository categoryRepository, IMapper map
         return mapper.Map<CategoryDetailResponse>(category);
     }
 
-    public Task<CategoryDetailResponse> UpdateAsync(int id, UpdateCategoryRequest request)
+    public Task<CategoryDetailResponse> UpdateAsync(Guid id, UpdateCategoryRequest request)
     {
         throw new NotImplementedException();
     }
 
-    public async Task DeleteAsync(int id)
+    public async Task DeleteAsync(Guid id)
     {
         CategoryEntity? category = await categoryRepository.GetByIdAsync(id, includeDeleted: true);
 

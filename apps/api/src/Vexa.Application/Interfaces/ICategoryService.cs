@@ -3,8 +3,8 @@ namespace Vexa.Application.Interfaces;
 public interface ICategoryService
 {
     Task<CategoryDetailResponse> AddAsync(CreateCategoryRequest request);
-    Task<CategoryDetailResponse> UpdateAsync(int id, UpdateCategoryRequest request);
-    Task DeleteAsync(int id);
+    Task<CategoryDetailResponse> UpdateAsync(Guid id, UpdateCategoryRequest request);
+    Task DeleteAsync(Guid id);
     Task<ListResponse<CategoryResponse>> GetAsync(CategoryListRequest request);
-    Task<CategoryDetailResponse?> GetDetailAsync(int id);
+    Task<CategoryDetailResponse?> GetDetailAsync(Guid id);
 }

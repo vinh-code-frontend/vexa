@@ -4,8 +4,10 @@ using System.Reflection;
 
 namespace Vexa.Infrastructure.Repositories;
 
-public class BaseRepository<TE>
+public abstract class BaseRepository<TE>(AppDbContext context)
+    where TE : class, IBaseEntity
 {
+    protected readonly DbSet<TE> DbSet = context.Set<TE>();
     private const string _defaultSortBy = "CreatedAt";
     private const BindingFlags _bindingFlags = BindingFlags.Public | BindingFlags.Instance | BindingFlags.IgnoreCase;
 
@@ -86,5 +88,38 @@ public class BaseRepository<TE>
         {
             return node == source ? target : base.VisitParameter(node);
         }
+    }
+
+    public virtual async Task AddAsync(TE entity)
+    {
+        DbSet.Add(entity);
+        await context.SaveChangesAsync();
+    }
+
+    public virtual async Task UpdateAsync(TE entity)
+    {
+        if (entity is ITimestampEntity timestampEntity)
+        {
+            timestampEntity.UpdatedAt = DateTime.UtcNow;
+        }
+
+        DbSet.Update(entity);
+        await context.SaveChangesAsync();
+    }
+
+    public virtual async Task<TE?> GetByIdAsync(Guid id, bool tracking = false, bool includeDeleted = false)
+    {
+        IQueryable<TE> query = DbSet;
+
+        if (!tracking)
+        {
+            query = query.AsNoTracking();
+        }
+
+        if (!includeDeleted && typeof(ISoftDeleteEntity).IsAssignableFrom(typeof(TE)))
+        {
+            query = query.Where(entity => EF.Property<DateTime?>(entity, nameof(ISoftDeleteEntity.DeletedAt)) == null);
+        }
+        return await query.FirstOrDefaultAsync(entity => entity.Id == id);
     }
 }
